@@ -1,0 +1,82 @@
+# Terbit Sihat Sambil Tunggu ke GitHub Pages.
+# Cara guna: Add file -> Upload files -> pilih sihat-sambil-tunggu.zip -> Commit changes.
+# Aliran kerja ini mengekstrak ZIP, menyimpan fail aplikasi dalam repositori
+# dan menerbitkan laman. Suntingan biasa (cth. data/config.js) juga diterbitkan semula.
+name: Terbit aplikasi
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Ambil kod
+        uses: actions/checkout@v5
+
+      - name: Ekstrak ZIP yang dimuat naik (jika ada)
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          zips=( *.zip )
+          if [ ${#zips[@]} -eq 0 ]; then echo "Tiada ZIP baharu."; exit 0; fi
+          for z in "${zips[@]}"; do
+            echo "Mengekstrak: $z"
+            tmp="$(mktemp -d)"
+            unzip -q "$z" -d "$tmp"
+            src="$tmp"
+            if [ ! -f "$src/index.html" ]; then
+              inner="$(find "$tmp" -mindepth 2 -maxdepth 2 -name index.html -not -path '*/__MACOSX/*' -printf '%h\n' | head -n1)"
+              if [ -n "$inner" ]; then src="$inner"; fi
+            fi
+            if [ ! -f "$src/index.html" ]; then echo "::error::index.html tidak ditemui dalam $z"; exit 1; fi
+            rm -rf "$src/.git" "$src/.github"
+            cp -a "$src"/. ./
+            git rm -q --cached --ignore-unmatch "$z"
+            rm -f "$z"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Tiada perubahan."; exit 0; fi
+          git commit -q -m "Ekstrak fail aplikasi daripada ZIP"
+          git push
+
+      - name: Semak fail aplikasi
+        id: semak
+        shell: bash
+        run: |
+          if [ -f index.html ]; then echo "ada=true" >> "$GITHUB_OUTPUT"
+          else echo "ada=false" >> "$GITHUB_OUTPUT"; echo "Belum ada index.html - muat naik ZIP aplikasi dahulu."; fi
+
+      - name: Sediakan Pages
+        if: steps.semak.outputs.ada == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Muat naik laman
+        if: steps.semak.outputs.ada == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+          include-hidden-files: true
+
+      - name: Terbit ke GitHub Pages
+        if: steps.semak.outputs.ada == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
