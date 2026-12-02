@@ -20,11 +20,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  terbit:
+  bina:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      ada: ${{ steps.semak.outputs.ada }}
     steps:
       - name: Ambil kod
         uses: actions/checkout@v5
@@ -76,7 +75,18 @@ jobs:
           path: .
           include-hidden-files: true
 
+  # Kerja berasingan: memberi masa untuk artifak didaftarkan sebelum diterbitkan
+  terbit:
+    needs: bina
+    if: needs.bina.outputs.ada == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Tunggu artifak sedia
+        run: sleep 10
+
       - name: Terbit ke GitHub Pages
-        if: steps.semak.outputs.ada == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
