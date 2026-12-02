@@ -1,22 +1,65 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" data-font="normal">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sihat Sambil Tunggu — sedang disediakan</title>
-<style>
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef8f6;color:#132b29;display:grid;place-items:center;min-height:100vh;padding:1.5rem;box-sizing:border-box}
-main{max-width:30rem;background:#fff;border:1px solid #d3e1df;border-radius:18px;padding:1.6rem;text-align:center}
-h1{color:#0e6e68;font-size:1.5rem;margin:.2rem 0 .6rem}
-p{font-size:1.1rem;line-height:1.55}
-small{color:#3a504e}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Sihat Sambil Tunggu</title>
+  <meta name="description" content="Sihat Sambil Tunggu — Sambil Menunggu, Tambah Ilmu Kesihatan. Platform pendidikan kesihatan untuk pesakit yang menunggu giliran di Klinik Kesihatan. Reka bentuk oleh Dr Syaiful Aris (PKD Segamat).">
+  <meta name="theme-color" content="#0E6E68">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sihat Tunggu">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<main>
-<h1>Sihat Sambil Tunggu</h1>
-<p>Aplikasi sedang disediakan. Sila cuba semula sebentar lagi.</p>
-<p><small>Reka bentuk oleh Dr Syaiful Aris (PKD Segamat)</small></p>
-</main>
+  <a class="skip-link" id="skip" href="#view">Langkau ke kandungan</a>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" id="brand" href="#/">Sihat Sambil Tunggu</a>
+      <button type="button" class="head-btn" id="btn-lang">EN</button>
+      <a class="head-btn" id="btn-settings" href="#/tetapan">Tetapan</a>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1">
+    <noscript>
+      <div class="card">
+        <h1>Sihat Sambil Tunggu</h1>
+        <p>Sila aktifkan JavaScript dalam pelayar anda untuk menggunakan aplikasi ini.</p>
+        <p><strong>Kecemasan? Hubungi 999 atau maklumkan petugas kesihatan dengan segera.</strong></p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="app-footer" id="app-footer"></footer>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi utama"></nav>
+
+  <!-- Profil klinik & kandungan (boleh dikemas kini oleh petugas kesihatan) -->
+  <script src="data/config.js" defer></script>
+  <script src="data/references.js" defer></script>
+  <script src="data/diseases.js" defer></script>
+  <script src="data/medications.js" defer></script>
+  <script src="data/readings.js" defer></script>
+  <script src="data/emergency.js" defer></script>
+  <script src="data/services.js" defer></script>
+  <script src="data/health-tips.js" defer></script>
+  <script src="data/questions.js" defer></script>
+  <!-- Enjin aplikasi -->
+  <script src="js/i18n.js" defer></script>
+  <script src="js/illustrations.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/accessibility.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/calculators.js" defer></script>
+  <script src="js/games.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
