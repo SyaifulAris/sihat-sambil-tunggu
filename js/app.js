@@ -296,6 +296,7 @@
     var gd = S.store.data().games;
     var html = '<div class="page">' + backLink('#/') +
       pageHead(t('mod_main'), L({ bm: 'Permainan ringkas 1–5 minit. Tiada had masa (kecuali jika anda pilih). Bunyi dimatikan secara lalai.', en: 'Short 1–5 minute games. No time limit (unless you choose one). Sound is off by default.' }), S.spot('game', 'orange')) +
+      (S.data.ncdGames ? '<a class="ncd-feature" href="#/permainan-ncd"><span class="ncd-feature__art" aria-hidden="true">🏥</span><span class="ncd-feature__txt"><span class="ncd-feature__k">' + esc(L({ bm: 'Baharu · Pautan luar', en: 'New · External links' })) + '</span><strong>' + esc(L({ bm: 'Permainan Unit NCD PKD Segamat', en: 'Games from the Segamat NCD Unit' })) + '</strong><span>' + esc(L({ bm: S.data.ncdGames.games.length + ' permainan tentang diabetes, darah tinggi, stres dan penyakit tidak berjangkit.', en: S.data.ncdGames.games.length + ' games on diabetes, high blood pressure, stress and non-communicable diseases.' })) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' : '') +
       '<div class="game-grid">' + S.GAMES.map(function (g) {
         var st = gd[g.id];
         return '<a class="game-card" href="#/main/' + g.id + '"><span class="game-card__art tone-' + g.tone + '" aria-hidden="true">' + g.emoji + '</span><span>' +
@@ -407,6 +408,32 @@
         if (open) { var el = $('#ef-' + open); if (el) { el.scrollIntoView({ block: 'start' }); } }
       }
     };
+  };
+
+  /* ---------- Permainan Unit NCD PKD Segamat (pautan luar) ---------- */
+  R.ncdGames = function () {
+    var N = S.data.ncdGames; if (!N) return R.notFound();
+    var src = N.source, offline = navigator.onLine === false;
+    var html = '<div class="page">' + backLink('#/main') +
+      pageHead(L({ bm: 'Permainan Unit NCD PKD Segamat', en: 'Games from the Segamat NCD Unit' }), L({ bm: 'Permainan interaktif oleh ', en: 'Interactive games by the ' }) + L(src.unit) + L({ bm: '. Sesuai untuk semua peringkat umur.', en: '. Suitable for all ages.' }), S.spot('game', 'green')) +
+      (offline ? '<div class="notice notice--yellow">' + icon('info') + '<p>' + esc(L({ bm: 'Anda sedang di luar talian. Permainan ini memerlukan internet.', en: 'You are offline. These games need an internet connection.' })) + '</p></div>' : '') +
+      '<div class="notice notice--teal">' + icon('external') + '<p>' + esc(L({ bm: 'Permainan ini dibuka di laman luar (Wordwall, Canva atau Game Jolt) dalam tab baharu dan memerlukan internet. Laman Wordwall akan meminta nama sebelum mula — anda boleh menggunakan nama panggilan sahaja. Permainan luar tidak dikira dalam mata dan lencana aplikasi ini.', en: 'These games open on external sites (Wordwall, Canva or Game Jolt) in a new tab and need internet. Wordwall asks for a name before starting — a nickname is fine. External games do not count towards this app’s points and badges.' })) + '</p></div>' +
+      '<ol class="ncd-list">' + N.games.map(function (g, i) {
+        var pc = g.device === 'pc';
+        return '<li class="ncd-card"><span class="ncd-card__n" aria-hidden="true">' + (i + 1) + '</span><span class="ncd-card__art" aria-hidden="true">' + g.emoji + '</span>' +
+          '<div class="ncd-card__body"><h2>' + esc(L(g.title)) + '</h2><p>' + esc(L(g.desc)) + '</p>' +
+          '<div class="row" style="gap:.3rem;flex-wrap:wrap"><span class="chip">' + esc(g.platform) + '</span>' +
+          '<span class="chip">' + esc(pc ? L({ bm: '💻 Komputer sahaja · perlu muat turun', en: '💻 Computer only · download needed' }) : L({ bm: '📱 Telefon, tablet & komputer', en: '📱 Phone, tablet & computer' })) + '</span>' +
+          (g.name ? '<span class="chip">' + esc(L({ bm: 'Minta nama', en: 'Asks for a name' })) + '</span>' : '') + '</div>' +
+          '<a class="btn ' + (pc ? 'btn--ghost' : 'btn--accent') + '" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer">' + esc(pc ? L({ bm: 'Lihat di Game Jolt', en: 'View on Game Jolt' }) : L({ bm: 'Main di ', en: 'Play on ' }) + g.platform) + ' ' + icon('external') + '<span class="sr-only">' + esc(L({ bm: '(dibuka dalam tab baharu)', en: '(opens in a new tab)' })) + '</span></a></div></li>';
+      }).join('') + '</ol>' +
+      '<section class="card"><h2>' + icon('info') + esc(L({ bm: 'Tentang permainan ini', en: 'About these games' })) + '</h2>' +
+      '<p>' + esc(L({ bm: 'Disediakan oleh ', en: 'Provided by the ' }) + L(src.unit) + '.') + '</p>' +
+      '<ul class="list-links">' +
+      '<li><a class="list-link" href="' + esc(src.page) + '" target="_blank" rel="noopener noreferrer"><span class="list-link__text"><strong>' + esc(L({ bm: 'Laman permainan & video tutorial Unit NCD', en: 'NCD Unit games page & tutorial video' })) + '</strong></span>' + icon('external') + '</a></li>' +
+      '<li><a class="list-link" href="' + esc(src.bulletin) + '" target="_blank" rel="noopener noreferrer"><span class="list-link__text"><strong>' + esc(L({ bm: 'Buletin NCD PKD Segamat 2026', en: 'Segamat NCD Bulletin 2026' })) + '</strong></span>' + icon('external') + '</a></li></ul>' +
+      '<p class="small muted">' + esc(L({ bm: 'Hubungi Unit NCD: ', en: 'Contact the NCD Unit: ' }) + src.email + ' · ' + src.phone + ' · ' + L({ bm: 'Pautan disemak: ', en: 'Links checked: ' }) + src.checked) + '</p></section></div>';
+    return { html: html, title: L({ bm: 'Permainan Unit NCD', en: 'NCD Unit Games' }) };
   };
 
   /* ---------- Skrin mula: nama & klinik ---------- */
@@ -696,6 +723,7 @@
     [/^\/tentang$/, function () { return R.about(); }],
     [/^\/rujukan$/, function () { return R.refs(); }],
     [/^\/mula$/, function () { return R.start(); }],
+    [/^\/permainan-ncd$/, function () { return R.ncdGames(); }],
     [/^\/pasang$/, function () { return R.install(); }]
   ];
 

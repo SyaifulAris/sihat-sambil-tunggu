@@ -172,6 +172,7 @@ Bahagian umum (`medGeneral`): Rintangan Antimikrob · Penggunaan ubat selamat ·
 | Kenali Tanda Strok (F.A.S.T.) | `data/questions.js` | 4 kad + 7 soalan | | ☐ Draf |
 | Pemburu Aedes — 3 pemandangan (25 objek), 4 fakta peringkat, 4 fakta Tepuk Aedes, maklumat 4 serangga lain | `js/game-aedes.js` | — | | ☐ Draf |
 | Taman Minda Hijau — 5 aktiviti (pernafasan 4–6 saat × 3, syukur, regangan 4 langkah, hubungi seseorang), 12 kuiz minda, 3 pokok | `data/garden.js` | — | | ☐ Draf |
+| Permainan Unit NCD PKD Segamat — 8 pautan luar (kandungan milik Unit NCD; tidak disalin) | `data/ncd-games.js` | 8 | Unit NCD PKD Segamat | ☐ Sahkan pautan & keterangan |
 | Pemburu Aedes (10 objek) | `js/games.js` → `SPOTS` | 10 | | ☐ Draf |
 | Penafian & mesej keselamatan | `js/i18n.js` → `SAFETY` | — | | ☐ Draf |
 

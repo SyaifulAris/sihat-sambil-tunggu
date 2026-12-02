@@ -768,6 +768,29 @@ html[data-contrast="high"] .act-btn__s, html[data-contrast="high"] .garden-tip, 
 html[data-contrast="high"] .swat-arena, html[data-contrast="high"] .garden-canvas { border-color: #fff; }
 html[data-contrast="high"] .game-top__stat { background: #000; color: #fff; border-color: #fff; }
 
+/* Permainan Unit NCD (pautan luar) */
+.ncd-feature { display: flex; align-items: center; gap: .9rem; padding: 1rem; margin-bottom: 1rem; border-radius: 16px; border: 2px solid #a8dbb6; background: linear-gradient(120deg, var(--green-100), #F4FBF6); color: inherit; text-decoration: none; }
+.ncd-feature:hover { border-color: var(--green-700); }
+.ncd-feature__art { font-size: 2.4rem; width: 3.4rem; height: 3.4rem; display: grid; place-items: center; background: var(--surface); border-radius: 14px; flex: none; }
+.ncd-feature__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.ncd-feature__k { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--green-800); }
+.ncd-feature strong { font-size: 1.1rem; }
+.ncd-feature .chev { width: 22px; height: 22px; flex: none; }
+.ncd-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .7rem; }
+.ncd-card { display: flex; gap: .8rem; align-items: flex-start; margin: 0; padding: 1rem; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); position: relative; }
+.ncd-card__n { position: absolute; top: .5rem; left: .5rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--teal-700); color: #fff; font-size: .78rem; font-weight: 800; display: grid; place-items: center; }
+.ncd-card__art { font-size: 2.2rem; width: 3.4rem; height: 3.4rem; display: grid; place-items: center; background: var(--green-100); border-radius: 14px; flex: none; }
+.ncd-card__body { flex: 1; min-width: 0; }
+.ncd-card h2 { font-size: 1.1rem; margin: 0 0 .2rem; }
+.ncd-card p { margin: 0 0 .5rem; }
+.ncd-card .btn { margin-top: .6rem; }
+.ncd-card .chip { white-space: normal; text-align: left; max-width: 100%; }
+.ncd-card .btn { max-width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 420px) { .ncd-card { flex-direction: column; } .ncd-card__art { width: 2.8rem; height: 2.8rem; font-size: 1.7rem; margin-left: 1.4rem; } .ncd-card .btn { width: 100%; } }
+html[data-contrast="high"] .ncd-feature, html[data-contrast="high"] .ncd-card { background: #000; color: #fff; border-color: #fff; }
+html[data-contrast="high"] .ncd-feature__k { color: #7dff9b; }
+html[data-contrast="high"] .ncd-card__art, html[data-contrast="high"] .ncd-feature__art { background: #222; }
+
 /* ---------- Kurangkan pergerakan ---------- */
 html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
   animation: none !important; transition: none !important; scroll-behavior: auto !important;

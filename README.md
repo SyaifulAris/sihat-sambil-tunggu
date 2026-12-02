@@ -8,7 +8,7 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 🖨️ **Poster QR:** <https://syaifularis.github.io/sihat-sambil-tunggu/poster.html>
 
 > Reka bentuk oleh **Dr Syaiful Aris (PKD Segamat)**
-> Versi 1.2.0 · Disember 2026 · Status kandungan: **DRAF — menunggu semakan klinikal**
+> Versi 1.3.0 · Disember 2026 · Status kandungan: **DRAF — menunggu semakan klinikal**
 
 ⚠️ Aplikasi ini ialah platform **pendidikan** sahaja — bukan untuk diagnosis atau rawatan. Ia **bukan** aplikasi rasmi Kementerian Kesihatan Malaysia dan tidak menggunakan logo rasmi KKM.
 
@@ -42,6 +42,7 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 | 🎮 **11 Permainan** | Mitos atau Fakta · Jom Bina Pinggan Sihat (ketik atau seret) · **Pemburu Aedes — 4 peringkat** (Rumah, Taman Perumahan, Tapak Binaan dengan nyamuk terbang & jentik-jentik beranimasi, kemudian **Tepuk Aedes 3D**) · **Taman Minda Hijau 3D** (tanam pokok 3D yang boleh diputar hingga berbunga/berbuah melalui 5 aktiviti kesejahteraan minda; pingat gangsa, perak & emas) · Kenali Tanda Strok (F.A.S.T.) · Padankan Penyakit · Jom Cuci Tangan · Pilih Makanan Sihat · Roda Ilmu Kesihatan · Kuiz 60 Saat (3 tahap, mod bermasa/tanpa masa) · Detektif Kesihatan |
 | 🩺 **Bacaan Kesihatan** | 9 bacaan (tekanan darah, glukosa, HbA1c, kolesterol, BMI, lilitan pinggang, suhu, nadi, SpO₂) dengan jadual rujukan, penerokaan nilai hipotetikal (tidak disimpan) dan **kalkulator BMI dewasa** (titik potong Asia, CPG 2023). |
 | 💊 **Kenali Ubat Anda** | 8 kumpulan ubat + rintangan antimikrob (AMR), penggunaan & penyimpanan ubat yang selamat. Tiada dos peribadi. |
+| 🏥 **Permainan Unit NCD PKD Segamat** | 8 permainan oleh Unit Kawalan Penyakit Tidak Berjangkit PKD Segamat (6 Wordwall, Escape Room di Canva, *Lari Bob!* untuk komputer di Game Jolt) — dipaparkan sebagai **pautan luar** di halaman Main → *Permainan Unit NCD* (`#/permainan-ncd`) dan boleh dicari. Senarai dalam `data/ncd-games.js`. |
 | ✅ **Mitos atau Fakta?** | 42 kenyataan dengan penerangan. |
 | 🚨 **Kenali Tanda Bahaya** | 10 kecemasan, butang **Hubungi 999** (klik-untuk-panggil), talian sokongan mental (Talian HEAL 15555, Befrienders KL). Dwibahasa sepenuhnya. |
 | 🏥 **Perkhidmatan Klinik** | 14 perkhidmatan + senarai semak "Persediaan Sebelum Berjumpa Doktor". |
@@ -88,6 +89,7 @@ sihat-sambil-tunggu/
 │   ├── diseases.js         ← 56 topik + kategori
 │   ├── questions.js        ← bank soalan & kandungan permainan
 │   ├── garden.js           ← kandungan Taman Minda Hijau (aktiviti, kuiz minda)
+│   ├── ncd-games.js        ← pautan permainan Unit NCD PKD Segamat
 │   ├── medications.js
 │   ├── readings.js         ← julat rujukan bacaan
 │   ├── emergency.js        ← tanda bahaya & talian bantuan
@@ -257,6 +259,7 @@ Jika pautan dibuka dari WhatsApp/Facebook, buka dalam Chrome/Safari dahulu (apli
 - **Nama (atau nama panggilan) dan klinik** yang dimasukkan di skrin mula **hanya disimpan dalam telefon pesakit** (`localStorage`) untuk ucapan selamat datang. Ia tidak dihantar kepada sesiapa — termasuk klinik atau pembangun. Pihak klinik tidak dapat melihat siapa yang menggunakan aplikasi.
 - Skrin mula menolak input yang kelihatan seperti nombor MyKad/telefon.
 - Tiada MyKad, nombor telefon, lokasi atau rekod perubatan diminta atau dikumpul.
+- **Permainan Unit NCD** dibuka di laman luar (Wordwall, Canva, Game Jolt) dalam tab baharu dengan `rel="noopener noreferrer"`; aplikasi tidak menghantar apa-apa data. Pautan Wordwall ialah pautan *tugasan* yang meminta nama pemain sebelum mula — nama itu disimpan dalam akaun Wordwall Unit NCD, bukan dalam aplikasi ini. Pengguna dinasihatkan memasukkan nama panggilan sahaja.
 - Tiada analitik, iklan, penjejak, fon luar atau CDN — semua fail dihoskan sendiri.
 - `localStorage` menyimpan nama, klinik, tetapan paparan dan kemajuan permainan. Pengguna boleh memadam semuanya: **Tetapan → Padam semua data saya** (juga untuk telefon/tablet yang dikongsi — skrin mula akan dipaparkan semula).
 - Nilai yang dimasukkan dalam kalkulator BMI dan penerokaan bacaan **tidak disimpan**.
@@ -332,6 +335,7 @@ Disediakan berdasarkan sumber KKM, CPG Malaysia dan WHO, dengan semakan silang a
 7. Kod QR mesti dijana semula jika URL repositori ditukar.
 8. Nama & klinik tidak dihantar ke pelayan, jadi **tiada statistik penggunaan** bagi setiap klinik. Jika statistik diperlukan, ia memerlukan pelayan/borang berasingan, notis privasi PDPA dan persetujuan pengguna.
 9. Nombor telefon klinik diambil daripada laman web PKD Segamat (Dis 2026); Klinik Kesihatan Pemanis dibiarkan tanpa nombor kerana laman itu hanya menyenaraikan nombor sementara.
+10. Permainan Unit NCD memerlukan internet dan bergantung kepada laman luar; jika pautan Wordwall/Canva ditukar atau tamat tempoh, kemas kini `data/ncd-games.js`. Untuk mengelakkan permintaan nama, Unit NCD boleh menjadikan aktiviti Wordwall *awam* dan berkongsi pautan sumber (*resource*).
 
 ---
 

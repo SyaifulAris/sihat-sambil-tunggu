@@ -70,6 +70,10 @@
       add('game', g.id, g.title, { bm: 'Permainan', en: 'Game' }, '#/main/' + g.id,
         [g.title.bm, g.title.en].concat(g.aliases || []), g.icon, 'orange');
     });
+    ((D.ncdGames && D.ncdGames.games) || []).forEach(function (g) {
+      add('game', g.id, g.title, { bm: 'Permainan Unit NCD (pautan luar)', en: 'NCD Unit game (external link)' }, '#/permainan-ncd',
+        [g.title.bm, g.title.en, 'unit ncd', 'ncd segamat'].concat(g.aliases || []), 'game', 'green');
+    });
     INDEX = items;
   }
   S.rebuildSearch = function () { INDEX = null; };
