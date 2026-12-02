@@ -648,6 +648,126 @@ html[data-contrast="high"] .mem-card.is-matched { background: #003b12; }
 html[data-contrast="high"] .seq-list li { background: #003b12; color: #fff; border-color: #7dff9b; }
 html[data-contrast="high"] .toast { background: #ffe14d; color: #000; }
 
+/* =========================================================
+   v1.2 — Pemburu Aedes berperingkat & Taman Minda Hijau 3D
+   ========================================================= */
+/* Peta peringkat */
+.stage-list { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .6rem; }
+.stage-list li { margin: 0; }
+.stage-card { width: 100%; display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; min-height: 76px; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.stage-card:hover:not([disabled]) { border-color: var(--teal-700); }
+.stage-card[disabled] { opacity: .62; cursor: not-allowed; background: var(--surface-2); }
+.stage-card.is-done { border-color: #a8dbb6; background: var(--green-100); }
+.stage-card__emo { font-size: 2rem; width: 3rem; text-align: center; flex: none; }
+.stage-card__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .1rem; }
+.stage-card__n { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--orange-800); }
+.stage-card .chev { width: 22px; height: 22px; flex: none; }
+.stars { color: #B98900; font-size: 1.25rem; letter-spacing: .12em; }
+.stars__off { color: #c9d3d6; }
+.stage-intro { text-align: center; }
+.stage-intro__emo { font-size: 3.4rem; display: block; line-height: 1.1; }
+.stage-intro h2 { margin: .3rem 0 .6rem; }
+
+/* Nyamuk terbang, air berkilau dan jentik-jentik */
+.ae-fly { pointer-events: none; }
+.ae-fly--1 { transform: translate(60px, 52px); animation: aeFly1 9s linear infinite; }
+.ae-fly--2 { transform: translate(300px, 178px); animation: aeFly2 11s linear infinite; }
+.ae-fly--3 { transform: translate(96px, 226px); animation: aeFly3 13s linear infinite; }
+@keyframes aeFly1 { 0% { transform: translate(40px, 60px); } 25% { transform: translate(150px, 38px) rotate(-8deg); } 50% { transform: translate(250px, 88px); } 75% { transform: translate(140px, 140px) rotate(8deg); } 100% { transform: translate(40px, 60px); } }
+@keyframes aeFly2 { 0% { transform: translate(300px, 180px); } 25% { transform: translate(220px, 136px) rotate(6deg); } 50% { transform: translate(120px, 200px); } 75% { transform: translate(206px, 250px) rotate(-6deg); } 100% { transform: translate(300px, 180px); } }
+@keyframes aeFly3 { 0% { transform: translate(90px, 230px); } 25% { transform: translate(180px, 170px); } 50% { transform: translate(330px, 120px) rotate(-10deg); } 75% { transform: translate(260px, 205px); } 100% { transform: translate(90px, 230px); } }
+.ae-wing, .bug .bug-wings { transform-box: fill-box; transform-origin: 50% 100%; animation: aeWing .09s linear infinite alternate; }
+@keyframes aeWing { to { transform: scaleY(.3); } }
+.ae-water { animation: aeShimmer 2.6s ease-in-out infinite; }
+@keyframes aeShimmer { 50% { opacity: .65; } }
+.is-cleared .ae-water { fill: #D7C7A8; animation: none; }
+.ae-larva { transform-box: fill-box; transform-origin: center; animation: aeWiggle .45s ease-in-out infinite alternate; }
+.ae-larva--b { animation-delay: .22s; }
+@keyframes aeWiggle { from { transform: rotate(-16deg) translateY(-.6px); } to { transform: rotate(16deg) translateY(.6px); } }
+
+/* Tepuk Aedes 3D */
+.bug-legend { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .4rem 0 .6rem; }
+.bug-legend__i { display: flex; align-items: center; gap: .3rem; padding: .25rem .7rem .25rem .3rem; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line); font-weight: 700; font-size: .9rem; }
+.bug-legend__i.is-target { border-color: var(--green-700); background: var(--green-100); color: var(--green-800); }
+.bug-legend__svg { width: 42px; height: 36px; display: inline-block; }
+.bug-legend__svg svg, .bug svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.swat-arena { position: relative; height: clamp(270px, 74vw, 420px); border-radius: 16px; overflow: hidden; border: 1.5px solid var(--line); background: #e8f4fb; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.swat-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.swat-layer { position: absolute; inset: 0; }
+.bug { position: absolute; left: 0; top: 0; padding: 0; margin: 0; border: 0; background: transparent; border-radius: 50%; cursor: pointer; will-change: transform; -webkit-tap-highlight-color: transparent; }
+.bug svg { filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .2)); }
+.bug:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.bug--rama .bug-wings { animation-duration: .32s; }
+.bug.is-hit { opacity: 0; transition: opacity .25s; }
+.swat-pop { position: absolute; inset: 0; pointer-events: none; }
+.swat-pop__t { position: absolute; transform: translate(-50%, -100%); font-weight: 900; font-size: 1.5rem; text-shadow: 0 2px 0 #fff; animation: swatPop .8s ease-out forwards; }
+.swat-pop__t.is-ok { color: var(--green-700); }
+.swat-pop__t.is-no { color: var(--red-700); }
+@keyframes swatPop { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -34px; } }
+
+/* Taman Minda Hijau 3D */
+.plant-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .7rem; }
+.plant-card { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding: 1rem; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.plant-card:hover { border-color: var(--green-700); }
+.plant-card__emo { font-size: 2.6rem; line-height: 1; }
+.garden-canvas { display: block; width: 100%; height: clamp(270px, 80vw, 430px); border-radius: 16px; border: 1.5px solid var(--line); background: #E8F6F1; cursor: grab; }
+.garden-canvas:active { cursor: grabbing; }
+.garden-ctl { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: .5rem; }
+.btn--sm { padding: .4rem .9rem; font-size: .95rem; }
+.garden-tip { text-align: center; margin: .3rem 0 0; color: var(--ink-2); }
+.grow-steps { list-style: none; padding: 0; margin: .8rem 0 .4rem; display: flex; gap: .3rem; flex-wrap: wrap; }
+.grow-steps li { margin: 0; font-size: .78rem; font-weight: 700; padding: .25rem .6rem; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); border: 1.5px solid var(--line); }
+.grow-steps li.is-done { background: var(--green-100); color: var(--green-800); border-color: #a8dbb6; }
+.grow-steps li.is-now { background: var(--orange-100); color: var(--orange-800); border-color: var(--orange-500); }
+.medal-row { display: flex; gap: .45rem; flex-wrap: wrap; margin: .3rem 0; }
+.medal-chip { display: flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 700; padding: .2rem .65rem .2rem .25rem; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); border: 1.5px solid var(--line); }
+.medal-chip .medal-chip__svg { filter: grayscale(1); opacity: .45; }
+.medal-chip.is-got { background: #FFF8E1; color: #5D4300; border-color: #F2C94C; }
+.medal-chip.is-got .medal-chip__svg { filter: none; opacity: 1; }
+.medal-chip__svg { width: 26px; height: 29px; display: inline-block; }
+.medal-chip__svg svg, .medal-pop__svg svg, .medal-big svg { width: 100%; height: auto; display: block; }
+.garden-status { font-weight: 700; margin: .5rem 0; }
+.garden-acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .55rem; }
+.act-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; padding: .7rem .5rem; min-height: 100px; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); font: inherit; color: inherit; cursor: pointer; text-align: center; }
+.act-btn:hover:not(:disabled) { border-color: var(--green-700); background: #F4FBF6; }
+.act-btn:disabled { opacity: .5; cursor: not-allowed; }
+.act-btn.is-last { border-style: dashed; }
+.act-btn__emo { font-size: 1.9rem; line-height: 1.1; }
+.act-btn__t { font-weight: 800; }
+.act-btn__s { font-size: .82rem; color: var(--ink-2); }
+.act-panel { margin-top: .8rem; padding: 1rem; border-radius: 16px; border: 2px solid #a8dbb6; background: #F4FBF6; }
+.act-panel__h { font-size: 1.15rem; margin: 0 0 .5rem; display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+.act-panel--bloom { text-align: center; border-color: #F2C94C; background: #FFFBEB; }
+.medal-big { width: 120px; margin: 0 auto .4rem; }
+.medal-pop { display: flex; align-items: center; gap: .7rem; padding: .6rem; border-radius: 14px; background: #FFF8E1; border: 1.5px solid #F2C94C; margin-bottom: .6rem; animation: fadeIn .4s; }
+.medal-pop__svg { width: 56px; flex: none; }
+.breath { display: grid; place-items: center; height: 230px; position: relative; margin: .4rem 0; }
+.breath__circle { width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #B3E5FC, #4FC3F7 60%, #0288D1); transform: scale(.75); transition-property: transform; transition-timing-function: ease-in-out; box-shadow: 0 0 0 12px rgba(79, 195, 247, .18); }
+.breath__circle.is-in { transform: scale(1.65); }
+.breath__txt { position: absolute; display: flex; flex-direction: column; align-items: center; font-size: 1.1rem; color: #0B3C5D; text-shadow: 0 1px 0 #fff; text-align: center; }
+.breath__txt span { font-size: 2.1rem; font-weight: 900; line-height: 1.1; }
+.chip-pick { display: flex; flex-wrap: wrap; gap: .45rem; margin: .4rem 0; }
+.pick { min-height: 48px; padding: .45rem .9rem; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+.pick[aria-pressed="true"] { background: var(--green-100); border-color: var(--green-700); color: var(--green-800); }
+.pick[aria-pressed="true"]::before { content: "✓ "; }
+.stretch-step { display: flex; gap: .8rem; align-items: flex-start; background: var(--surface); border-radius: 14px; padding: .8rem; border: 1.5px solid var(--line); }
+.stretch-step__n { font-weight: 900; font-size: 1.1rem; color: var(--green-800); background: var(--green-100); border-radius: 12px; padding: .3rem .55rem; flex: none; }
+.stretch-step p { margin: 0; font-size: 1.05rem; }
+.garden-gallery { margin-top: 1rem; }
+.garden-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.garden-list li { display: flex; gap: .6rem; align-items: center; margin: 0; padding: .4rem .6rem; background: var(--surface); border-radius: 12px; border: 1.5px solid var(--line); }
+.garden-list li > span:first-child { font-size: 1.6rem; }
+.medal-tally { font-weight: 800; font-size: 1.1rem; margin: 0 0 .5rem; }
+html[data-contrast="high"] .stage-card, html[data-contrast="high"] .plant-card, html[data-contrast="high"] .act-btn, html[data-contrast="high"] .pick,
+html[data-contrast="high"] .stretch-step, html[data-contrast="high"] .garden-list li, html[data-contrast="high"] .bug-legend__i { background: #000; color: #fff; border-color: #fff; }
+html[data-contrast="high"] .stage-card.is-done, html[data-contrast="high"] .pick[aria-pressed="true"] { background: #003b12; color: #fff; border-color: #7dff9b; }
+html[data-contrast="high"] .act-panel, html[data-contrast="high"] .medal-pop, html[data-contrast="high"] .act-panel--bloom { background: #000; color: #fff; border-color: #ffe14d; }
+html[data-contrast="high"] .grow-steps li, html[data-contrast="high"] .medal-chip { background: #000; color: #fff; border-color: #fff; }
+html[data-contrast="high"] .grow-steps li.is-now { background: #ffe14d; color: #000; }
+html[data-contrast="high"] .act-btn__s, html[data-contrast="high"] .garden-tip, html[data-contrast="high"] .stage-card__n { color: #ddd; }
+html[data-contrast="high"] .swat-arena, html[data-contrast="high"] .garden-canvas { border-color: #fff; }
+html[data-contrast="high"] .game-top__stat { background: #000; color: #fff; border-color: #fff; }
+
 /* ---------- Kurangkan pergerakan ---------- */
 html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
   animation: none !important; transition: none !important; scroll-behavior: auto !important;

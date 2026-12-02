@@ -16,7 +16,8 @@
   S.GAMES = [
     { id: 'mitos', emoji: '✅', tone: 'green', icon: 'check', minutes: '2–3', title: { bm: 'Mitos atau Fakta?', en: 'Myth or Fact?' }, desc: { bm: 'Teka sama ada kenyataan itu mitos atau fakta.', en: 'Guess whether each statement is a myth or a fact.' }, aliases: ['mitos', 'fakta', 'myth', 'fact'] },
     { id: 'pinggan', emoji: '🍽️', tone: 'orange', icon: 'plate', minutes: '2–4', title: { bm: 'Jom Bina Pinggan Sihat', en: 'Build a Healthy Plate' }, desc: { bm: 'Susun makanan ikut konsep Suku-Suku-Separuh.', en: 'Arrange food using the Quarter-Quarter-Half concept.' }, aliases: ['pinggan sihat', 'suku suku separuh', 'healthy plate'] },
-    { id: 'aedes', emoji: '🦟', tone: 'green', icon: 'mosquito', minutes: '2–4', title: { bm: 'Pemburu Aedes', en: 'Aedes Hunter' }, desc: { bm: 'Cari tempat pembiakan nyamuk di sekitar rumah.', en: 'Find mosquito breeding sites around the house.' }, aliases: ['aedes', 'nyamuk', 'pemburu aedes'] },
+    { id: 'aedes', emoji: '🦟', tone: 'green', icon: 'mosquito', minutes: '3–8', title: { bm: 'Pemburu Aedes', en: 'Aedes Hunter' }, desc: { bm: '4 peringkat: cari tempat pembiakan di rumah, taman dan tapak binaan, kemudian tepuk Aedes 3D!', en: '4 stages: find breeding sites at home, the park and a building site, then swat Aedes in 3D!' }, aliases: ['aedes', 'nyamuk', 'pemburu aedes', 'denggi', 'tepuk nyamuk'] },
+    { id: 'taman', emoji: '🌺', tone: 'green', icon: 'flower', minutes: '5–8', title: { bm: 'Taman Minda Hijau 3D', en: 'Green Mind Garden 3D' }, desc: { bm: 'Tanam pokok 3D dan tumbuhkan bunga atau buah melalui aktiviti menenangkan minda. Dapatkan pingat!', en: 'Grow a 3D plant to flower or fruit through calming wellbeing activities. Earn medals!' }, aliases: ['taman', 'pokok', 'tanam', 'bunga', 'buah', 'kesihatan mental', 'stres', 'tenang', 'hijau', 'mental health', 'garden', 'plant'] },
     { id: 'strok', emoji: '🧠', tone: 'red', icon: 'brain', minutes: '2–3', title: { bm: 'Kenali Tanda Strok', en: 'Know the Stroke Signs' }, desc: { bm: 'Belajar F.A.S.T. dan uji diri anda.', en: 'Learn F.A.S.T. and test yourself.' }, aliases: ['fast', 'strok', 'stroke'] },
     { id: 'padankan', emoji: '🧩', tone: 'purple', icon: 'puzzle', minutes: '3–5', title: { bm: 'Padankan Penyakit', en: 'Match the Disease' }, desc: { bm: 'Padankan penyakit dengan cara pencegahannya.', en: 'Match each disease with how to prevent it.' }, aliases: ['padan', 'memory', 'match'] },
     { id: 'cucitangan', emoji: '🧼', tone: 'blue', icon: 'hand', minutes: '1–2', title: { bm: 'Jom Cuci Tangan', en: 'Let’s Wash Hands' }, desc: { bm: 'Susun langkah mencuci tangan dengan betul.', en: 'Put the handwashing steps in order.' }, aliases: ['cuci tangan', 'handwashing'] },
@@ -286,53 +287,6 @@
         return '<g class="hotspot" data-spot="' + s.id + '" role="button" tabindex="0" aria-label="' + esc(L(s.label)) + '">' + s.art + s.ring + '<g class="hs-mark"></g></g>';
       }).join('') + '</svg>';
   }
-  RUN.aedes = function (root, g) {
-    var sh = shell(root, g, T('Ketik objek di gambar yang boleh menjadi tempat nyamuk Aedes membiak. Tiada had masa.', 'Tap objects in the picture where Aedes mosquitoes could breed. No time limit.'));
-    var targets = SPOTS.filter(function (s) { return s.breed; }).length;
-    var found = {}, wrong = 0, checked = {};
-    sh.body.innerHTML = '<div id="ae-bar"></div><div class="scene-wrap">' + aedesScene() + '</div>' +
-      '<div class="btn-row"><button type="button" class="btn btn--ghost" data-hint>' + icon('bulb') + esc(T('Petunjuk', 'Hint')) + '</button></div>' +
-      '<div id="ae-fb" aria-live="polite"></div><ul class="found-list" id="ae-list" aria-label="' + esc(T('Tempat pembiakan ditemui', 'Breeding sites found')) + '"></ul>';
-    var fb = sh.body.querySelector('#ae-fb');
-    function upd() { var n = Object.keys(found).length; sh.stat(T('Ditemui ', 'Found ') + n + '/' + targets); sh.body.querySelector('#ae-bar').innerHTML = sh.bar(n / targets); }
-    upd();
-    function mark(el, ok) {
-      var r = el.querySelector('.hs-ring'); var bb = r.getBBox();
-      el.querySelector('.hs-mark').innerHTML = '<circle cx="' + (bb.x + bb.width - 4) + '" cy="' + (bb.y + 4) + '" r="10" fill="' + (ok ? '#1E7B3A' : '#3B7FC4') + '" stroke="#fff" stroke-width="2"/>' +
-        (ok ? '<path d="m' + (bb.x + bb.width - 9) + ' ' + (bb.y + 4) + ' 3.5 3.5 6.5-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>' : '<text x="' + (bb.x + bb.width - 4) + '" y="' + (bb.y + 8.5) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Arial">i</text>');
-    }
-    function choose(el) {
-      var s = byId(SPOTS, el.getAttribute('data-spot'));
-      Array.prototype.forEach.call(sh.body.querySelectorAll('.hotspot.is-hint'), function (h) { h.classList.remove('is-hint'); });
-      if (s.breed) {
-        if (found[s.id]) { fb.innerHTML = '<div class="feedback feedback--info"><strong>' + icon('info') + esc(T('Sudah ditemui.', 'Already found.')) + '</strong>' + esc(L(s.tip)) + '</div>'; return; }
-        found[s.id] = true; el.classList.add('is-found'); mark(el, true); S.beep(true);
-        sh.body.querySelector('#ae-list').insertAdjacentHTML('beforeend', '<li class="chip chip--ok">' + icon('check') + esc(L(s.label)) + '</li>');
-        fb.innerHTML = '<div class="feedback feedback--ok"><strong>' + icon('check') + esc(T('Jumpa! ', 'Found it! ') + L(s.label)) + '</strong>' + esc(T('Cara atasi: ', 'What to do: ') + L(s.tip)) + '</div>';
-        upd();
-        if (Object.keys(found).length === targets) {
-          setTimeout(function () {
-            finish(sh, g, { score: Math.max(0, targets - wrong), total: targets, correct: targets, completed: true, extra: T('Semua tempat pembiakan ditemui!', 'All breeding sites found!'), lesson: T('Luangkan 10 minit seminggu untuk mencari dan memusnahkan tempat pembiakan nyamuk Aedes di dalam dan di sekitar rumah.', 'Spend 10 minutes a week finding and destroying Aedes breeding sites in and around your home.') });
-          }, S.reducedMotion() ? 0 : 1200);
-        }
-      } else {
-        if (!checked[s.id]) { wrong++; checked[s.id] = true; }
-        mark(el, false); S.beep(false);
-        fb.innerHTML = '<div class="feedback feedback--no"><strong>' + icon('info') + esc(T('Bukan tempat pembiakan: ', 'Not a breeding site: ') + L(s.label)) + '</strong>' + esc(L(s.tip)) + '</div>';
-      }
-    }
-    var svg = sh.body.querySelector('svg');
-    svg.addEventListener('click', function (e) { var h = e.target.closest('.hotspot'); if (h) choose(h); });
-    svg.addEventListener('keydown', function (e) { var h = e.target.closest('.hotspot'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(h); } });
-    sh.body.querySelector('[data-hint]').addEventListener('click', function () {
-      var left = SPOTS.filter(function (s) { return s.breed && !found[s.id]; });
-      if (!left.length) return;
-      var s = left[Math.floor(Math.random() * left.length)];
-      var el = svg.querySelector('[data-spot="' + s.id + '"]'); el.classList.add('is-hint');
-      fb.innerHTML = '<div class="feedback feedback--info"><strong>' + icon('bulb') + esc(T('Petunjuk', 'Hint')) + '</strong>' + esc(T('Lihat objek yang ditanda dengan garis putus-putus oren.', 'Look at the object marked with an orange dashed line.')) + '</div>';
-    });
-  };
-
   /* =============== 4. Kenali Tanda Strok =============== */
   RUN.strok = function (root, g) {
     var sh = shell(root, g, T('Belajar F.A.S.T. dahulu, kemudian jawab soalan. Tiada had masa.', 'Learn F.A.S.T. first, then answer the questions. No time limit.'));
@@ -587,6 +541,15 @@
     }
     next();
   };
+
+  /* Dikongsi dengan fail permainan tambahan (game-aedes.js, game-taman.js) */
+  /* Bawa bahagian atas permainan ke dalam pandangan apabila skrin bertukar */
+  function toTop(el) {
+    var top = el && el.closest ? el.closest('.game-shell') : null; if (!top) return;
+    var r = top.getBoundingClientRect();
+    if (r.top < 60 || r.top > window.innerHeight * 0.6) window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 76), behavior: S.reducedMotion() ? 'auto' : 'smooth' });
+  }
+  S._games = { toTop: toTop, RUN: RUN, shell: shell, finish: finish, mcq: mcq, shuffle: shuffle, pick: pick, onCleanup: onCleanup, byId: byId, T: T, SPOTS: SPOTS };
 
   S.startGame = function (id, root) {
     S.stopGame();

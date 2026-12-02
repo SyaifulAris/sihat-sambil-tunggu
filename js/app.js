@@ -748,6 +748,7 @@
     $('#btn-lang').innerHTML = icon('globe') + '<span>' + esc(t('langShort')) + '</span>';
     $('#btn-lang').setAttribute('aria-label', t('lang') + ': ' + (S.lang() === 'bm' ? 'English' : 'Bahasa Melayu'));
     $('#btn-settings').innerHTML = icon('text') + '<span>' + esc(t('settings')) + '</span>';
+    $('#btn-settings').setAttribute('aria-label', t('settings'));
     $('#bottom-nav').innerHTML = '<ul>' +
       '<li><a href="#/" data-nav="home">' + icon('home') + esc(t('home')) + '</a></li>' +
       '<li><a href="#/cari" data-nav="search">' + icon('search') + esc(t('search')) + '</a></li>' +

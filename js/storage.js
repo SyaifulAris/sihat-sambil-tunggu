@@ -22,7 +22,9 @@
       games: {},         // id -> { plays, best, completed }
       badges: {},        // id -> tarikh (YYYY-MM-DD)
       seenQ: [],         // id soalan terkini (elak ulangan)
-      profile: null      // { name, clinicId, clinicName, since } — hanya dalam peranti
+      profile: null,     // { name, clinicId, clinicName, since } — hanya dalam peranti
+      aedes: null,       // { stars: {1..4}, best } — kemajuan peringkat Pemburu Aedes
+      garden: null       // { cur, grown[], medals{}, acts{} } — Taman Minda Hijau
     };
   }
 
@@ -86,6 +88,9 @@
       save();
       return g;
     },
+    /* Keadaan permainan (tiada maklumat peribadi) */
+    state: function (k) { return load()[k] || null; },
+    setState: function (k, val) { load()[k] = val; save(); },
     profile: function () { return load().profile; },
     setProfile: function (p) {
       var d = load();
@@ -116,7 +121,7 @@
   /* ---------- Lencana ---------- */
   S.BADGES = [
     { id: 'rakan-sihat', icon: 'heart', tone: 'teal', name: { bm: 'Rakan Sihat', en: 'Health Buddy' }, desc: { bm: 'Terokai topik kesihatan pertama anda', en: 'Explore your first health topic' }, test: function (d) { return Object.keys(d.topics).length >= 1; } },
-    { id: 'juara-denggi', icon: 'mosquito', tone: 'green', name: { bm: 'Juara Cegah Denggi', en: 'Dengue Prevention Champion' }, desc: { bm: 'Temui semua tempat pembiakan dalam Pemburu Aedes', en: 'Find every breeding site in Aedes Hunter' }, test: function (d) { return g(d, 'aedes').completed; } },
+    { id: 'juara-denggi', icon: 'mosquito', tone: 'green', name: { bm: 'Juara Cegah Denggi', en: 'Dengue Prevention Champion' }, desc: { bm: 'Lengkapkan keempat-empat peringkat Pemburu Aedes', en: 'Complete all four stages of Aedes Hunter' }, test: function (d) { return !!(d.aedes && d.aedes.stars && d.aedes.stars[4]) || g(d, 'aedes').completed; } },
     { id: 'bijak-diabetes', icon: 'drop', tone: 'blue', name: { bm: 'Bijak Diabetes', en: 'Diabetes Smart' }, desc: { bm: 'Baca topik Kencing Manis dan jawab kuiznya', en: 'Read the Diabetes topic and answer its quiz' }, test: function (d) { return !!(d.topics.diabetes && d.topicQuiz.diabetes); } },
     { id: 'wira-jantung', icon: 'pulse', tone: 'red', name: { bm: 'Wira Jantung', en: 'Heart Hero' }, desc: { bm: 'Lengkapkan permainan Kenali Tanda Strok', en: 'Complete the Stroke Signs game' }, test: function (d) { return g(d, 'strok').completed; } },
     { id: 'pakar-pinggan', icon: 'plate', tone: 'orange', name: { bm: 'Pakar Pinggan Sihat', en: 'Healthy Plate Expert' }, desc: { bm: 'Lengkapkan Jom Bina Pinggan Sihat', en: 'Complete Build a Healthy Plate' }, test: function (d) { return g(d, 'pinggan').completed; } },
@@ -124,7 +129,9 @@
     { id: 'pencinta-kesihatan', icon: 'star', tone: 'yellow', name: { bm: 'Pencinta Kesihatan', en: 'Health Lover' }, desc: { bm: 'Terokai 10 topik kesihatan', en: 'Explore 10 health topics' }, test: function (d) { return Object.keys(d.topics).length >= 10; } },
     { id: 'pemecah-mitos', icon: 'check', tone: 'purple', name: { bm: 'Pemecah Mitos', en: 'Myth Buster' }, desc: { bm: 'Dapat sekurang-kurangnya 8/10 dalam Mitos atau Fakta', en: 'Score at least 8/10 in Myth or Fact' }, test: function (d) { return g(d, 'mitos').best >= 8; } },
     { id: 'detektif', icon: 'detective', tone: 'teal', name: { bm: 'Detektif Kesihatan', en: 'Health Detective' }, desc: { bm: 'Selesaikan satu pusingan Detektif Kesihatan', en: 'Finish a round of Health Detective' }, test: function (d) { return g(d, 'detektif').completed; } },
-    { id: 'peneroka', icon: 'trophy', tone: 'orange', name: { bm: 'Peneroka Permainan', en: 'Game Explorer' }, desc: { bm: 'Cuba kesemua 10 permainan', en: 'Try all 10 games' }, test: function (d) { return Object.keys(d.games).filter(function (k) { return d.games[k].plays > 0; }).length >= 10; } }
+    { id: 'tangan-hijau', icon: 'flower', tone: 'green', name: { bm: 'Tangan Hijau', en: 'Green Thumb' }, desc: { bm: 'Tumbuhkan bunga atau buah dalam Taman Minda Hijau', en: 'Grow a flower or fruit in the Green Mind Garden' }, test: function (d) { return !!(d.garden && d.garden.grown && d.garden.grown.length); } },
+    { id: 'minda-tenang', icon: 'heart', tone: 'purple', name: { bm: 'Minda Tenang', en: 'Calm Mind' }, desc: { bm: 'Cuba kelima-lima aktiviti kesejahteraan dalam Taman Minda Hijau', en: 'Try all five wellbeing activities in the Green Mind Garden' }, test: function (d) { return !!(d.garden && d.garden.acts && Object.keys(d.garden.acts).length >= 5); } },
+    { id: 'peneroka', icon: 'trophy', tone: 'orange', name: { bm: 'Peneroka Permainan', en: 'Game Explorer' }, desc: { bm: 'Cuba 10 permainan berbeza', en: 'Try 10 different games' }, test: function (d) { return Object.keys(d.games).filter(function (k) { return d.games[k].plays > 0; }).length >= 10; } }
   ];
   function g(d, id) { return d.games[id] || { plays: 0, best: 0, completed: false }; }
 

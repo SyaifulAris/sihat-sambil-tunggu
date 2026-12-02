@@ -52,6 +52,10 @@ Dokumen ini ialah senarai semak untuk pegawai perubatan / Pakar Perubatan Kesiha
 | 14 | Pinggan Sihat Malaysia (½ sayur & buah, ¼ karbohidrat termasuk ubi, ¼ protein) | `questions.js` → `plateFoods` | Dirujuk silang dengan bahan KKM; sahkan klasifikasi setiap makanan. |
 | 15 | Senarai 11 Klinik Kesihatan, alamat & nombor telefon | `data/config.js` → `clinics` | Daripada laman web PKD Segamat (Dis 2026). Sahkan nombor terkini; KK Pemanis tiada nombor tetap. |
 | 16 | Teks skrin mula & notis privasi (nama hanya dalam telefon) | `js/app.js` → `R.start`, halaman Tentang | Semak oleh pegawai perlindungan data / unit undang-undang jika perlu. |
+| 17 | Fakta Aedes dalam permainan: ~2 cm air jernih mencukupi; telur tahan hingga 8 bulan kering; telur → dewasa 7–10 hari; 10 minit seminggu; hanya betina menggigit; aktif siang | `js/game-aedes.js` → `STAGES`, `AEDES_FACTS` | Dirujuk silang dengan kenyataan KKM (Berita RTM, `rtm-10minit`) dan CDC (`cdc-aedes`). |
+| 18 | Objek tempat pembiakan peringkat 2–3 (lubang pokok, tunggul buluh, terpal, paip, lantai konkrit) dan cara musnahkan | `js/game-aedes.js` → `SPOTS2`, `SPOTS3` | Amalan umum kawalan vektor — sahkan dengan Unit Kawalan Vektor PKD. |
+| 19 | Serangga bukan sasaran: Culex (perang, aktif malam), lebah, rama-rama, pepatung (memakan nyamuk) | `js/game-aedes.js` → `BUGS` | Pengetahuan entomologi umum — sahkan dengan Unit Entomologi. |
+| 20 | Aktiviti kesejahteraan & 12 kenyataan kuiz minda; mesej sokongan (Talian HEAL 15555) di akhir permainan | `data/garden.js`, `js/game-taman.js` | **Wajib** disemak oleh Pegawai Psikologi / Pakar Psikiatri. Aktiviti ialah amalan umum, bukan terapi; arahan keselamatan (berhenti jika pening/sakit) disertakan. |
 
 ---
 
@@ -166,19 +170,23 @@ Bahagian umum (`medGeneral`): Rintangan Antimikrob · Penggunaan ubat selamat ·
 | Padankan Penyakit | `data/questions.js` | 15 pasangan | | ☐ Draf |
 | Pilih Makanan Sihat | `data/questions.js` | 14 | | ☐ Draf |
 | Kenali Tanda Strok (F.A.S.T.) | `data/questions.js` | 4 kad + 7 soalan | | ☐ Draf |
+| Pemburu Aedes — 3 pemandangan (25 objek), 4 fakta peringkat, 4 fakta Tepuk Aedes, maklumat 4 serangga lain | `js/game-aedes.js` | — | | ☐ Draf |
+| Taman Minda Hijau — 5 aktiviti (pernafasan 4–6 saat × 3, syukur, regangan 4 langkah, hubungi seseorang), 12 kuiz minda, 3 pokok | `data/garden.js` | — | | ☐ Draf |
 | Pemburu Aedes (10 objek) | `js/games.js` → `SPOTS` | 10 | | ☐ Draf |
 | Penafian & mesej keselamatan | `js/i18n.js` → `SAFETY` | — | | ☐ Draf |
 
 ---
 
-## 7. Rujukan (50)
+## 7. Rujukan (52)
 
-Lajur "Pengesahan URL" hanya bermaksud alamat web dilihat wujud semasa pembangunan — **bukan** semakan isi kandungan. 17 disahkan, 33 perlu disahkan.
+Lajur "Pengesahan URL" hanya bermaksud alamat web dilihat wujud semasa pembangunan — **bukan** semakan isi kandungan. 19 disahkan, 33 perlu disahkan.
 
 | ID | Tajuk | Pengesahan URL | URL |
 |---|---|---|---|
 | `kkm` | Portal Rasmi Kementerian Kesihatan Malaysia | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my |
 | `infosihat` | InfoSihat — Bahagian Pendidikan Kesihatan KKM | ✅ Dilihat wujud (Dis 2026) | https://infosihat.moh.gov.my |
+| `cdc-aedes` | Kitaran Hidup Nyamuk Aedes (CDC) | ✅ Dilihat wujud (Dis 2026) | https://www.cdc.gov/mosquitoes/about/life-cycles/aedes.html |
+| `rtm-10minit` | Luang 10 minit seminggu periksa kawasan rumah cegah denggi (kenyataan KKM, Berita RTM) | ✅ Dilihat wujud (Dis 2026) | https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/luang-10-minit-seminggu-periksa-kawasan-rumah-cegah-denggi/ |
 | `myhealth` | Portal MyHEALTH KKM | ⚠️ Perlu disahkan | https://www.myhealth.gov.my |
 | `kkm-cpg` | Senarai Panduan Amalan Klinikal (CPG) KKM | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my/penerbitan-dan-laporan/dasar-akta-polisi-garis-panduan/penerbitan-klinikal/senarai-penerbitan-klinikal/panduan-amalan-klinikal-cpg |
 | `mygov-fasiliti` | Fasiliti dan Kemudahan Kesihatan — MyGOV | ✅ Dilihat wujud (Dis 2026) | https://www.malaysia.gov.my/categories/kesihatan/fasiliti-dan-kemudahan-kesihatan |

@@ -8,7 +8,7 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 🖨️ **Poster QR:** <https://syaifularis.github.io/sihat-sambil-tunggu/poster.html>
 
 > Reka bentuk oleh **Dr Syaiful Aris (PKD Segamat)**
-> Versi 1.1.0 · Disember 2026 · Status kandungan: **DRAF — menunggu semakan klinikal**
+> Versi 1.2.0 · Disember 2026 · Status kandungan: **DRAF — menunggu semakan klinikal**
 
 ⚠️ Aplikasi ini ialah platform **pendidikan** sahaja — bukan untuk diagnosis atau rawatan. Ia **bukan** aplikasi rasmi Kementerian Kesihatan Malaysia dan tidak menggunakan logo rasmi KKM.
 
@@ -39,7 +39,7 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 | 📲 **Pasang di telefon** | Butang **Pasang sekarang** (Android/Chrome) dan panduan langkah demi langkah untuk **iPhone (Safari, termasuk iOS 26)** dan **Android**. Selepas dipasang, ikon muncul di skrin utama dan aplikasi dibuka seperti aplikasi biasa. |
 | 🔍 **Cari Penyakit** | Carian kabur BM/EN dengan istilah harian & salah ejaan (cth. "kencing manis", "semput", "angin ahmar", "kencng manis"). Hasil carian tidak membayangkan diagnosis. |
 | 📚 **Jom Belajar Kesihatan** | **56 topik** dalam 7 kategori. Setiap topik: 13 bahagian berstruktur (apakah, punca, gejala, risiko, cara merebak, pencegahan, komplikasi, rawatan umum, bila jumpa doktor, tanda bahaya, soalan untuk doktor, kuiz, rujukan & status semakan). |
-| 🎮 **10 Permainan** | Mitos atau Fakta · Jom Bina Pinggan Sihat (ketik atau seret) · Pemburu Aedes (gambar interaktif) · Kenali Tanda Strok (F.A.S.T.) · Padankan Penyakit · Jom Cuci Tangan · Pilih Makanan Sihat · Roda Ilmu Kesihatan · Kuiz 60 Saat (3 tahap, mod bermasa/tanpa masa) · Detektif Kesihatan |
+| 🎮 **11 Permainan** | Mitos atau Fakta · Jom Bina Pinggan Sihat (ketik atau seret) · **Pemburu Aedes — 4 peringkat** (Rumah, Taman Perumahan, Tapak Binaan dengan nyamuk terbang & jentik-jentik beranimasi, kemudian **Tepuk Aedes 3D**) · **Taman Minda Hijau 3D** (tanam pokok 3D yang boleh diputar hingga berbunga/berbuah melalui 5 aktiviti kesejahteraan minda; pingat gangsa, perak & emas) · Kenali Tanda Strok (F.A.S.T.) · Padankan Penyakit · Jom Cuci Tangan · Pilih Makanan Sihat · Roda Ilmu Kesihatan · Kuiz 60 Saat (3 tahap, mod bermasa/tanpa masa) · Detektif Kesihatan |
 | 🩺 **Bacaan Kesihatan** | 9 bacaan (tekanan darah, glukosa, HbA1c, kolesterol, BMI, lilitan pinggang, suhu, nadi, SpO₂) dengan jadual rujukan, penerokaan nilai hipotetikal (tidak disimpan) dan **kalkulator BMI dewasa** (titik potong Asia, CPG 2023). |
 | 💊 **Kenali Ubat Anda** | 8 kumpulan ubat + rintangan antimikrob (AMR), penggunaan & penyimpanan ubat yang selamat. Tiada dos peribadi. |
 | ✅ **Mitos atau Fakta?** | 42 kenyataan dengan penerangan. |
@@ -71,7 +71,10 @@ sihat-sambil-tunggu/
 ├── css/styles.css          ← sistem reka bentuk
 ├── js/
 │   ├── app.js              ← penghala & semua halaman
-│   ├── games.js            ← 10 permainan
+│   ├── games.js            ← 9 permainan + kerangka permainan
+│   ├── game-aedes.js       ← Pemburu Aedes (4 peringkat, 3D)
+│   ├── game-taman.js       ← Taman Minda Hijau 3D
+│   ├── mini3d.js           ← enjin 3D ringan (kanvas, tiada pustaka luar)
 │   ├── search.js           ← carian kabur
 │   ├── calculators.js      ← BMI & penerokaan bacaan
 │   ├── accessibility.js    ← saiz tulisan, kontras, bacaan suara
@@ -84,6 +87,7 @@ sihat-sambil-tunggu/
 │   ├── config.js           ← ★ profil klinik & senarai klinik
 │   ├── diseases.js         ← 56 topik + kategori
 │   ├── questions.js        ← bank soalan & kandungan permainan
+│   ├── garden.js           ← kandungan Taman Minda Hijau (aktiviti, kuiz minda)
 │   ├── medications.js
 │   ├── readings.js         ← julat rujukan bacaan
 │   ├── emergency.js        ← tanda bahaya & talian bantuan
@@ -270,7 +274,9 @@ Pengujian dijalankan pada 2 Disember 2026 menggunakan Google Chrome (headless, P
 | Semua 28 laluan/halaman dimuatkan (termasuk halaman 404) | Lulus, tiada ralat JavaScript atau amaran konsol |
 | Lebar skrin 320 px (tulisan Sangat Besar), 375, 390, 414 px, tablet 768 px, desktop 1280 px | Lulus — tiada limpahan mendatar selepas pembetulan |
 | Membuka `index.html` terus melalui `file://` | Lulus (fungsi teras) |
-| Kesemua 10 permainan dimainkan hingga skrin keputusan | Lulus |
+| Kesemua 11 permainan dimainkan hingga skrin keputusan, termasuk keempat-empat peringkat Pemburu Aedes dan pokok Taman Minda (biji benih → berbunga, pingat gangsa/perak/emas, lencana) | Lulus |
+| Grafik 3D (Bunga Raya, Limau Kasturi, Cili) dipaparkan pada setiap peringkat pertumbuhan; putar dengan seret/butang | Lulus (tangkapan skrin disemak) |
+| Mod *Kurangkan pergerakan*: serangga bergerak perlahan, tiada mod bermasa, pokok tidak berputar sendiri | Lulus |
 | Carian: "darah tinggi", "semput", "kencng manis" (salah ejaan), "sakit sendi", "batuk kering", "angin ahmar", "buah pinggang rosak" | Lulus — topik yang betul di kedudukan teratas |
 | Kalkulator BMI (80 kg/165 cm → 29.4 Obes) dan pengesahan umur/kehamilan | Lulus |
 | Penerokaan tekanan darah (5 senario termasuk ≥180/110 → mesej segera) | Lulus |
@@ -318,7 +324,7 @@ Disediakan berdasarkan sumber KKM, CPG Malaysia dan WHO, dengan semakan silang a
 ## Had yang diketahui
 
 1. **Semua kandungan berstatus DRAF** — belum disemak oleh pegawai perubatan/pakar yang dilantik.
-2. **33 daripada 50 URL rujukan** belum disahkan secara automatik (kebanyakan helaian fakta WHO dan portal MyHEALTH yang tidak dapat dicapai semasa semakan). Ditanda dalam aplikasi dan `CONTENT_REVIEW.md`.
+2. **33 daripada 52 URL rujukan** belum disahkan secara automatik (kebanyakan helaian fakta WHO dan portal MyHEALTH yang tidak dapat dicapai semasa semakan). Ditanda dalam aplikasi dan `CONTENT_REVIEW.md`.
 3. **Ambang DRAF**: glukosa (selain ambang diagnostik), julat pra-diabetes HbA1c, kolesterol, lilitan pinggang, suhu, nadi dan SpO₂ perlu disahkan secara klinikal.
 4. **Versi English**: antara muka, mesej keselamatan, tanda bahaya setiap topik, kecemasan, bacaan kesihatan, ringkasan topik, tip dan perkhidmatan adalah dwibahasa. **Kandungan terperinci topik, ubat dan permainan masih dalam BM** (notis dipaparkan dalam mod English) — dicadangkan sebagai fasa 2.
 5. Bacaan suara bergantung kepada suara yang dipasang pada peranti pengguna.
