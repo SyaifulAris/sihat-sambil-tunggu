@@ -1082,3 +1082,38 @@ html[data-contrast="high"] .hero-pro__lead, html[data-contrast="high"] .hero-pro
 html[data-contrast="high"] .hero-photo__note { background: #000; color: #fff; border: 2px solid #fff; }
 html[data-contrast="high"] .mi { background: #000; color: #ffe14d; border: 2px solid #fff; }
 @media (max-width: 360px) { .brand__name { white-space: normal; line-height: 1.05; } }
+
+/* v1.5.1 — Kepala aplikasi di telefon: butang ikon sahaja supaya nama “Saya Sihat” dipaparkan penuh */
+@media (max-width: 520px) {
+  .app-header__inner { gap: .4rem; }
+  .head-btn { min-width: 44px; width: 44px; min-height: 44px; height: 44px; padding: 0; border-radius: 12px; }
+  .head-btn span { display: none; }
+  .head-btn svg { width: 22px; height: 22px; }
+  #btn-lang svg { display: none; }
+  #btn-lang span { display: block; font-size: .92rem; font-weight: 800; letter-spacing: .02em; }
+  .brand { gap: .5rem; }
+  .brand__logo { width: 40px; height: 40px; }
+  .brand__name { font-size: 1.2rem; white-space: nowrap; overflow: visible; }
+}
+@media (max-width: 340px) { .brand__name { font-size: 1.05rem; } .head-btn { width: 42px; min-width: 42px; } }
+@media (max-width: 360px) { .brand__name { white-space: normal; line-height: 1.05; } }
+@media (max-width: 440px) { html[data-font="besar"] .brand__name, html[data-font="sangat"] .brand__name { white-space: normal; line-height: 1.05; font-size: 1rem; } }
+
+/* Soalan umur sekali-ketik (pengguna sedia ada) */
+.age-quick { padding: 1.4rem 1.2rem 1.2rem; border-radius: 24px; }
+.age-quick__hello { margin: 0 0 .2rem; font-weight: 700; color: var(--teal-700); }
+.age-quick h1 { font-size: 1.7rem; line-height: 1.15; letter-spacing: -.015em; color: var(--teal-900); margin: 0 0 .4rem; }
+.age-quick__lead { color: var(--ink-2); margin: 0 0 1rem; }
+.age-grid--quick { gap: .6rem; }
+.age-opt--btn { font: inherit; padding: 0; border: 0; background: none; cursor: pointer; display: flex; }
+.age-opt--btn span { min-height: 56px; font-size: 1.05rem; }
+.age-opt--btn:hover span { border-color: var(--teal-600); background: var(--teal-50); }
+.age-opt--btn:focus-visible { outline: none; }
+.age-opt--btn:focus-visible span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.age-opt--btn:active span { background: var(--teal-700); color: #fff; border-color: var(--teal-700); }
+.age-quick__note { display: flex; gap: .5rem; align-items: flex-start; margin: 1rem 0 0; font-size: .88rem; color: var(--ink-2); }
+.age-quick__note svg { width: 1.1rem; height: 1.1rem; flex: none; margin-top: .15rem; color: var(--teal-700); }
+html[data-contrast="high"] .age-quick h1, html[data-contrast="high"] .age-quick__hello { color: #fff; }
+html[data-contrast="high"] .age-quick__lead, html[data-contrast="high"] .age-quick__note { color: #fff; }
+.age-grid--quick { grid-template-columns: 1fr 1fr; }
+.age-grid--quick .age-opt--na { grid-column: 1 / -1; }

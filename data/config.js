@@ -91,7 +91,7 @@ SST.config = {
   },
 
   emergencyNumber: '999',
-  version: '1.5.0',
+  version: '1.5.1',
   releaseDate: '2026-12-06',
 
   /* Status keseluruhan kandungan. Tukar kepada 'disemak' hanya selepas

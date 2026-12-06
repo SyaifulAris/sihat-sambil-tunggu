@@ -495,8 +495,24 @@
   };
 
   /* ---------- Skrin mula: nama & klinik ---------- */
+  /* Pengguna sedia ada yang belum memilih umur: satu soalan, satu ketikan */
+  function ageQuick(pr) {
+    var html = '<div class="page start start--age">' +
+      '<section class="card age-quick" aria-labelledby="age-h">' +
+      '<p class="age-quick__hello">' + esc(L({ bm: 'Hai, ' + pr.name, en: 'Hi, ' + pr.name })) + '</p>' +
+      '<h1 id="age-h">' + esc(L({ bm: 'Berapakah umur anda?', en: 'How old are you?' })) + '</h1>' +
+      '<p class="age-quick__lead">' + esc(L({ bm: 'Satu soalan sahaja, sekali sahaja. Tekan kumpulan umur anda untuk terus ke laman utama.', en: 'Just one question, asked only once. Tap your age group to go straight to the home page.' })) + '</p>' +
+      '<div class="age-grid age-grid--quick" role="group" aria-labelledby="age-h">' + (S.config.ageGroups || []).map(function (g) {
+        return '<button type="button" class="age-opt age-opt--btn' + (g.id === 'na' ? ' age-opt--na' : '') + '" data-action="set-age" data-age="' + esc(g.id) + '"><span>' + esc(L(g)) + '</span></button>';
+      }).join('') + '</div>' +
+      '<p class="age-quick__note">' + icon('lock') + '<span>' + esc(L({ bm: 'Hanya kumpulan umur dan klinik dihantar untuk statistik klinik, tanpa nama. Boleh dimatikan di Tetapan.', en: 'Only your age group and clinic are sent for clinic statistics, without your name. You can turn this off in Settings.' })) + '</span></p>' +
+      '</section></div>';
+    return { html: html, title: L({ bm: 'Umur anda', en: 'Your age' }) };
+  }
+
   R.start = function () {
     var pr = profile();
+    if (needsAge()) return ageQuick(pr);
     var clinics = S.config.clinics || [];
     var sel = qrClinic || (pr ? pr.clinicId : '');
     var otherName = pr && pr.clinicId === 'lain' ? pr.clinicName : '';
@@ -534,7 +550,7 @@
       '<p class="center small muted">' + esc(t('designedBy')) + ' <strong>' + esc(cr.designer) + '</strong> (' + esc(cr.org) + ')</p>' +
       '</div>';
     return {
-      html: html, title: pr ? L({ bm: 'Tukar nama atau klinik', en: 'Change name or clinic' }) : L({ bm: 'Mula', en: 'Start' }),
+      html: html, title: pr ? L({ bm: 'Tukar nama, klinik atau umur', en: 'Change name, clinic or age' }) : L({ bm: 'Mula', en: 'Start' }),
       after: function () { var n = $('#st-name'); if (n && !pr) setTimeout(function () { try { n.focus({ preventScroll: true }); } catch (e) { } }, 30); }
     };
   };
@@ -882,6 +898,15 @@
     var a = e.target.closest('[data-action]');
     if (!a) return;
     var act = a.getAttribute('data-action');
+
+    if (act === 'set-age') {
+      var pa = profile(); if (!pa) return;
+      S.store.setProfile({ name: pa.name, clinicId: pa.clinicId, clinicName: pa.clinicName, age: a.getAttribute('data-age') });
+      if (S.cloud) S.cloud.recordVisit();
+      if (parseHash().path === '/mula') location.hash = '#/'; else { route(); window.scrollTo(0, 0); }
+      S.toast(L({ bm: 'Terima kasih! Selamat belajar.', en: 'Thank you! Enjoy learning.' }));
+      return;
+    }
 
     if (act === 'tts') {
       var status = a.parentNode.querySelector('.tts-status') || $('.tts-status', view);

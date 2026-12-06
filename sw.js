@@ -3,7 +3,7 @@
    Tukar CACHE_VERSION setiap kali anda mengemas kini kandungan
    supaya telefon pengguna memuat turun versi terbaharu.
    ========================================================= */
-var CACHE_VERSION = 'sst-v1.5.0-2026-12-06';
+var CACHE_VERSION = 'sst-v1.5.1-2026-12-06';
 var ASSETS = [
   './',
   './index.html',

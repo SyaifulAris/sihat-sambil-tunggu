@@ -76,9 +76,9 @@
     $('#brand').innerHTML = '<span class="brand__logo">' + S.logo() + '</span><span class="brand__text"><span class="brand__name">Saya Sihat</span><span class="brand__tag">Portal Pendaftar</span></span>';
   }
   function setHead() {
-    if (!me) { head.innerHTML = '<a class="head-btn" href="./">' + icon('home') + '<span>Aplikasi</span></a>'; return; }
+    if (!me) { head.innerHTML = '<a class="head-btn" href="./" aria-label="Kembali ke aplikasi">' + icon('home') + '<span>Aplikasi</span></a>'; return; }
     head.innerHTML = '<span class="adm-who"><span class="adm-who__name">' + esc(me.name) + '</span><span class="adm-who__role">' + esc(ROLE[me.kind]) + (me.kind === 'pendaftar' ? ' · ' + esc(shortClinic(me.clinic)) : '') + '</span></span>' +
-      '<button type="button" class="head-btn" data-act="logout">' + icon('logout') + '<span>Log keluar</span></button>';
+      '<button type="button" class="head-btn" data-act="logout" aria-label="Log keluar">' + icon('logout') + '<span>Log keluar</span></button>';
   }
   function page(html) { view.innerHTML = html; }
 
@@ -116,7 +116,7 @@
   }
   function renderVerify() {
     me = null; setHead();
-    head.innerHTML = '<button type="button" class="head-btn" data-act="logout">' + icon('logout') + '<span>Log keluar</span></button>';
+    head.innerHTML = '<button type="button" class="head-btn" data-act="logout" aria-label="Log keluar">' + icon('logout') + '<span>Log keluar</span></button>';
     page('<section class="adm-gate card">' + img3d('memo', 96, 'adm-gate__art') + '<h1>Sahkan emel anda</h1>' +
       '<p>Kami telah menghantar pautan pengesahan ke <strong>' + esc(user.email) + '</strong>. Buka emel itu, tekan pautan, kemudian kembali ke sini.</p>' +
       '<div class="btn-row"><button type="button" class="btn" data-act="verified">' + icon('check') + 'Saya sudah sahkan</button><button type="button" class="btn btn--ghost" data-act="resend">' + icon('mail') + 'Hantar semula emel</button></div>' +
@@ -124,7 +124,7 @@
   }
   function renderNotStaff(email) {
     me = null; setHead();
-    head.innerHTML = '<button type="button" class="head-btn" data-act="logout">' + icon('logout') + '<span>Log keluar</span></button>';
+    head.innerHTML = '<button type="button" class="head-btn" data-act="logout" aria-label="Log keluar">' + icon('logout') + '<span>Log keluar</span></button>';
     page('<section class="adm-gate card">' + img3d('bust', 96, 'adm-gate__art') + '<h1>Akaun belum didaftarkan</h1>' +
       '<p>Anda log masuk sebagai <strong>' + esc(email) + '</strong>, tetapi emel ini belum didaftarkan sebagai pendaftar atau akaunnya telah dinyahaktifkan.</p>' +
       '<p>Minta superadmin menambah emel ini di <em>Portal Pendaftar → Pendaftar</em>, kemudian log masuk semula.</p>' +
