@@ -1,5 +1,5 @@
 /* =========================================================
-   Ilustrasi & ikon SVG asli — Sihat Sambil Tunggu
+   Ilustrasi & ikon SVG asli — Saya Sihat
    Semua grafik dilukis sendiri (tiada aset luar, tiada logo rasmi KKM).
    Reka bentuk oleh Dr Syaiful Aris (PKD Segamat)
    ========================================================= */

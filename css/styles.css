@@ -1018,3 +1018,67 @@ html[data-contrast="high"] .age-opt span { background: #000; color: #fff; border
 html[data-contrast="high"] .age-opt input:checked + span { background: #ffe14d; color: #000; border-color: #ffe14d; box-shadow: none; }
 .scene3d__main { width: 52%; }
 @media (min-width: 700px) { .scene3d { max-height: 300px; } }
+
+/* =========================================================
+   v1.5 — Saya Sihat: laman utama profesional
+   Foto pasukan kesihatan, ikon garis, susun atur editorial
+   ========================================================= */
+.brand__name { font-size: 1.12rem; letter-spacing: -.012em; color: var(--teal-900); }
+@media (max-width: 460px) { .brand__name { white-space: nowrap; font-size: 1.08rem; } }
+
+.hero-pro { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; margin: 0 0 1.15rem;
+  box-shadow: 0 1px 0 rgba(6, 63, 59, .04), 0 26px 50px -34px rgba(6, 63, 59, .55); }
+.hero-photo { position: relative; margin: 0; aspect-ratio: 3 / 2; background: #d9d1d7; overflow: hidden; }
+.hero-photo picture, .hero-photo img { display: block; width: 100%; height: 100%; }
+.hero-photo img { object-fit: cover; object-position: 50% 18%; }
+.hero-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; pointer-events: none;
+  background: linear-gradient(to top, rgba(4, 38, 35, .42), rgba(4, 38, 35, 0)); }
+.hero-photo__note { position: absolute; z-index: 1; left: .75rem; bottom: .75rem; margin-right: .75rem; display: flex; align-items: center; gap: .55rem;
+  background: rgba(255, 255, 255, .95); color: var(--teal-900); font-weight: 700; font-size: .88rem; line-height: 1.3;
+  padding: .5rem .85rem; border-radius: 14px; box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .45); }
+.hero-photo__dot { width: .62rem; height: .62rem; border-radius: 50%; background: #d93a2f; box-shadow: 0 0 0 4px rgba(217, 58, 47, .18); flex: none; }
+.hero-pro__body { padding: 1.15rem 1.2rem 1.25rem; }
+.hero-pro__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; margin: 0 0 .55rem; font-size: .9rem; color: var(--ink-2); }
+.hero-pro__clinic { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: var(--teal-800); }
+.hero-pro__clinic svg { width: 1.15em; height: 1.15em; flex: none; }
+.hero-pro__date::first-letter { text-transform: uppercase; }
+.hero-pro h1 { font-size: 1.8rem; line-height: 1.14; letter-spacing: -.02em; color: var(--teal-900); margin: 0 0 .5rem; }
+.hero-pro__lead { color: var(--ink-2); font-size: 1.03rem; margin: 0 0 1.05rem; max-width: 46ch; }
+.hero-pro--start .hero-pro__body p { color: var(--ink-2); margin: 0; }
+.hero-pro__cta { gap: .6rem; }
+.hero-pro__cta .btn { flex: 1 1 12rem; }
+.hero-pro__change { margin: .8rem 0 0; font-size: .92rem; }
+.hero-pro__change a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; }
+.hero-pro__change svg { width: 1.05em; height: 1.05em; }
+@media (min-width: 860px) {
+  .hero-pro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); min-height: 420px; }
+  .hero-photo { order: 2; aspect-ratio: auto; height: 100%; }
+  .hero-photo img { object-position: 50% 12%; }
+  .hero-pro__body { order: 1; align-self: center; padding: 2.4rem 2.4rem 2.4rem 2.6rem; }
+  .hero-pro h1 { font-size: 2.4rem; }
+  .hero-pro__lead { font-size: 1.1rem; }
+  .hero-pro__cta .btn { flex: 0 0 auto; }
+  .hero-pro--start { min-height: 300px; }
+}
+
+/* Kad modul: ikon garis dalam petak berwarna lembut */
+.section-title--pro h2 { font-size: 1.2rem; letter-spacing: -.01em; }
+.module-grid--pro { gap: .7rem; }
+.module-card--pro { position: relative; padding: 1rem 1rem 1.05rem; border-radius: 20px; gap: .3rem; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(6, 63, 59, .04); }
+.module-card--pro:hover { border-color: var(--teal-600); box-shadow: 0 14px 28px -22px rgba(6, 63, 59, .6); }
+.mi { width: 2.9rem; height: 2.9rem; border-radius: 14px; display: grid; place-items: center; margin-bottom: .4rem; }
+.mi svg { width: 1.55rem; height: 1.55rem; }
+.mi--teal { background: var(--teal-100); color: var(--teal-800); } .mi--blue { background: var(--blue-100); color: var(--blue-800); }
+.mi--orange { background: var(--orange-100); color: var(--orange-800); } .mi--purple { background: var(--purple-100); color: var(--purple-800); }
+.mi--green { background: var(--green-100); color: var(--green-800); } .mi--red { background: var(--red-100); color: var(--red-800); }
+.mi--yellow { background: var(--yellow-100); color: var(--yellow-800); }
+.module-card__chev { position: absolute; top: 1.05rem; right: .85rem; width: 1.1rem; height: 1.1rem; color: var(--ink-2); opacity: .55; }
+@media (min-width: 700px) { .home .module-grid--pro { grid-template-columns: repeat(4, 1fr); } }
+
+html[data-contrast="high"] .hero-pro { background: #000; border-color: #fff; box-shadow: none; }
+html[data-contrast="high"] .hero-pro h1, html[data-contrast="high"] .hero-pro__clinic { color: #fff; }
+html[data-contrast="high"] .hero-pro__lead, html[data-contrast="high"] .hero-pro__meta, html[data-contrast="high"] .hero-pro--start .hero-pro__body p { color: #fff; }
+html[data-contrast="high"] .hero-photo__note { background: #000; color: #fff; border: 2px solid #fff; }
+html[data-contrast="high"] .mi { background: #000; color: #ffe14d; border: 2px solid #fff; }
+@media (max-width: 360px) { .brand__name { white-space: normal; line-height: 1.05; } }

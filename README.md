@@ -1,4 +1,6 @@
-# Sihat Sambil Tunggu
+# Saya Sihat
+
+*(dahulu dikenali sebagai “Sihat Sambil Tunggu”; alamat web dan kod QR kekal sama)*
 
 **Sambil Menunggu, Tambah Ilmu Kesihatan**
 
@@ -9,7 +11,7 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 🔑 **Portal Pendaftar:** <https://syaifularis.github.io/sihat-sambil-tunggu/admin.html>
 
 > Reka bentuk oleh **Dr Syaiful Aris (PKD Segamat)**
-> Versi 1.4.0 · Disember 2026 · Status kandungan: **DRAF — menunggu semakan klinikal**
+> Versi 1.5.0 · Disember 2026 · Status kandungan: **DRAF — menunggu semakan klinikal**
 
 ⚠️ Aplikasi ini ialah platform **pendidikan** sahaja — bukan untuk diagnosis atau rawatan. Ia **bukan** aplikasi rasmi Kementerian Kesihatan Malaysia dan tidak menggunakan logo rasmi KKM.
 
@@ -56,6 +58,8 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 | 📱 **PWA** | Boleh dipasang di skrin utama iPhone & Android dan berfungsi **luar talian** selepas lawatan pertama (melalui HTTPS). |
 | 🖨️ **Poster QR** | `poster.html` menjana kod QR secara automatik untuk dicetak (A4) — umum atau **khusus bagi setiap klinik**. |
 | 🌐 **Dwibahasa** | Bahasa Melayu (lalai) dan English. Mesej keselamatan konsisten dalam kedua-dua bahasa. |
+
+**Reka bentuk v1.5:** laman utama bergaya profesional — foto pasukan kesihatan (Tran Nhu Tuan, Pexels; lesen percuma, model foto dan bukan kakitangan klinik), ikon garis dalam petak berwarna lembut, dan mesej keselamatan “Rasa tidak sihat? Maklumkan petugas di kaunter”. Foto boleh ditukar dengan foto petugas sebenar (dengan kebenaran) dengan menggantikan fail dalam `assets/photos/`.
 
 **Reka bentuk v1.4:** ilustrasi utama dan ikon modul, kategori, permainan serta kepala halaman menggunakan **imej 3D** (Microsoft Fluent Emoji 3D, lesen MIT) yang dihoskan sendiri dalam `assets/3d/` (WebP, ±5 KB setiap satu, berfungsi luar talian). Fon **Atkinson Hyperlegible Next** (Braille Institute, SIL OFL) direka khas untuk pembaca berpenglihatan rendah — sesuai untuk warga emas. Ikon garis dan ilustrasi lain dilukis dalam SVG. Tiada logo rasmi.
 
@@ -107,6 +111,7 @@ sihat-sambil-tunggu/
 │   ├── health-tips.js      ← 110 tip
 │   └── references.js       ← senarai rujukan pusat
 └── assets/
+    ├── photos/             ← foto laman utama (Pexels) — boleh diganti
     ├── 3d/                 ← ikon 3D WebP (Fluent Emoji 3D, MIT)
     ├── fonts/              ← Atkinson Hyperlegible Next (OFL)
     ├── icons/              ← favicon & ikon PWA
@@ -392,3 +397,4 @@ Disediakan berdasarkan sumber KKM, CPG Malaysia dan WHO, dengan semakan silang a
 - Penjana QR: `qrcode-generator` oleh Kazuhiko Arase (MIT). "QR Code" ialah tanda dagangan berdaftar DENSO WAVE INCORPORATED.
 - Rujukan kesihatan: KKM, CPG Malaysia, WHO — lihat halaman **Rujukan** dalam aplikasi.
 - Ikon 3D: Microsoft Fluent Emoji 3D (MIT). Fon: Atkinson Hyperlegible Next (SIL OFL 1.1). Firebase JS SDK (Apache 2.0) untuk log masuk portal.
+- Foto laman utama: Tran Nhu Tuan, Pexels (lesen Pexels — percuma, tanpa atribusi wajib).

@@ -4,7 +4,7 @@
    ========================================================= */
 window.SST = window.SST || {};
 SST.config = {
-  appName: 'Sihat Sambil Tunggu',
+  appName: 'Saya Sihat',
   tagline: {
     bm: 'Sambil Menunggu, Tambah Ilmu Kesihatan',
     en: 'Learn About Health While You Wait'
@@ -91,7 +91,7 @@ SST.config = {
   },
 
   emergencyNumber: '999',
-  version: '1.4.0',
+  version: '1.5.0',
   releaseDate: '2026-12-06',
 
   /* Status keseluruhan kandungan. Tukar kepada 'disemak' hanya selepas

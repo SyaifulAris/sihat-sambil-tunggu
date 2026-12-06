@@ -1,5 +1,5 @@
 /* =========================================================
-   Portal Pendaftar — Sihat Sambil Tunggu
+   Portal Pendaftar — Saya Sihat
    Log masuk (Google / emel), pengumuman klinik, analisis
    penggunaan tanpa nama dan pengurusan pendaftar (superadmin).
    Kebenaran sebenar dikuatkuasakan oleh firestore.rules;
@@ -73,7 +73,7 @@
 
   /* ---------- Kerangka ---------- */
   function brand() {
-    $('#brand').innerHTML = '<span class="brand__logo">' + S.logo() + '</span><span class="brand__text"><span class="brand__name">Sihat Sambil Tunggu</span><span class="brand__tag">Portal Pendaftar</span></span>';
+    $('#brand').innerHTML = '<span class="brand__logo">' + S.logo() + '</span><span class="brand__text"><span class="brand__name">Saya Sihat</span><span class="brand__tag">Portal Pendaftar</span></span>';
   }
   function setHead() {
     if (!me) { head.innerHTML = '<a class="head-btn" href="./">' + icon('home') + '<span>Aplikasi</span></a>'; return; }

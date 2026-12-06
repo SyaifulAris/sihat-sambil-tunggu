@@ -1,4 +1,4 @@
-# Semakan Kandungan Klinikal — Sihat Sambil Tunggu
+# Semakan Kandungan Klinikal — Saya Sihat
 
 **Status keseluruhan:** DRAF — menunggu semakan klinikal
 **Disediakan:** 2 Disember 2026 · Reka bentuk oleh Dr Syaiful Aris (PKD Segamat)

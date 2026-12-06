@@ -1,5 +1,5 @@
 /* =========================================================
-   SIHAT SAMBIL TUNGGU — aplikasi utama (penghala & paparan)
+   SAYA SIHAT — aplikasi utama (penghala & paparan)
    HTML5 + CSS3 + JavaScript biasa. Tiada pelayan, tiada API.
    Reka bentuk oleh Dr Syaiful Aris (PKD Segamat)
    ========================================================= */
@@ -140,6 +140,19 @@
   var R = {};
 
   /* ---------- Laman utama ---------- */
+  /* Foto pasukan kesihatan (Pexels, lesen percuma) — laman utama & skrin mula */
+  function heroPhoto(note) {
+    return '<figure class="hero-photo">' +
+      '<picture><source media="(min-width: 860px)" srcset="assets/photos/hcw-tall-720.webp">' +
+      '<img src="assets/photos/hcw-wide-720.webp" srcset="assets/photos/hcw-wide-720.webp 720w, assets/photos/hcw-wide-1200.webp 1200w" sizes="(min-width: 860px) 420px, 100vw" width="1200" height="800" alt="' +
+      esc(L({ bm: 'Doktor dan petugas kesihatan berkot putih', en: 'A doctor and a health worker in white coats' })) + '" decoding="async" fetchpriority="high"></picture>' +
+      (note ? '<figcaption class="hero-photo__note"><span class="hero-photo__dot" aria-hidden="true"></span>' + esc(note) + '</figcaption>' : '') +
+      '</figure>';
+  }
+  function todayLabel() {
+    try { return new Date().toLocaleDateString(S.lang() === 'en' ? 'en-GB' : 'ms-MY', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return ''; }
+  }
+
   R.home = function () {
     var pr = profile();
     var cc = currentClinic() || (S.config.clinic.name ? { name: S.config.clinic.name } : null);
@@ -147,34 +160,36 @@
     var tip = todayTip();
     var mods = [
       ['#/cari', 'search', 'teal', 'mod_cari'],
-      ['#/belajar', 'books', 'blue', 'mod_belajar'],
-      ['#/main', 'game', 'orange', 'mod_main'],
-      ['#/bacaan', 'stethoscope', 'blue', 'mod_bacaan'],
+      ['#/belajar', 'book', 'blue', 'mod_belajar'],
+      ['#/bacaan', 'pulse', 'red', 'mod_bacaan'],
       ['#/ubat', 'pill', 'purple', 'mod_ubat'],
-      ['#/mitos', 'thinking', 'green', 'mod_mitos'],
-      ['#/klinik', 'hospital', 'teal', 'mod_klinik'],
-      ['#/pencapaian', 'trophy', 'yellow', 'myProgress']
+      ['#/main', 'game', 'orange', 'mod_main'],
+      ['#/mitos', 'check', 'green', 'mod_mitos'],
+      ['#/klinik', 'clinic', 'teal', 'mod_klinik'],
+      ['#/pencapaian', 'award', 'yellow', 'myProgress']
     ];
     var html = '<div class="page home">' +
-      '<section class="welcome" aria-labelledby="welcome-h">' +
-      '<div class="welcome__art">' + S.heroArt() + '</div><div id="readable">' +
-      (cc ? '<span class="welcome__clinic">' + icon('clinic') + esc(cc.name) + '</span>' : '') +
-      '<h1 id="welcome-h">' + esc(pr ? L({ bm: 'Selamat datang, ' + pr.name + '!', en: 'Welcome, ' + pr.name + '!' }) : t('welcomeTitle')) + '</h1><p>' + esc(t('welcomeMsg')) + '</p>' +
-      '<div class="btn-row" data-tts-skip><a class="btn btn--accent btn--lg" href="#/main">' + icon('game') + esc(t('wantPlay')) + '</a>' +
-      '<button type="button" class="btn btn--outline-white" data-action="tts" aria-pressed="false">' + esc(t('readToMe')) + '</button></div>' +
+      '<section class="hero-pro" aria-labelledby="welcome-h">' +
+      heroPhoto(L({ bm: 'Rasa tidak sihat? Maklumkan petugas di kaunter.', en: 'Feeling unwell? Tell the staff at the counter.' })) +
+      '<div class="hero-pro__body" id="readable">' +
+      '<p class="hero-pro__meta" data-tts-skip>' + (cc ? '<span class="hero-pro__clinic">' + icon('clinic') + esc(cc.name) + '</span>' : '') + '<span class="hero-pro__date">' + esc(todayLabel()) + '</span></p>' +
+      '<h1 id="welcome-h">' + esc(pr ? L({ bm: 'Selamat datang, ' + pr.name, en: 'Welcome, ' + pr.name }) : t('welcomeTitle')) + '</h1>' +
+      '<p class="hero-pro__lead">' + esc(L({ bm: 'Sementara menunggu giliran, ketahui cara menjaga kesihatan anda dan keluarga — ringkas, tepat dan mudah difahami.', en: 'While you wait for your turn, learn how to look after your health and your family’s — short, accurate and easy to follow.' })) + '</p>' +
+      '<div class="btn-row hero-pro__cta" data-tts-skip><a class="btn btn--lg" href="#/belajar">' + icon('book') + esc(L({ bm: 'Mula belajar', en: 'Start learning' })) + '</a>' +
+      '<button type="button" class="btn btn--ghost btn--lg" data-action="tts" aria-pressed="false">' + esc(t('readToMe')) + '</button></div>' +
       '<span class="tts-status sr-only" aria-live="polite"></span>' +
-      (pr ? '<p class="welcome__change" data-tts-skip><a href="#/mula">' + icon('edit') + esc(L({ bm: 'Bukan ' + pr.name + '? Tukar nama atau klinik', en: 'Not ' + pr.name + '? Change name or clinic' })) + '</a></p>' : '') +
+      (pr ? '<p class="hero-pro__change" data-tts-skip><a href="#/mula">' + icon('edit') + esc(L({ bm: 'Bukan ' + pr.name + '? Tukar nama atau klinik', en: 'Not ' + pr.name + '? Change name or clinic' })) + '</a></p>' : '') +
       '</div></section>' +
       annHome() +
       searchForm('') +
-      installCard() +
-      '<div class="section-title"><h2>' + esc(t('whatToDo')) + '</h2></div>' +
-      '<nav aria-label="' + esc(t('whatToDo')) + '"><div class="module-grid">' + mods.map(function (m) {
-        return '<a class="module-card" href="' + m[0] + '"><span class="m3d tone-' + m[2] + '" aria-hidden="true">' + S.img3d(m[1], 72) + '</span>' +
-          '<span class="module-card__title">' + esc(t(m[3])) + '</span><span class="module-card__desc">' + esc(t(m[3] === 'myProgress' ? 'badges' : m[3] + '_d')) + '</span></a>';
+      '<div class="section-title section-title--pro"><h2>' + esc(t('whatToDo')) + '</h2></div>' +
+      '<nav aria-label="' + esc(t('whatToDo')) + '"><div class="module-grid module-grid--pro">' + mods.map(function (m) {
+        return '<a class="module-card module-card--pro" href="' + m[0] + '"><span class="mi mi--' + m[2] + '" aria-hidden="true">' + icon(m[1]) + '</span>' +
+          '<span class="module-card__title">' + esc(t(m[3])) + '</span><span class="module-card__desc">' + esc(t(m[3] === 'myProgress' ? 'badges' : m[3] + '_d')) + '</span>' + icon('chev', 'class="module-card__chev"') + '</a>';
       }).join('') + '</div></nav>' +
-      '<a class="emergency-banner" href="#/kecemasan"><span class="emergency-banner__icon has3d" aria-hidden="true">' + S.img3d('ambulance', 56) + '</span><span><strong>' + esc(t('mod_kecemasan')) + '</strong><span>' + esc(t('mod_kecemasan_d')) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' +
-      (tip ? '<section class="tip-card" aria-labelledby="tip-h"><span class="tip-card__icon has3d" aria-hidden="true">' + S.img3d('bulb', 56) + '</span><div><h2 id="tip-h">' + esc(t('tipToday')) + '</h2><p>' + esc(L(tip.text)) + '</p>' +
+      installCard() +
+      '<a class="emergency-banner emergency-banner--pro" href="#/kecemasan"><span class="emergency-banner__icon">' + icon('siren') + '</span><span><strong>' + esc(t('mod_kecemasan')) + '</strong><span>' + esc(t('mod_kecemasan_d')) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' +
+      (tip ? '<section class="tip-card tip-card--pro" aria-labelledby="tip-h"><span class="tip-card__icon">' + icon('bulb') + '</span><div><h2 id="tip-h">' + esc(t('tipToday')) + '</h2><p>' + esc(L(tip.text)) + '</p>' +
         '<div class="row"><span class="chip">' + esc(L(tipCat(tip.cat).name)) + '</span><a href="#/tip">' + esc(t('moreTips')) + '</a></div></div></section>' : '') +
       '<a class="card progress-mini" href="#/pencapaian" aria-label="' + esc(t('myProgress')) + '">' +
       '<span class="progress-mini__stat"><b>' + d.points + '</b><span>' + esc(t('points')) + '</span></span>' +
@@ -487,10 +502,9 @@
     var otherName = pr && pr.clinicId === 'lain' ? pr.clinicName : '';
     var cr = S.config.credit;
     var html = '<div class="page start">' +
-      '<section class="welcome" aria-labelledby="start-h">' +
-      '<div class="welcome__art">' + S.heroArt() + '</div>' +
-      '<h1 id="start-h">' + esc(pr && !pr.age ? L({ bm: 'Satu lagi soalan ringkas', en: 'One more quick question' }) : pr ? L({ bm: 'Tukar nama, klinik atau umur', en: 'Change name, clinic or age' }) : L({ bm: 'Selamat datang ke Sihat Sambil Tunggu!', en: 'Welcome to Sihat Sambil Tunggu!' })) + '</h1>' +
-      '<p>' + esc(pr && !pr.age ? L({ bm: 'Satu soalan baharu: pilih kumpulan umur anda supaya klinik tahu siapa yang menggunakan aplikasi ini.', en: 'One new question: choose your age group so the clinic knows who uses this app.' }) : L({ bm: 'Sebelum mula, beritahu kami nama anda, klinik yang anda kunjungi hari ini dan umur anda.', en: 'Before you start, tell us your name, the clinic you are visiting today and your age.' })) + '</p></section>' +
+      '<section class="hero-pro hero-pro--start" aria-labelledby="start-h">' + heroPhoto('') + '<div class="hero-pro__body">' +
+      '<h1 id="start-h">' + esc(pr && !pr.age ? L({ bm: 'Satu lagi soalan ringkas', en: 'One more quick question' }) : pr ? L({ bm: 'Tukar nama, klinik atau umur', en: 'Change name, clinic or age' }) : L({ bm: 'Selamat datang ke Saya Sihat!', en: 'Welcome to Saya Sihat!' })) + '</h1>' +
+      '<p>' + esc(pr && !pr.age ? L({ bm: 'Satu soalan baharu: pilih kumpulan umur anda supaya klinik tahu siapa yang menggunakan aplikasi ini.', en: 'One new question: choose your age group so the clinic knows who uses this app.' }) : L({ bm: 'Sebelum mula, beritahu kami nama anda, klinik yang anda kunjungi hari ini dan umur anda.', en: 'Before you start, tell us your name, the clinic you are visiting today and your age.' })) + '</p></div></section>' +
       '<form class="card start-form" data-form="start" novalidate>' +
       '<div class="field"><label for="st-name"><span class="field__num">1</span>' + esc(L({ bm: 'Nama anda', en: 'Your name' })) + '</label>' +
       '<p class="field__hint" id="st-name-hint">' + esc(L({ bm: 'Nama panggilan pun boleh, contohnya Mak Som atau Pak Ali.', en: 'A nickname is fine, for example Aunty Som or Uncle Ali.' })) + '</p>' +
@@ -562,7 +576,7 @@
   function installCard() {
     if (isStandalone() || S.store.prefs().hideInstall) return '';
     if (platform() === 'other' && !installEvt) return '';
-    return '<section class="install-card" aria-labelledby="inst-h"><span class="install-card__icon has3d" aria-hidden="true">' + S.img3d('phone', 56) + '</span><div class="install-card__body">' +
+    return '<section class="install-card" aria-labelledby="inst-h"><span class="install-card__icon" aria-hidden="true">' + icon('mobile') + '</span><div class="install-card__body">' +
       '<h2 id="inst-h">' + esc(L({ bm: 'Pasang di telefon anda', en: 'Install on your phone' })) + '</h2>' +
       '<p>' + esc(L({ bm: 'Buka terus dari skrin utama seperti aplikasi biasa. Percuma dan boleh digunakan tanpa internet.', en: 'Open it from your home screen like a normal app. Free and works without internet.' })) + '</p>' +
       '<div class="btn-row"><button type="button" class="btn" data-action="install">' + icon('download') + esc(L({ bm: 'Pasang sekarang', en: 'Install now' })) + '</button>' +
@@ -576,7 +590,7 @@
       ['globe', { bm: 'Buka aplikasi ini dalam Google Chrome.', en: 'Open this app in Google Chrome.' }],
       ['dotsV', { bm: 'Tekan butang ⋮ (tiga titik) di penjuru kanan atas.', en: 'Tap the ⋮ (three dots) button at the top right.' }],
       ['plusSquare', { bm: 'Pilih “Pasang aplikasi” atau “Tambah ke skrin utama”.', en: 'Choose “Install app” or “Add to Home screen”.' }],
-      ['check', { bm: 'Tekan “Pasang”. Ikon Sihat Sambil Tunggu akan muncul di skrin utama telefon.', en: 'Tap “Install”. The Sihat Sambil Tunggu icon appears on your home screen.' }]
+      ['check', { bm: 'Tekan “Pasang”. Ikon Saya Sihat akan muncul di skrin utama telefon.', en: 'Tap “Install”. The Saya Sihat icon appears on your home screen.' }]
     ]);
     var ios = steps([
       ['globe', { bm: 'Buka aplikasi ini dalam Safari.', en: 'Open this app in Safari.' }],
@@ -588,7 +602,7 @@
       '<p class="small muted">' + esc(L({ bm: 'Samsung Internet: tekan ≡ → “Tambah halaman ke” → “Skrin utama”.', en: 'Samsung Internet: tap ≡ → “Add page to” → “Home screen”.' })) + '</p></div></details>';
     var iSec = '<details class="sect install-os"' + (plat === 'ios' ? ' open' : '') + '><summary><span class="num">' + icon('mobile', 'width="18" height="18"') + '</span>' + esc(L({ bm: 'iPhone / iPad', en: 'iPhone / iPad' })) + icon('plus', 'class="plus"') + '</summary><div class="sect__body">' + ios + '</div></details>';
     var html = '<div class="page">' + backLink('#/') +
-      pageHead(L({ bm: 'Pasang di telefon', en: 'Install on your phone' }), L({ bm: 'Simpan Sihat Sambil Tunggu di skrin utama — tidak perlu Play Store atau App Store.', en: 'Keep Sihat Sambil Tunggu on your home screen — no Play Store or App Store needed.' }), S.spot('mobile', 'teal')) +
+      pageHead(L({ bm: 'Pasang di telefon', en: 'Install on your phone' }), L({ bm: 'Simpan Saya Sihat di skrin utama — tidak perlu Play Store atau App Store.', en: 'Keep Saya Sihat on your home screen — no Play Store or App Store needed.' }), S.spot('mobile', 'teal')) +
       (isStandalone() ? '<div class="notice notice--teal">' + icon('check') + '<p>' + esc(L({ bm: 'Aplikasi sudah dipasang dan dibuka dari skrin utama anda.', en: 'The app is installed and opened from your home screen.' })) + '</p></div>' : '') +
       (installEvt ? '<button type="button" class="btn btn--accent btn--lg btn--block" data-action="install" style="margin-bottom:1rem">' + icon('download') + esc(L({ bm: 'Pasang sekarang', en: 'Install now' })) + '</button>' : '') +
       (inAppBrowser() ? '<div class="notice notice--yellow">' + icon('info') + '<p>' + esc(L({ bm: 'Anda membuka pautan ini di dalam WhatsApp/Facebook. Tekan ⋮ atau ••• dan pilih “Buka dalam Chrome” atau “Buka dalam Safari” dahulu.', en: 'You opened this link inside WhatsApp/Facebook. Tap ⋮ or ••• and choose “Open in Chrome” or “Open in Safari” first.' })) + '</p></div>' : '') +
@@ -714,7 +728,7 @@
       '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Dimatikan secara lalai supaya sesuai di ruang menunggu yang tenang.', en: 'Off by default to suit a quiet waiting area.' })) + '</p></section>' +
       (S.cloud && S.cloud.enabled ? '<section class="card"><h2>' + icon('chart') + esc(L({ bm: 'Statistik tanpa nama', en: 'Anonymous statistics' })) + '</h2>' + seg('stats', [['true', t('on')], ['false', t('off')]]) +
         '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Sekali sehari, aplikasi menghantar klinik, kumpulan umur dan bahasa anda — tanpa nama — supaya klinik tahu siapa yang menggunakannya. Nama anda tidak pernah dihantar.', en: 'Once a day, the app sends your clinic, age group and language — without your name — so the clinic knows who uses it. Your name is never sent.' })) + '</p></section>' : '') +
-      '<section class="card"><h2>' + icon('volume') + esc(L({ bm: 'Uji bacaan suara', en: 'Test read-aloud' })) + '</h2><div id="readable"><p>' + esc(L({ bm: 'Selamat datang ke Sihat Sambil Tunggu. Jom jaga kesihatan bersama.', en: 'Welcome to Sihat Sambil Tunggu. Let us take care of our health together.' })) + '</p></div>' + ttsBar() + '</section>' +
+      '<section class="card"><h2>' + icon('volume') + esc(L({ bm: 'Uji bacaan suara', en: 'Test read-aloud' })) + '</h2><div id="readable"><p>' + esc(L({ bm: 'Selamat datang ke Saya Sihat. Jom jaga kesihatan bersama.', en: 'Welcome to Saya Sihat. Let us take care of our health together.' })) + '</p></div>' + ttsBar() + '</section>' +
       '<section class="card card--red"><h2>' + icon('trash') + esc(t('deleteData')) + '</h2><p class="small">' + esc(L({ bm: 'Memadam nama, klinik, tetapan dan kemajuan permainan pada peranti ini. Gunakan ini juga jika telefon dikongsi dengan orang lain.', en: 'Deletes your name, clinic, settings and game progress on this device. Use this too if the phone is shared with someone else.' })) + '</p><button type="button" class="btn btn--danger" data-action="reset">' + icon('trash') + esc(t('deleteData')) + '</button></section>' +
       '<ul class="list-links">' + listLink('#/pasang', L({ bm: 'Pasang di telefon', en: 'Install on your phone' }), L({ bm: 'iPhone & Android — buka dari skrin utama', en: 'iPhone & Android — open from the home screen' }), 'mobile', 'orange') + listLink('#/tentang', t('about'), L({ bm: 'Penafian, privasi & cara guna', en: 'Disclaimer, privacy & how to use' }), 'info', 'teal') + listLink('#/rujukan', t('references'), L({ bm: 'Sumber kandungan & status semakan', en: 'Content sources & review status' }), 'book', 'blue') +
       (S.cloud && S.cloud.enabled ? listLink('admin.html', L({ bm: 'Log masuk pendaftar', en: 'Staff login' }), L({ bm: 'Untuk petugas klinik: pengumuman & analisis', en: 'For clinic staff: announcements & analytics' }), 'key', 'purple') : '') + '</ul></div>';
@@ -724,10 +738,10 @@
   /* ---------- Tentang ---------- */
   R.about = function () {
     var cr = S.config.credit;
-    var flow = [['clinic', { bm: 'Pesakit hadir ke Klinik Kesihatan', en: 'Patient arrives at the clinic' }], ['clock', { bm: 'Menunggu giliran konsultasi', en: 'Waiting for consultation' }], ['qr', { bm: 'Imbas kod QR Sihat Sambil Tunggu', en: 'Scan the Sihat Sambil Tunggu QR code' }], ['phone', { bm: 'Buka aplikasi melalui telefon', en: 'Open the app on a phone' }], ['user', { bm: 'Masukkan nama, pilih klinik & umur', en: 'Enter name, choose clinic & age' }], ['book', { bm: 'Belajar kesihatan dan bermain kuiz', en: 'Learn about health and play quizzes' }], ['pulse', { bm: 'Konsultasi bersama doktor — lebih bersedia', en: 'Consult the doctor — better prepared' }]];
+    var flow = [['clinic', { bm: 'Pesakit hadir ke Klinik Kesihatan', en: 'Patient arrives at the clinic' }], ['clock', { bm: 'Menunggu giliran konsultasi', en: 'Waiting for consultation' }], ['qr', { bm: 'Imbas kod QR Saya Sihat', en: 'Scan the Saya Sihat QR code' }], ['phone', { bm: 'Buka aplikasi melalui telefon', en: 'Open the app on a phone' }], ['user', { bm: 'Masukkan nama, pilih klinik & umur', en: 'Enter name, choose clinic & age' }], ['book', { bm: 'Belajar kesihatan dan bermain kuiz', en: 'Learn about health and play quizzes' }], ['pulse', { bm: 'Konsultasi bersama doktor — lebih bersedia', en: 'Consult the doctor — better prepared' }]];
     var html = '<div class="page">' + backLink('#/') +
       pageHead(t('about'), S.L(S.config.tagline), '<div style="width:100%">' + S.logo() + '</div>') + ttsBar() +
-      '<div id="readable"><section class="card"><h2>' + icon('info') + esc(L({ bm: 'Apakah Sihat Sambil Tunggu?', en: 'What is Sihat Sambil Tunggu?' })) + '</h2><p>' + esc(L({ bm: 'Platform pendidikan kesihatan digital yang mengubah masa menunggu di Klinik Kesihatan kepada peluang belajar yang interaktif. Ia ialah platform pendidikan — bukan untuk diagnosis atau rawatan.', en: 'A digital health education platform that turns waiting time at health clinics into interactive learning. It is an education platform — not for diagnosis or treatment.' })) + '</p></section>' +
+      '<div id="readable"><section class="card"><h2>' + icon('info') + esc(L({ bm: 'Apakah Saya Sihat?', en: 'What is Saya Sihat?' })) + '</h2><p>' + esc(L({ bm: 'Platform pendidikan kesihatan digital yang mengubah masa menunggu di Klinik Kesihatan kepada peluang belajar yang interaktif. Ia ialah platform pendidikan — bukan untuk diagnosis atau rawatan.', en: 'A digital health education platform that turns waiting time at health clinics into interactive learning. It is an education platform — not for diagnosis or treatment.' })) + '</p></section>' +
       '<section class="card"><h2>' + icon('qr') + esc(L({ bm: 'Konsep pelaksanaan di Klinik Kesihatan', en: 'How it works at the clinic' })) + '</h2><ol class="flow">' + flow.map(function (f) { return '<li><span class="ic">' + icon(f[0]) + '</span>' + esc(L(f[1])) + '</li>'; }).join('') + '</ol></section>' +
       '<section class="card card--yellow"><h2>' + icon('shield') + esc(t('disclaimerTitle')) + '</h2><p>' + esc(S.SAFETY.disclaimer.bm) + '</p>' + (S.lang() === 'en' ? '<p>' + esc(S.SAFETY.disclaimer.en) + '</p>' : '') + '</section>' +
       '<section class="card"><h2>' + icon('lock') + esc(t('privacy')) + '</h2>' + list(S.cloud && S.cloud.enabled ? {
@@ -740,7 +754,8 @@
       '<section class="card"><h2>' + icon('book') + esc(L({ bm: 'Tadbir urus kandungan', en: 'Content governance' })) + '</h2><p>' + esc(L({ bm: 'Kandungan disediakan berdasarkan sumber KKM, Panduan Amalan Klinikal (CPG) Malaysia dan WHO. Semua kandungan berstatus DRAF sehingga disemak dan disahkan oleh pegawai perubatan / pakar kesihatan awam yang dilantik.', en: 'Content is based on MOH Malaysia, Malaysian Clinical Practice Guidelines and WHO sources. All content is DRAFT until reviewed and approved by an appointed medical officer / public health specialist.' })) + '</p>' +
       '<p>' + esc(L({ bm: 'Aplikasi ini bukan aplikasi rasmi Kementerian Kesihatan Malaysia dan tidak menggunakan logo rasmi KKM.', en: 'This is not an official Ministry of Health Malaysia application and does not use official MOH logos.' })) + '</p></section></div>' +
       '<section class="card card--teal"><div class="credit" style="justify-content:flex-start"><span class="credit__mark" style="width:48px;height:48px">' + S.logo() + '</span><div style="text-align:left"><span class="small">' + esc(t('designedBy')) + '</span><br><strong style="font-size:1.1rem">' + esc(cr.designer) + '</strong><br><span>' + esc(cr.org) + '</span></div></div>' +
-      '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Versi ', en: 'Version ' }) + S.config.version + ' · ' + S.config.releaseDate) + '</p></section>' +
+      '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Versi ', en: 'Version ' }) + S.config.version + ' · ' + S.config.releaseDate) + '</p>' +
+      '<p class="small muted" style="margin:.4rem 0 0">' + esc(L({ bm: 'Foto laman utama: Tran Nhu Tuan (Pexels, lesen percuma) — model foto, bukan kakitangan klinik. Ikon 3D: Microsoft Fluent Emoji (MIT). Fon: Atkinson Hyperlegible Next (OFL).', en: 'Home photo: Tran Nhu Tuan (Pexels, free licence) — photo models, not clinic staff. 3D icons: Microsoft Fluent Emoji (MIT). Font: Atkinson Hyperlegible Next (OFL).' })) + '</p></section>' +
       '<div class="btn-row"><a class="btn btn--ghost" href="poster.html" target="_blank" rel="noopener">' + icon('printer') + esc(L({ bm: 'Cetak poster kod QR', en: 'Print QR code poster' })) + '</a><a class="btn btn--ghost" href="#/rujukan">' + icon('book') + esc(t('references')) + '</a></div></div>';
     return { html: html, title: t('about') };
   };
@@ -811,7 +826,7 @@
     }
     if (!out) out = R.notFound();
     view.innerHTML = out.html;
-    document.title = (out.title ? out.title + ' · ' : '') + 'Sihat Sambil Tunggu';
+    document.title = (out.title ? out.title + ' · ' : '') + 'Saya Sihat';
     updateNav(ph.path);
     var samePage = currentPath === ph.path;
     currentPath = ph.path;
@@ -834,8 +849,8 @@
   function renderChrome() {
     var cfg = S.config;
     $('#skip').textContent = t('skip');
-    $('#brand').innerHTML = '<span class="brand__logo">' + S.logo() + '</span><span class="brand__text"><span class="brand__name">Sihat Sambil Tunggu</span><span class="brand__tag">' + esc(L(cfg.tagline)) + '</span></span>';
-    $('#brand').setAttribute('aria-label', 'Sihat Sambil Tunggu — ' + t('home'));
+    $('#brand').innerHTML = '<span class="brand__logo">' + S.logo() + '</span><span class="brand__text"><span class="brand__name">Saya Sihat</span><span class="brand__tag">' + esc(L(cfg.tagline)) + '</span></span>';
+    $('#brand').setAttribute('aria-label', 'Saya Sihat — ' + t('home'));
     $('#btn-lang').innerHTML = icon('globe') + '<span>' + esc(t('langShort')) + '</span>';
     $('#btn-lang').setAttribute('aria-label', t('lang') + ': ' + (S.lang() === 'bm' ? 'English' : 'Bahasa Melayu'));
     $('#btn-settings').innerHTML = icon('text') + '<span>' + esc(t('settings')) + '</span>';
@@ -859,7 +874,7 @@
       '<div class="disclaimer-mini"><strong>' + esc(t('disclaimerTitle')) + ':</strong> ' + esc(S.safety('disclaimer')) + '</div>' +
       '<nav class="footer-links" aria-label="Pautan kaki"><a href="#/tentang">' + esc(t('about')) + '</a><a href="#/tentang">' + esc(t('privacy')) + '</a><a href="#/rujukan">' + esc(t('references')) + '</a><a href="#/tetapan">' + esc(t('settings')) + '</a></nav>' +
       '<div class="credit"><span class="credit__mark">' + S.logo() + '</span><span>' + esc(t('designedBy')) + ' <strong>' + esc(cfg.credit.designer) + '</strong> (' + esc(cfg.credit.org) + ')</span></div>' +
-      '<p class="center small" style="margin:0">© ' + new Date().getFullYear() + ' Sihat Sambil Tunggu · v' + esc(cfg.version) + ' · ' + esc(L({ bm: 'Bukan aplikasi rasmi KKM', en: 'Not an official MOH app' })) + '</p>';
+      '<p class="center small" style="margin:0">© ' + new Date().getFullYear() + ' Saya Sihat · v' + esc(cfg.version) + ' · ' + esc(L({ bm: 'Bukan aplikasi rasmi KKM', en: 'Not an official MOH app' })) + '</p>';
   }
 
   /* ---------- Tindakan (delegasi acara) ---------- */
@@ -1006,7 +1021,7 @@
       ev.preventDefault(); installEvt = ev;
       var p = parseHash().path;
       if ((p === '/' || p === '') && !needsStart(p) && !$('.install-card', view)) {
-        var sb = $('.search-box', view); if (sb) sb.insertAdjacentHTML('afterend', installCard());
+        var mg = $('.module-grid', view), nav = mg && mg.closest('nav'); if (nav) nav.insertAdjacentHTML('afterend', installCard());
       } else if (p === '/pasang') route();
     });
     window.addEventListener('appinstalled', function () { installEvt = null; S.store.setPref('hideInstall', true); var ic = $('.install-card'); if (ic) ic.remove(); S.toast(L({ bm: 'Berjaya dipasang! Buka dari skrin utama.', en: 'Installed! Open it from your home screen.' })); });
