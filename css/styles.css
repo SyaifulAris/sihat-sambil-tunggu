@@ -4,6 +4,12 @@
    Mesra warga emas · kontras tinggi · tanpa kebergantungan luar
    ========================================================= */
 
+/* Fon: Atkinson Hyperlegible Next (Braille Institute, SIL OFL 1.1) — direka untuk pembaca berpenglihatan rendah */
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/atkinson-next-400.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/atkinson-next-600.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/atkinson-next-700.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-style: normal; font-weight: 800; font-display: swap; src: url(../assets/fonts/atkinson-next-800.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
 :root {
   --teal-900: #063f3b;
   --teal-800: #0a5c57;
@@ -53,7 +59,7 @@
   --shadow: 0 1px 2px rgba(10, 60, 56, .06), 0 6px 18px rgba(10, 60, 56, .07);
   --tap: 52px;
   --maxw: 780px;
-  --font: "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font: "Atkinson Hyperlegible Next", "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 
@@ -876,3 +882,139 @@ html[data-contrast="high"] .field > label, html[data-contrast="high"] .kv dt { c
 html[data-contrast="high"] .field__hint { color: #ddd; }
 html[data-contrast="high"] .field__err { color: #ff8a80; }
 html[data-contrast="high"] select.input { background-color: #000; background-repeat: no-repeat; background-position: right .8rem center; background-size: 22px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); }
+
+/* =========================================================
+   v1.4 — Penyegaran visual: ikon 3D, fon mesra penglihatan,
+   pengumuman klinik dan butang log masuk pendaftar
+   ========================================================= */
+h1, h2, h3 { letter-spacing: -.01em; }
+h1 { font-weight: 800; }
+
+/* Kepala: butang pendaftar & jenama dua baris pada skrin kecil */
+.head-btn--staff { color: var(--teal-900); }
+.head-btn--staff .i3d { width: 24px; height: 24px; }
+@media (max-width: 460px) {
+  .brand__name { white-space: normal; line-height: 1.1; font-size: .95rem; }
+  .brand__tag { display: none; }
+  .head-btn { min-width: 46px; padding: 0 .4rem; }
+}
+
+/* Gambar 3D */
+.i3d { display: block; height: auto; user-select: none; -webkit-user-drag: none; }
+
+/* Wira laman utama */
+.welcome {
+  background:
+    radial-gradient(90% 70% at 88% 0%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(165deg, #0f746d 0%, #0a5c57 52%, #063f3b 100%);
+  border-radius: 28px; padding: 1.15rem 1.15rem 1.1rem;
+  box-shadow: 0 18px 40px -22px rgba(6, 63, 59, .65);
+}
+.welcome__art { background: none; padding: 0; margin: -.35rem -.35rem .35rem; border-radius: 0; }
+.welcome h1 { font-size: 1.6rem; line-height: 1.18; }
+.welcome__clinic { background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .22); }
+
+.scene3d { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 270px; margin: 0 auto; }
+.scene3d > * { position: absolute; }
+.scene3d__glow { inset: 4% 12% 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 220, 160, .34), rgba(255, 220, 160, 0)); }
+.scene3d__disc { left: 17%; right: 17%; bottom: 5%; height: 20%; border-radius: 50%;
+  background: radial-gradient(closest-side, #eaf7f4 0%, #c6e7e0 62%, rgba(198, 231, 224, .0) 100%); }
+.scene3d__main { left: 50%; bottom: 11%; width: 46%; transform: translateX(-50%); filter: drop-shadow(0 14px 16px rgba(0, 25, 23, .38)); }
+.scene3d__o { width: 17%; filter: drop-shadow(0 8px 10px rgba(0, 25, 23, .32)); }
+.scene3d__o1 { left: 4%; top: 12%; transform: rotate(-14deg); }
+.scene3d__o2 { right: 6%; top: 6%; width: 14%; transform: rotate(24deg); }
+.scene3d__o3 { left: 10%; bottom: 10%; width: 16%; }
+.scene3d__o4 { right: 9%; bottom: 14%; width: 17%; }
+.scene3d__o5 { left: 26%; top: 0; width: 12%; transform: rotate(-32deg); }
+.scene3d__o6 { right: 27%; top: -2%; width: 11%; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduce"]) .home .scene3d__main { animation: rise3d .7s cubic-bezier(.2, .8, .2, 1) both; }
+  html:not([data-motion="reduce"]) .home .scene3d__o { animation: pop3d .6s cubic-bezier(.2, .9, .3, 1.2) both; }
+  html:not([data-motion="reduce"]) .home .scene3d__o2 { animation-delay: .08s; }
+  html:not([data-motion="reduce"]) .home .scene3d__o3 { animation-delay: .16s; }
+  html:not([data-motion="reduce"]) .home .scene3d__o4 { animation-delay: .24s; }
+  html:not([data-motion="reduce"]) .home .scene3d__o5 { animation-delay: .32s; }
+  html:not([data-motion="reduce"]) .home .scene3d__o6 { animation-delay: .4s; }
+}
+@keyframes rise3d { from { opacity: 0; transform: translate(-50%, 14px) scale(.94); } to { opacity: 1; transform: translateX(-50%); } }
+@keyframes pop3d { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+
+/* Kad modul dengan ikon 3D */
+.module-grid { gap: .75rem; }
+.module-card { border: 1px solid var(--line); border-radius: 22px; padding: .8rem .85rem .95rem; gap: .3rem;
+  box-shadow: 0 1px 0 rgba(6, 63, 59, .05), 0 10px 22px -18px rgba(6, 63, 59, .45); }
+.module-card:hover { border-color: var(--teal-600); }
+.m3d { position: relative; width: 4.2rem; height: 4.2rem; display: grid; place-items: center; margin-bottom: .2rem; }
+.m3d::before { content: ""; position: absolute; left: 0; bottom: 0; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--teal-100); }
+.m3d .i3d { position: relative; width: 3.6rem; filter: drop-shadow(0 6px 6px rgba(6, 40, 38, .22)); }
+.m3d.tone-teal::before { background: var(--teal-100); } .m3d.tone-blue::before { background: var(--blue-100); }
+.m3d.tone-orange::before { background: var(--orange-100); } .m3d.tone-purple::before { background: var(--purple-100); }
+.m3d.tone-green::before { background: var(--green-100); } .m3d.tone-yellow::before { background: var(--yellow-100); }
+.m3d.tone-red::before { background: var(--red-100); }
+.m3d[class*="tone-"] { background: none; }
+@media (min-width: 700px) { .home .module-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Ilustrasi kepala halaman 3D */
+.spot3d { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; max-width: 128px; margin-left: auto; }
+.spot3d::before { content: ""; position: absolute; inset: 12% 8% 10%; border-radius: 50%; background: var(--teal-100); }
+.spot3d::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 6%; height: 9%; border-radius: 50%; background: rgba(6, 63, 59, .14); filter: blur(3px); }
+.spot3d .i3d { position: relative; z-index: 1; width: 72%; filter: drop-shadow(0 8px 8px rgba(6, 40, 38, .22)); }
+.spot3d--blue::before { background: var(--blue-100); } .spot3d--orange::before { background: var(--orange-100); }
+.spot3d--purple::before { background: var(--purple-100); } .spot3d--green::before { background: var(--green-100); }
+.spot3d--yellow::before { background: var(--yellow-100); } .spot3d--red::before { background: var(--red-100); }
+.module-card .spot3d { margin: 0 auto; max-width: 112px; }
+
+/* Ikon 3D dalam sepanduk & kad */
+.emergency-banner__icon.has3d, .tip-card__icon.has3d, .install-card__icon.has3d { background: #fff; padding: 0; }
+.emergency-banner__icon.has3d .i3d, .tip-card__icon.has3d .i3d, .install-card__icon.has3d .i3d { width: 2.5rem; }
+.emergency-banner__icon.has3d { border: 2px solid #f2c2bd; }
+.game-card__art .i3d, .ncd-card__art .i3d { width: 76%; filter: drop-shadow(0 5px 5px rgba(6, 40, 38, .2)); }
+
+/* Pengumuman klinik */
+.ann { margin: 0 0 1.1rem; }
+.ann__head { display: flex; align-items: center; gap: .55rem; margin-bottom: .5rem; }
+.ann__head .i3d { width: 2.4rem; flex: none; }
+.ann__head h2 { margin: 0; font-size: 1.15rem; flex: 1; }
+.ann__head a { font-weight: 700; font-size: .92rem; min-height: 44px; display: inline-flex; align-items: center; }
+.ann-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.ann-item { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--teal-700); border-radius: 18px; padding: .85rem 1rem; }
+.ann-item--penting { border-left-color: var(--red-700); background: #fffafa; }
+.ann-item h3, .ann-item .ann-item__t { font-size: 1.05rem; margin: 0 0 .25rem; color: var(--teal-900); }
+.ann-item--penting h3, .ann-item--penting .ann-item__t { color: var(--red-800); }
+.ann-item p { margin: 0 0 .35rem; white-space: pre-line; }
+.ann-item__tag { display: inline-flex; align-items: center; gap: .3rem; font-size: .78rem; font-weight: 800; color: #fff; background: var(--red-700); border-radius: 999px; padding: .1rem .6rem; margin-bottom: .35rem; }
+.ann-item__meta { font-size: .82rem; color: var(--ink-2); }
+.ann-item .btn { margin-top: .35rem; }
+.ann-empty { color: var(--ink-2); }
+
+/* Notis privasi statistik */
+.notice--stat { align-items: flex-start; }
+
+/* Kontras tinggi */
+html[data-contrast="high"] .welcome { background: #000; }
+html[data-contrast="high"] .scene3d__disc, html[data-contrast="high"] .scene3d__glow { display: none; }
+html[data-contrast="high"] .m3d::before, html[data-contrast="high"] .spot3d::before, html[data-contrast="high"] .spot3d::after { background: transparent; border: 2px solid #fff; }
+html[data-contrast="high"] .ann-item { background: #000; border-color: #fff; border-left-color: #ffe14d; }
+html[data-contrast="high"] .ann-item--penting { border-left-color: #ff4d4d; }
+html[data-contrast="high"] .ann-item h3, html[data-contrast="high"] .ann-item .ann-item__t { color: #fff; }
+html[data-contrast="high"] .ann-item__tag { background: #ff4d4d; color: #000; }
+html[data-contrast="high"] .emergency-banner__icon.has3d, html[data-contrast="high"] .tip-card__icon.has3d, html[data-contrast="high"] .install-card__icon.has3d { background: #000; border: 2px solid #fff; }
+.ncd-feature__art .i3d { width: 80%; }
+.head-btn[hidden] { display: none; }
+
+/* Kumpulan umur (skrin mula) — butang besar mesra warga emas */
+.age-field { border: 0; padding: 0; margin: 0 0 1.1rem; min-width: 0; }
+.age-field legend { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.08rem; color: var(--teal-900); margin-bottom: .45rem; padding: 0; }
+.age-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.2rem), 1fr)); gap: .5rem; }
+.age-opt { position: relative; display: flex; }
+.age-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.age-opt span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: .35rem .5rem;
+  border: 2px solid var(--line-strong); border-radius: 14px; background: #fff; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.age-opt input:checked + span { border-color: var(--teal-700); background: var(--teal-700); color: #fff; box-shadow: 0 0 0 3px var(--teal-200); }
+.age-opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.age-opt--na { grid-column: 1 / -1; }
+.age-opt--na span { font-weight: 600; color: var(--ink-2); border-style: dashed; }
+html[data-contrast="high"] .age-opt span { background: #000; color: #fff; border-color: #fff; }
+html[data-contrast="high"] .age-opt input:checked + span { background: #ffe14d; color: #000; border-color: #ffe14d; box-shadow: none; }
+.scene3d__main { width: 52%; }
+@media (min-width: 700px) { .scene3d { max-height: 300px; } }

@@ -33,7 +33,9 @@
   }
   S.currentClinic = currentClinic;
   var OPEN_PATHS = /^\/(mula|kecemasan|tentang|rujukan|tetapan|pasang)(\/|$)/;
-  function needsStart(path) { return S.config.askVisitorName !== false && !profile() && !OPEN_PATHS.test(path); }
+  function needsAge() { var p = profile(); return !!(p && (S.config.ageGroups || []).length && !p.age); }
+  function needsStart(path) { return S.config.askVisitorName !== false && (!profile() || needsAge()) && !OPEN_PATHS.test(path); }
+  function ageLabel(id) { var g = byId(S.config.ageGroups || [], id); return g ? L(g) : ''; }
   var HAS_LETTER = (function () { try { return new RegExp('\\p{L}', 'u'); } catch (e) { return /[A-Za-z\u00C0-\u024F\u0600-\u06FF\u0B80-\u0BFF\u4E00-\u9FFF]/; } })();
   function cleanText(x) { return String(x || '').replace(/[\u0000-\u001F\u007F<>]/g, '').replace(/\s+/g, ' ').trim(); }
   function looksLikeNumber(x) { return /\d{4,}/.test(String(x).replace(/[\s\-.]/g, '')); }
@@ -128,6 +130,8 @@
     var days = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
     return n ? days % n : 0;
   }
+  var GAME3D = { mitos: 'check', pinggan: 'plate', aedes: 'mosquito', taman: 'hibiscus', strok: 'brain', padankan: 'puzzle', cucitangan: 'soap', pilihmakanan: 'salad', roda: 'wheel', kuiz60: 'stopwatch', detektif: 'detective' };
+  var NCD3D = { 'ncd-kenali': 'run', 'ncd-cari-kata': 'search', 'ncd-diabetes': 'balloon', 'ncd-darah-tinggi': 'hamster', 'ncd-teka': 'watermelon', 'ncd-stres': 'lotus', 'ncd-escape': 'lockkey', 'ncd-lari-bob': 'joystick' };
   function todayTip() { var tips = D.tips || []; return tips[dayIndex(tips.length)] || null; }
 
   /* =========================================================
@@ -143,13 +147,13 @@
     var tip = todayTip();
     var mods = [
       ['#/cari', 'search', 'teal', 'mod_cari'],
-      ['#/belajar', 'book', 'blue', 'mod_belajar'],
+      ['#/belajar', 'books', 'blue', 'mod_belajar'],
       ['#/main', 'game', 'orange', 'mod_main'],
-      ['#/bacaan', 'pulse', 'blue', 'mod_bacaan'],
+      ['#/bacaan', 'stethoscope', 'blue', 'mod_bacaan'],
       ['#/ubat', 'pill', 'purple', 'mod_ubat'],
-      ['#/mitos', 'check', 'green', 'mod_mitos'],
-      ['#/klinik', 'clinic', 'teal', 'mod_klinik'],
-      ['#/pencapaian', 'award', 'yellow', 'myProgress']
+      ['#/mitos', 'thinking', 'green', 'mod_mitos'],
+      ['#/klinik', 'hospital', 'teal', 'mod_klinik'],
+      ['#/pencapaian', 'trophy', 'yellow', 'myProgress']
     ];
     var html = '<div class="page home">' +
       '<section class="welcome" aria-labelledby="welcome-h">' +
@@ -161,15 +165,16 @@
       '<span class="tts-status sr-only" aria-live="polite"></span>' +
       (pr ? '<p class="welcome__change" data-tts-skip><a href="#/mula">' + icon('edit') + esc(L({ bm: 'Bukan ' + pr.name + '? Tukar nama atau klinik', en: 'Not ' + pr.name + '? Change name or clinic' })) + '</a></p>' : '') +
       '</div></section>' +
+      annHome() +
       searchForm('') +
       installCard() +
       '<div class="section-title"><h2>' + esc(t('whatToDo')) + '</h2></div>' +
       '<nav aria-label="' + esc(t('whatToDo')) + '"><div class="module-grid">' + mods.map(function (m) {
-        return '<a class="module-card" href="' + m[0] + '"><span class="module-card__icon tone-' + m[2] + '">' + icon(m[1]) + '</span>' +
+        return '<a class="module-card" href="' + m[0] + '"><span class="m3d tone-' + m[2] + '" aria-hidden="true">' + S.img3d(m[1], 72) + '</span>' +
           '<span class="module-card__title">' + esc(t(m[3])) + '</span><span class="module-card__desc">' + esc(t(m[3] === 'myProgress' ? 'badges' : m[3] + '_d')) + '</span></a>';
       }).join('') + '</div></nav>' +
-      '<a class="emergency-banner" href="#/kecemasan"><span class="emergency-banner__icon">' + icon('siren') + '</span><span><strong>' + esc(t('mod_kecemasan')) + '</strong><span>' + esc(t('mod_kecemasan_d')) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' +
-      (tip ? '<section class="tip-card" aria-labelledby="tip-h"><span class="tip-card__icon">' + icon('bulb') + '</span><div><h2 id="tip-h">' + esc(t('tipToday')) + '</h2><p>' + esc(L(tip.text)) + '</p>' +
+      '<a class="emergency-banner" href="#/kecemasan"><span class="emergency-banner__icon has3d" aria-hidden="true">' + S.img3d('ambulance', 56) + '</span><span><strong>' + esc(t('mod_kecemasan')) + '</strong><span>' + esc(t('mod_kecemasan_d')) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' +
+      (tip ? '<section class="tip-card" aria-labelledby="tip-h"><span class="tip-card__icon has3d" aria-hidden="true">' + S.img3d('bulb', 56) + '</span><div><h2 id="tip-h">' + esc(t('tipToday')) + '</h2><p>' + esc(L(tip.text)) + '</p>' +
         '<div class="row"><span class="chip">' + esc(L(tipCat(tip.cat).name)) + '</span><a href="#/tip">' + esc(t('moreTips')) + '</a></div></div></section>' : '') +
       '<a class="card progress-mini" href="#/pencapaian" aria-label="' + esc(t('myProgress')) + '">' +
       '<span class="progress-mini__stat"><b>' + d.points + '</b><span>' + esc(t('points')) + '</span></span>' +
@@ -178,6 +183,44 @@
       '</div>';
     return { html: html, title: '' };
   };
+
+  /* ---------- Pengumuman klinik ---------- */
+  function annClinicId() { var p = profile(); return p ? p.clinicId : ''; }
+  function fmtDate(ms) { try { return new Date(ms).toLocaleDateString(S.lang() === 'en' ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
+  function annItem(a, hl) {
+    hl = hl || 'h3';
+    var cl = a.clinic === 'semua' ? L({ bm: 'Semua klinik', en: 'All clinics' }) : ((clinicById(a.clinic) || {}).name || '');
+    return '<li class="ann-item' + (a.level === 'penting' ? ' ann-item--penting' : '') + '">' +
+      (a.level === 'penting' ? '<span class="ann-item__tag">' + icon('info', 'width="16" height="16"') + esc(L({ bm: 'Penting', en: 'Important' })) + '</span>' : '') +
+      '<' + hl + ' class="ann-item__t">' + esc(a.title) + '</' + hl + '>' + (a.body ? '<p>' + esc(a.body) + '</p>' : '') +
+      '<p class="ann-item__meta">' + esc(cl) + (a.updated ? ' · ' + esc(fmtDate(a.updated)) : '') + (a.end ? ' · ' + esc(L({ bm: 'Sehingga ', en: 'Until ' }) + fmtDate(a.end)) : '') + '</p>' +
+      (a.link ? '<a class="btn btn--ghost btn--sm" href="' + esc(a.link) + '" target="_blank" rel="noopener noreferrer">' + icon('external') + esc(a.linkText || L({ bm: 'Maklumat lanjut', en: 'More information' })) + '</a>' : '') + '</li>';
+  }
+  function annHome() {
+    if (!S.cloud || !S.cloud.enabled) return '<div id="ann-slot"></div>';
+    var list = S.cloud.announcements(annClinicId());
+    if (!list.length) return '<div id="ann-slot"></div>';
+    return '<div id="ann-slot"><section class="ann" aria-labelledby="ann-h"><div class="ann__head">' + S.img3d('megaphone', 48) +
+      '<h2 id="ann-h">' + esc(L({ bm: 'Pengumuman klinik', en: 'Clinic announcements' })) + '</h2>' +
+      (list.length > 2 ? '<a href="#/pengumuman">' + esc(L({ bm: 'Lihat semua (' + list.length + ')', en: 'See all (' + list.length + ')' })) + '</a>' : '') + '</div>' +
+      '<ul class="ann-list">' + list.slice(0, 2).map(annItem).join('') + '</ul></section></div>';
+  }
+  R.announcements = function () {
+    var list = S.cloud && S.cloud.enabled ? S.cloud.announcements(annClinicId()) : [];
+    var html = '<div class="page">' + backLink('#/') +
+      pageHead(L({ bm: 'Pengumuman klinik', en: 'Clinic announcements' }), L({ bm: 'Makluman terkini daripada klinik anda dan PKD.', en: 'Latest notices from your clinic and the district health office.' }), S.spot('megaphone', 'orange')) +
+      '<div id="ann-page">' + (list.length ? '<ul class="ann-list">' + list.map(function (a) { return annItem(a, 'h2'); }).join('') + '</ul>' : '<p class="card ann-empty">' + esc(L({ bm: 'Tiada pengumuman buat masa ini.', en: 'No announcements right now.' })) + '</p>') + '</div></div>';
+    return { html: html, title: L({ bm: 'Pengumuman', en: 'Announcements' }) };
+  };
+  function syncAnn() {
+    if (!S.cloud || !S.cloud.enabled) return;
+    S.cloud.refreshAnn().then(function (changed) {
+      if (!changed) return;
+      var path = parseHash().path;
+      if ((path === '/' || path === '') && $('#ann-slot', view)) $('#ann-slot', view).outerHTML = annHome();
+      else if (path === '/pengumuman') route();
+    });
+  }
 
   function searchForm(q, live) {
     return '<form class="search-box" role="search" data-form="search"' + (live ? ' data-live="1"' : '') + '>' +
@@ -296,10 +339,10 @@
     var gd = S.store.data().games;
     var html = '<div class="page">' + backLink('#/') +
       pageHead(t('mod_main'), L({ bm: 'Permainan ringkas 1–5 minit. Tiada had masa (kecuali jika anda pilih). Bunyi dimatikan secara lalai.', en: 'Short 1–5 minute games. No time limit (unless you choose one). Sound is off by default.' }), S.spot('game', 'orange')) +
-      (S.data.ncdGames ? '<a class="ncd-feature" href="#/permainan-ncd"><span class="ncd-feature__art" aria-hidden="true">🏥</span><span class="ncd-feature__txt"><span class="ncd-feature__k">' + esc(L({ bm: 'Baharu · Pautan luar', en: 'New · External links' })) + '</span><strong>' + esc(L({ bm: 'Permainan Unit NCD PKD Segamat', en: 'Games from the Segamat NCD Unit' })) + '</strong><span>' + esc(L({ bm: S.data.ncdGames.games.length + ' permainan tentang diabetes, darah tinggi, stres dan penyakit tidak berjangkit.', en: S.data.ncdGames.games.length + ' games on diabetes, high blood pressure, stress and non-communicable diseases.' })) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' : '') +
+      (S.data.ncdGames ? '<a class="ncd-feature" href="#/permainan-ncd"><span class="ncd-feature__art" aria-hidden="true">' + S.img3d('hospital', 64) + '</span><span class="ncd-feature__txt"><span class="ncd-feature__k">' + esc(L({ bm: 'Baharu · Pautan luar', en: 'New · External links' })) + '</span><strong>' + esc(L({ bm: 'Permainan Unit NCD PKD Segamat', en: 'Games from the Segamat NCD Unit' })) + '</strong><span>' + esc(L({ bm: S.data.ncdGames.games.length + ' permainan tentang diabetes, darah tinggi, stres dan penyakit tidak berjangkit.', en: S.data.ncdGames.games.length + ' games on diabetes, high blood pressure, stress and non-communicable diseases.' })) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' : '') +
       '<div class="game-grid">' + S.GAMES.map(function (g) {
         var st = gd[g.id];
-        return '<a class="game-card" href="#/main/' + g.id + '"><span class="game-card__art tone-' + g.tone + '" aria-hidden="true">' + g.emoji + '</span><span>' +
+        return '<a class="game-card" href="#/main/' + g.id + '"><span class="game-card__art tone-' + g.tone + '" aria-hidden="true">' + (GAME3D[g.id] ? S.img3d(GAME3D[g.id], 80) : g.emoji) + '</span><span>' +
           '<span class="game-card__title">' + esc(L(g.title)) + '</span><span class="game-card__desc">' + esc(L(g.desc)) + '</span>' +
           '<span class="row" style="gap:.3rem"><span class="chip">' + icon('clock') + esc(g.minutes + ' ' + t('minutes')) + '</span>' +
           (st && st.completed ? '<span class="chip chip--ok">' + icon('check') + esc(L({ bm: 'Selesai', en: 'Done' })) + '</span>' : '') + '</span></span></a>';
@@ -420,7 +463,7 @@
       '<div class="notice notice--teal">' + icon('external') + '<p>' + esc(L({ bm: 'Permainan ini dibuka di laman luar (Wordwall, Canva atau Game Jolt) dalam tab baharu dan memerlukan internet. Laman Wordwall akan meminta nama sebelum mula — anda boleh menggunakan nama panggilan sahaja. Permainan luar tidak dikira dalam mata dan lencana aplikasi ini.', en: 'These games open on external sites (Wordwall, Canva or Game Jolt) in a new tab and need internet. Wordwall asks for a name before starting — a nickname is fine. External games do not count towards this app’s points and badges.' })) + '</p></div>' +
       '<ol class="ncd-list">' + N.games.map(function (g, i) {
         var pc = g.device === 'pc';
-        return '<li class="ncd-card"><span class="ncd-card__n" aria-hidden="true">' + (i + 1) + '</span><span class="ncd-card__art" aria-hidden="true">' + g.emoji + '</span>' +
+        return '<li class="ncd-card"><span class="ncd-card__n" aria-hidden="true">' + (i + 1) + '</span><span class="ncd-card__art" aria-hidden="true">' + (NCD3D[g.id] ? S.img3d(NCD3D[g.id], 64) : g.emoji) + '</span>' +
           '<div class="ncd-card__body"><h2>' + esc(L(g.title)) + '</h2><p>' + esc(L(g.desc)) + '</p>' +
           '<div class="row" style="gap:.3rem;flex-wrap:wrap"><span class="chip">' + esc(g.platform) + '</span>' +
           '<span class="chip">' + esc(pc ? L({ bm: '💻 Komputer sahaja · perlu muat turun', en: '💻 Computer only · download needed' }) : L({ bm: '📱 Telefon, tablet & komputer', en: '📱 Phone, tablet & computer' })) + '</span>' +
@@ -446,8 +489,8 @@
     var html = '<div class="page start">' +
       '<section class="welcome" aria-labelledby="start-h">' +
       '<div class="welcome__art">' + S.heroArt() + '</div>' +
-      '<h1 id="start-h">' + esc(pr ? L({ bm: 'Tukar nama atau klinik', en: 'Change name or clinic' }) : L({ bm: 'Selamat datang ke Sihat Sambil Tunggu!', en: 'Welcome to Sihat Sambil Tunggu!' })) + '</h1>' +
-      '<p>' + esc(L({ bm: 'Sebelum mula, beritahu kami nama anda dan klinik yang anda kunjungi hari ini.', en: 'Before you start, tell us your name and the clinic you are visiting today.' })) + '</p></section>' +
+      '<h1 id="start-h">' + esc(pr && !pr.age ? L({ bm: 'Satu lagi soalan ringkas', en: 'One more quick question' }) : pr ? L({ bm: 'Tukar nama, klinik atau umur', en: 'Change name, clinic or age' }) : L({ bm: 'Selamat datang ke Sihat Sambil Tunggu!', en: 'Welcome to Sihat Sambil Tunggu!' })) + '</h1>' +
+      '<p>' + esc(pr && !pr.age ? L({ bm: 'Satu soalan baharu: pilih kumpulan umur anda supaya klinik tahu siapa yang menggunakan aplikasi ini.', en: 'One new question: choose your age group so the clinic knows who uses this app.' }) : L({ bm: 'Sebelum mula, beritahu kami nama anda, klinik yang anda kunjungi hari ini dan umur anda.', en: 'Before you start, tell us your name, the clinic you are visiting today and your age.' })) + '</p></section>' +
       '<form class="card start-form" data-form="start" novalidate>' +
       '<div class="field"><label for="st-name"><span class="field__num">1</span>' + esc(L({ bm: 'Nama anda', en: 'Your name' })) + '</label>' +
       '<p class="field__hint" id="st-name-hint">' + esc(L({ bm: 'Nama panggilan pun boleh, contohnya Mak Som atau Pak Ali.', en: 'A nickname is fine, for example Aunty Som or Uncle Ali.' })) + '</p>' +
@@ -463,11 +506,17 @@
       '<div class="field field--sub" id="st-other-wrap"' + (sel === 'lain' ? '' : ' hidden') + '><label for="st-other">' + esc(L({ bm: 'Nama klinik', en: 'Clinic name' })) + '</label>' +
       '<input class="input" id="st-other" name="other" type="text" maxlength="60" autocomplete="off" aria-describedby="st-clinic-err" value="' + esc(otherName) + '"></div>' +
       '<p class="field__err" id="st-clinic-err" hidden></p></div>' +
-      '<div class="notice notice--teal">' + icon('lock') + '<p>' + esc(L({ bm: 'Nama dan klinik hanya disimpan dalam telefon ini supaya aplikasi boleh menyapa anda. Ia tidak dihantar kepada sesiapa, termasuk klinik. Jangan masukkan nombor MyKad atau nombor telefon.', en: 'Your name and clinic are stored only on this phone so the app can greet you. They are not sent to anyone, including the clinic. Do not enter MyKad or phone numbers.' })) + '</p></div>' +
+      ((S.config.ageGroups || []).length ? '<fieldset class="field age-field" aria-describedby="st-age-err"><legend><span class="field__num">3</span>' + esc(L({ bm: 'Umur anda', en: 'Your age' })) + '</legend>' +
+        '<div class="age-grid">' + S.config.ageGroups.map(function (g) {
+          return '<label class="age-opt' + (g.id === 'na' ? ' age-opt--na' : '') + '"><input type="radio" name="age" value="' + esc(g.id) + '"' + (pr && pr.age === g.id ? ' checked' : '') + '><span>' + esc(L(g)) + '</span></label>';
+        }).join('') + '</div><p class="field__err" id="st-age-err" hidden></p></fieldset>' : '') +
+      '<div class="notice notice--teal">' + icon('lock') + '<p>' + esc(S.cloud && S.cloud.enabled
+        ? L({ bm: 'Nama anda hanya disimpan dalam telefon ini. Klinik dan kumpulan umur dihantar TANPA NAMA untuk statistik penggunaan klinik. Anda boleh mematikannya di Tetapan. Jangan masukkan nombor MyKad atau nombor telefon.', en: 'Your name stays on this phone only. Your clinic and age group are sent WITHOUT your name for clinic usage statistics. You can turn this off in Settings. Do not enter MyKad or phone numbers.' })
+        : L({ bm: 'Nama dan klinik hanya disimpan dalam telefon ini supaya aplikasi boleh menyapa anda. Ia tidak dihantar kepada sesiapa, termasuk klinik. Jangan masukkan nombor MyKad atau nombor telefon.', en: 'Your name and clinic are stored only on this phone so the app can greet you. They are not sent to anyone, including the clinic. Do not enter MyKad or phone numbers.' })) + '</p></div>' +
       '<button class="btn btn--accent btn--lg btn--block" type="submit">' + esc(pr ? L({ bm: 'Simpan', en: 'Save' }) : L({ bm: 'Mula belajar', en: 'Start learning' })) + icon('arrowRight') + '</button>' +
       (pr ? '<a class="btn btn--ghost btn--block" style="margin-top:.6rem" href="#/tetapan">' + esc(L({ bm: 'Batal', en: 'Cancel' })) + '</a>' : '') +
       '</form>' +
-      '<a class="emergency-banner" href="#/kecemasan"><span class="emergency-banner__icon">' + icon('siren') + '</span><span><strong>' + esc(t('mod_kecemasan')) + '</strong><span>' + esc(S.safety('alertStaff')) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' +
+      '<a class="emergency-banner" href="#/kecemasan"><span class="emergency-banner__icon has3d" aria-hidden="true">' + S.img3d('ambulance', 56) + '</span><span><strong>' + esc(t('mod_kecemasan')) + '</strong><span>' + esc(S.safety('alertStaff')) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' +
       '<p class="center small muted">' + esc(t('designedBy')) + ' <strong>' + esc(cr.designer) + '</strong> (' + esc(cr.org) + ')</p>' +
       '</div>';
     return {
@@ -495,9 +544,15 @@
       else if (other.length < 3 || !HAS_LETTER.test(other)) cm = L({ bm: 'Sila taip nama klinik.', en: 'Please type the clinic name.' });
     }
     mark(target, !!cm); showErr('st-clinic-err', cm); if (cm) bad.push(target);
+    var ageEl = $('input[name="age"]:checked', f), age = ageEl ? ageEl.value : '';
+    if ((S.config.ageGroups || []).length) {
+      var am = age ? '' : L({ bm: 'Sila pilih kumpulan umur anda (atau “Tidak mahu nyatakan”).', en: 'Please choose your age group (or “Prefer not to say”).' });
+      showErr('st-age-err', am); if (am) bad.push($('input[name="age"]', f));
+    }
     if (bad.length) { bad[0].focus(); return; }
     var c = clinicById(cid);
-    S.store.setProfile({ name: name, clinicId: c ? c.id : 'lain', clinicName: c ? c.name : other });
+    S.store.setProfile({ name: name, clinicId: c ? c.id : 'lain', clinicName: c ? c.name : other, age: age });
+    if (S.cloud) S.cloud.recordVisit();
     qrClinic = null;
     if (parseHash().path === '/mula') location.hash = '#/'; else { route(); window.scrollTo(0, 0); }
     S.toast(L({ bm: 'Terima kasih, ' + name + '! Jom mula belajar.', en: 'Thank you, ' + name + '! Let’s start learning.' }));
@@ -507,7 +562,7 @@
   function installCard() {
     if (isStandalone() || S.store.prefs().hideInstall) return '';
     if (platform() === 'other' && !installEvt) return '';
-    return '<section class="install-card" aria-labelledby="inst-h"><span class="install-card__icon">' + icon('mobile') + '</span><div class="install-card__body">' +
+    return '<section class="install-card" aria-labelledby="inst-h"><span class="install-card__icon has3d" aria-hidden="true">' + S.img3d('phone', 56) + '</span><div class="install-card__body">' +
       '<h2 id="inst-h">' + esc(L({ bm: 'Pasang di telefon anda', en: 'Install on your phone' })) + '</h2>' +
       '<p>' + esc(L({ bm: 'Buka terus dari skrin utama seperti aplikasi biasa. Percuma dan boleh digunakan tanpa internet.', en: 'Open it from your home screen like a normal app. Free and works without internet.' })) + '</p>' +
       '<div class="btn-row"><button type="button" class="btn" data-action="install">' + icon('download') + esc(L({ bm: 'Pasang sekarang', en: 'Install now' })) + '</button>' +
@@ -645,10 +700,10 @@
       (function () {
         var pr = profile(), cc = currentClinic();
         return '<section class="card card--teal"><h2>' + icon('user') + esc(L({ bm: 'Profil saya', en: 'My profile' })) + '</h2>' +
-          (pr ? '<dl class="kv"><dt>' + esc(L({ bm: 'Nama', en: 'Name' })) + '</dt><dd>' + esc(pr.name) + '</dd><dt>' + esc(L({ bm: 'Klinik', en: 'Clinic' })) + '</dt><dd>' + esc(cc ? cc.name : '—') + '</dd></dl>'
+          (pr ? '<dl class="kv"><dt>' + esc(L({ bm: 'Nama', en: 'Name' })) + '</dt><dd>' + esc(pr.name) + '</dd><dt>' + esc(L({ bm: 'Klinik', en: 'Clinic' })) + '</dt><dd>' + esc(cc ? cc.name : '—') + '</dd>' + (pr.age ? '<dt>' + esc(L({ bm: 'Umur', en: 'Age' })) + '</dt><dd>' + esc(ageLabel(pr.age)) + '</dd>' : '') + '</dl>'
             : '<p>' + esc(L({ bm: 'Nama dan klinik belum ditetapkan.', en: 'Name and clinic not set yet.' })) + '</p>') +
-          '<a class="btn btn--ghost" href="#/mula">' + icon('edit') + esc(pr ? L({ bm: 'Tukar nama / klinik', en: 'Change name / clinic' }) : L({ bm: 'Tetapkan nama & klinik', en: 'Set name & clinic' })) + '</a>' +
-          '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Disimpan dalam telefon ini sahaja.', en: 'Stored on this phone only.' })) + '</p></section>';
+          '<a class="btn btn--ghost" href="#/mula">' + icon('edit') + esc(pr ? L({ bm: 'Tukar nama / klinik / umur', en: 'Change name / clinic / age' }) : L({ bm: 'Tetapkan nama & klinik', en: 'Set name & clinic' })) + '</a>' +
+          '<p class="small muted" style="margin:.6rem 0 0">' + esc(S.cloud && S.cloud.enabled ? L({ bm: 'Nama disimpan dalam telefon ini sahaja.', en: 'Your name is stored on this phone only.' }) : L({ bm: 'Disimpan dalam telefon ini sahaja.', en: 'Stored on this phone only.' })) + '</p></section>';
       })() +
       '<section class="card"><h2>' + icon('text') + esc(t('textSize')) + '</h2>' + seg('font', [['normal', 'A  ' + t('normal')], ['besar', 'A+ ' + t('large')], ['sangat', 'A++ ' + t('xlarge')]]) +
       '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Contoh: Jaga kesihatan, amalkan gaya hidup sihat.', en: 'Example: Take care of your health, live a healthy lifestyle.' })) + '</p></section>' +
@@ -657,22 +712,28 @@
       '<section class="card"><h2>' + icon('refresh') + esc(t('motion')) + '</h2>' + seg('motion', [['false', t('off')], ['true', t('on')]]) + '</section>' +
       '<section class="card"><h2>' + icon('volume') + esc(t('sound')) + '</h2>' + seg('sound', [['false', t('off')], ['true', t('on')]]) +
       '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Dimatikan secara lalai supaya sesuai di ruang menunggu yang tenang.', en: 'Off by default to suit a quiet waiting area.' })) + '</p></section>' +
+      (S.cloud && S.cloud.enabled ? '<section class="card"><h2>' + icon('chart') + esc(L({ bm: 'Statistik tanpa nama', en: 'Anonymous statistics' })) + '</h2>' + seg('stats', [['true', t('on')], ['false', t('off')]]) +
+        '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Sekali sehari, aplikasi menghantar klinik, kumpulan umur dan bahasa anda — tanpa nama — supaya klinik tahu siapa yang menggunakannya. Nama anda tidak pernah dihantar.', en: 'Once a day, the app sends your clinic, age group and language — without your name — so the clinic knows who uses it. Your name is never sent.' })) + '</p></section>' : '') +
       '<section class="card"><h2>' + icon('volume') + esc(L({ bm: 'Uji bacaan suara', en: 'Test read-aloud' })) + '</h2><div id="readable"><p>' + esc(L({ bm: 'Selamat datang ke Sihat Sambil Tunggu. Jom jaga kesihatan bersama.', en: 'Welcome to Sihat Sambil Tunggu. Let us take care of our health together.' })) + '</p></div>' + ttsBar() + '</section>' +
       '<section class="card card--red"><h2>' + icon('trash') + esc(t('deleteData')) + '</h2><p class="small">' + esc(L({ bm: 'Memadam nama, klinik, tetapan dan kemajuan permainan pada peranti ini. Gunakan ini juga jika telefon dikongsi dengan orang lain.', en: 'Deletes your name, clinic, settings and game progress on this device. Use this too if the phone is shared with someone else.' })) + '</p><button type="button" class="btn btn--danger" data-action="reset">' + icon('trash') + esc(t('deleteData')) + '</button></section>' +
-      '<ul class="list-links">' + listLink('#/pasang', L({ bm: 'Pasang di telefon', en: 'Install on your phone' }), L({ bm: 'iPhone & Android — buka dari skrin utama', en: 'iPhone & Android — open from the home screen' }), 'mobile', 'orange') + listLink('#/tentang', t('about'), L({ bm: 'Penafian, privasi & cara guna', en: 'Disclaimer, privacy & how to use' }), 'info', 'teal') + listLink('#/rujukan', t('references'), L({ bm: 'Sumber kandungan & status semakan', en: 'Content sources & review status' }), 'book', 'blue') + '</ul></div>';
+      '<ul class="list-links">' + listLink('#/pasang', L({ bm: 'Pasang di telefon', en: 'Install on your phone' }), L({ bm: 'iPhone & Android — buka dari skrin utama', en: 'iPhone & Android — open from the home screen' }), 'mobile', 'orange') + listLink('#/tentang', t('about'), L({ bm: 'Penafian, privasi & cara guna', en: 'Disclaimer, privacy & how to use' }), 'info', 'teal') + listLink('#/rujukan', t('references'), L({ bm: 'Sumber kandungan & status semakan', en: 'Content sources & review status' }), 'book', 'blue') +
+      (S.cloud && S.cloud.enabled ? listLink('admin.html', L({ bm: 'Log masuk pendaftar', en: 'Staff login' }), L({ bm: 'Untuk petugas klinik: pengumuman & analisis', en: 'For clinic staff: announcements & analytics' }), 'key', 'purple') : '') + '</ul></div>';
     return { html: html, title: t('settings') };
   };
 
   /* ---------- Tentang ---------- */
   R.about = function () {
     var cr = S.config.credit;
-    var flow = [['clinic', { bm: 'Pesakit hadir ke Klinik Kesihatan', en: 'Patient arrives at the clinic' }], ['clock', { bm: 'Menunggu giliran konsultasi', en: 'Waiting for consultation' }], ['qr', { bm: 'Imbas kod QR Sihat Sambil Tunggu', en: 'Scan the Sihat Sambil Tunggu QR code' }], ['phone', { bm: 'Buka aplikasi melalui telefon', en: 'Open the app on a phone' }], ['user', { bm: 'Masukkan nama & pilih klinik', en: 'Enter name & choose clinic' }], ['book', { bm: 'Belajar kesihatan dan bermain kuiz', en: 'Learn about health and play quizzes' }], ['pulse', { bm: 'Konsultasi bersama doktor — lebih bersedia', en: 'Consult the doctor — better prepared' }]];
+    var flow = [['clinic', { bm: 'Pesakit hadir ke Klinik Kesihatan', en: 'Patient arrives at the clinic' }], ['clock', { bm: 'Menunggu giliran konsultasi', en: 'Waiting for consultation' }], ['qr', { bm: 'Imbas kod QR Sihat Sambil Tunggu', en: 'Scan the Sihat Sambil Tunggu QR code' }], ['phone', { bm: 'Buka aplikasi melalui telefon', en: 'Open the app on a phone' }], ['user', { bm: 'Masukkan nama, pilih klinik & umur', en: 'Enter name, choose clinic & age' }], ['book', { bm: 'Belajar kesihatan dan bermain kuiz', en: 'Learn about health and play quizzes' }], ['pulse', { bm: 'Konsultasi bersama doktor — lebih bersedia', en: 'Consult the doctor — better prepared' }]];
     var html = '<div class="page">' + backLink('#/') +
       pageHead(t('about'), S.L(S.config.tagline), '<div style="width:100%">' + S.logo() + '</div>') + ttsBar() +
       '<div id="readable"><section class="card"><h2>' + icon('info') + esc(L({ bm: 'Apakah Sihat Sambil Tunggu?', en: 'What is Sihat Sambil Tunggu?' })) + '</h2><p>' + esc(L({ bm: 'Platform pendidikan kesihatan digital yang mengubah masa menunggu di Klinik Kesihatan kepada peluang belajar yang interaktif. Ia ialah platform pendidikan — bukan untuk diagnosis atau rawatan.', en: 'A digital health education platform that turns waiting time at health clinics into interactive learning. It is an education platform — not for diagnosis or treatment.' })) + '</p></section>' +
       '<section class="card"><h2>' + icon('qr') + esc(L({ bm: 'Konsep pelaksanaan di Klinik Kesihatan', en: 'How it works at the clinic' })) + '</h2><ol class="flow">' + flow.map(function (f) { return '<li><span class="ic">' + icon(f[0]) + '</span>' + esc(L(f[1])) + '</li>'; }).join('') + '</ol></section>' +
       '<section class="card card--yellow"><h2>' + icon('shield') + esc(t('disclaimerTitle')) + '</h2><p>' + esc(S.SAFETY.disclaimer.bm) + '</p>' + (S.lang() === 'en' ? '<p>' + esc(S.SAFETY.disclaimer.en) + '</p>' : '') + '</section>' +
-      '<section class="card"><h2>' + icon('lock') + esc(t('privacy')) + '</h2>' + list({
+      '<section class="card"><h2>' + icon('lock') + esc(t('privacy')) + '</h2>' + list(S.cloud && S.cloud.enabled ? {
+        bm: ['Pesakit tidak perlu mendaftar atau log masuk. Log masuk hanya untuk petugas klinik (pendaftar).', 'Nama (atau nama panggilan) anda hanya disimpan dalam telefon anda untuk ucapan selamat datang. Ia tidak dihantar kepada sesiapa — termasuk klinik dan pembangun aplikasi.', 'Sekali sehari, aplikasi menghantar statistik TANPA NAMA ke pelayan Firebase (Google, Singapura): klinik yang dipilih, kumpulan umur, bahasa, sama ada aplikasi dipasang, versi aplikasi dan masa. Tiada nama, pengecam peranti, lokasi atau alamat IP disimpan dalam rekod ini. Nama klinik “lain-lain” yang ditaip tidak dihantar.', 'Statistik ini membantu klinik mengetahui klinik dan kumpulan umur yang paling banyak menggunakan aplikasi. Anda boleh mematikannya di Tetapan → Statistik tanpa nama.', 'Pengumuman klinik dimuat turun daripada pelayan yang sama dan disimpan dalam telefon untuk bacaan luar talian.', 'Tiada nombor MyKad, nombor telefon, lokasi atau rekod perubatan diminta atau dikumpul. Tiada iklan atau penjejakan pihak ketiga.', 'Nama, klinik, umur, tetapan dan kemajuan permainan boleh dipadam bila-bila masa di Tetapan → Padam semua data saya.', 'Nilai yang dimasukkan dalam penerokaan bacaan dan kalkulator BMI tidak disimpan.'],
+        en: ['Patients do not need to register or log in. Login is only for clinic staff.', 'Your name (or nickname) is stored only on your phone for the welcome greeting. It is not sent to anyone — including the clinic and the app developer.', 'Once a day, the app sends ANONYMOUS statistics to a Firebase server (Google, Singapore): the clinic chosen, age group, language, whether the app is installed, app version and time. No name, device identifier, location or IP address is stored in this record. A typed “other” clinic name is not sent.', 'These statistics help the clinic see which clinics and age groups use the app most. You can turn this off in Settings → Anonymous statistics.', 'Clinic announcements are downloaded from the same server and stored on your phone for offline reading.', 'No MyKad numbers, phone numbers, location or medical records are requested or collected. No ads or third-party tracking.', 'Your name, clinic, age, settings and game progress can be deleted any time in Settings → Delete all my data.', 'Values entered in the reading explorers and BMI calculator are not stored.']
+      } : {
         bm: ['Tiada pendaftaran, log masuk atau akaun.', 'Nama (atau nama panggilan) dan klinik yang anda pilih hanya disimpan dalam telefon anda untuk ucapan selamat datang. Ia tidak dihantar kepada sesiapa — termasuk klinik dan pembangun aplikasi.', 'Tiada nombor MyKad, nombor telefon, lokasi atau rekod perubatan diminta atau dikumpul.', 'Tiada penjejakan pihak ketiga, iklan atau analitik.', 'Nama, klinik, tetapan dan kemajuan permainan boleh dipadam bila-bila masa di Tetapan → Padam semua data saya.', 'Nilai yang dimasukkan dalam penerokaan bacaan dan kalkulator BMI tidak disimpan.'],
         en: ['No registration, login or account.', 'The name (or nickname) and clinic you choose are stored only on your phone for the welcome greeting. They are not sent to anyone — including the clinic and the app developer.', 'No MyKad numbers, phone numbers, location or medical records are requested or collected.', 'No third-party tracking, advertising or analytics.', 'Your name, clinic, settings and game progress can be deleted any time in Settings → Delete all my data.', 'Values entered in the reading explorers and BMI calculator are not stored.']
       }) + '</section>' +
@@ -724,7 +785,8 @@
     [/^\/rujukan$/, function () { return R.refs(); }],
     [/^\/mula$/, function () { return R.start(); }],
     [/^\/permainan-ncd$/, function () { return R.ncdGames(); }],
-    [/^\/pasang$/, function () { return R.install(); }]
+    [/^\/pasang$/, function () { return R.install(); }],
+    [/^\/pengumuman$/, function () { return R.announcements(); }]
   ];
 
   function parseHash() {
@@ -755,6 +817,7 @@
     currentPath = ph.path;
     if (!samePage) window.scrollTo(0, 0);
     if (out.after) out.after();
+    if (ph.path === '/' || ph.path === '' || ph.path === '/pengumuman') syncAnn();
     var h1 = $('h1', view);
     if (h1 && document.activeElement !== $('#q')) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
   }
@@ -777,6 +840,15 @@
     $('#btn-lang').setAttribute('aria-label', t('lang') + ': ' + (S.lang() === 'bm' ? 'English' : 'Bahasa Melayu'));
     $('#btn-settings').innerHTML = icon('text') + '<span>' + esc(t('settings')) + '</span>';
     $('#btn-settings').setAttribute('aria-label', t('settings'));
+    var staff = $('#btn-staff');
+    if (staff) {
+      if (S.cloud && S.cloud.enabled) {
+        staff.hidden = false;
+        staff.innerHTML = icon('key') + '<span>' + esc(L({ bm: 'Pendaftar', en: 'Staff' })) + '</span>';
+        staff.setAttribute('aria-label', L({ bm: 'Log masuk pendaftar (petugas klinik sahaja)', en: 'Staff login (clinic staff only)' }));
+        staff.setAttribute('title', L({ bm: 'Log masuk pendaftar — untuk petugas klinik sahaja', en: 'Staff login — for clinic staff only' }));
+      } else staff.hidden = true;
+    }
     $('#bottom-nav').innerHTML = '<ul>' +
       '<li><a href="#/" data-nav="home">' + icon('home') + esc(t('home')) + '</a></li>' +
       '<li><a href="#/cari" data-nav="search">' + icon('search') + esc(t('search')) + '</a></li>' +
@@ -945,6 +1017,7 @@
     window.addEventListener('hashchange', route);
     route();
     if (clinicToast) S.toast(clinicToast);
+    if (S.cloud) { S.cloud.recordVisit(); window.addEventListener('online', function () { S.cloud.recordVisit(); syncAnn(); }); }
 
     // Aplikasi Web Progresif — hanya melalui HTTPS / localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

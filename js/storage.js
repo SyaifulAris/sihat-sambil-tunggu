@@ -1,8 +1,10 @@
 /* =========================================================
    Storan tempatan (localStorage) — tetapan, kemajuan permainan
-   dan profil ringkas (nama panggilan + klinik dikunjungi) yang
-   dimasukkan sendiri oleh pesakit. Semua kekal DALAM TELEFON
-   pesakit sahaja — tiada pelayan, tiada penghantaran data.
+   dan profil ringkas (nama panggilan, klinik dikunjungi dan
+   kumpulan umur) yang dimasukkan sendiri oleh pesakit.
+   Nama kekal DALAM TELEFON sahaja. Hanya statistik tanpa nama
+   (klinik, kumpulan umur, bahasa) dihantar — lihat js/cloud.js —
+   dan pesakit boleh mematikannya di Tetapan.
    Tiada nombor MyKad, telefon atau bacaan klinikal disimpan.
    ========================================================= */
 (function () {
@@ -13,7 +15,7 @@
   function blank() {
     return {
       v: 1,
-      prefs: { font: 'normal', contrast: false, motion: false, lang: 'bm', sound: false },
+      prefs: { font: 'normal', contrast: false, motion: false, lang: 'bm', sound: false, stats: true },
       topics: {},        // id topik -> true
       topicQuiz: {},     // id topik -> true (kuiz topik selesai)
       quizzes: 0,        // bilangan kuiz/permainan selesai
@@ -22,7 +24,7 @@
       games: {},         // id -> { plays, best, completed }
       badges: {},        // id -> tarikh (YYYY-MM-DD)
       seenQ: [],         // id soalan terkini (elak ulangan)
-      profile: null,     // { name, clinicId, clinicName, since } — hanya dalam peranti
+      profile: null,     // { name, clinicId, clinicName, age, since } — nama hanya dalam peranti
       aedes: null,       // { stars: {1..4}, best } — kemajuan peringkat Pemburu Aedes
       garden: null       // { cur, grown[], medals{}, acts{} } — Taman Minda Hijau
     };
@@ -99,6 +101,7 @@
         name: String(p.name || '').slice(0, 40),
         clinicId: String(p.clinicId || '').slice(0, 60),
         clinicName: String(p.clinicName || '').slice(0, 80),
+        age: String(p.age || (d.profile && d.profile.age) || '').slice(0, 8),
         since: (d.profile && d.profile.since) || (today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0'))
       };
       save();

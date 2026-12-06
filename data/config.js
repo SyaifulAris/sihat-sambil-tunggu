@@ -25,10 +25,38 @@ SST.config = {
     }
   },
 
-  /* SKRIN MULA — pesakit memasukkan nama dan memilih klinik yang dikunjungi.
-     Nama & klinik HANYA disimpan dalam telefon pesakit (localStorage),
-     tidak dihantar ke mana-mana. Tukar kepada false untuk mematikan. */
+  /* SKRIN MULA — pesakit memasukkan nama, memilih klinik dan kumpulan umur.
+     Nama HANYA disimpan dalam telefon pesakit (localStorage), tidak dihantar
+     ke mana-mana. Tukar kepada false untuk mematikan skrin mula. */
   askVisitorName: true,
+
+  /* Kumpulan umur di skrin mula (untuk statistik tanpa nama). Jangan tukar
+     'id' selepas data mula dikumpul — ia juga disemak oleh firestore.rules. */
+  ageGroups: [
+    { id: '0-12',  bm: '12 tahun ke bawah', en: '12 or under' },
+    { id: '13-17', bm: '13–17 tahun', en: '13–17' },
+    { id: '18-29', bm: '18–29 tahun', en: '18–29' },
+    { id: '30-39', bm: '30–39 tahun', en: '30–39' },
+    { id: '40-49', bm: '40–49 tahun', en: '40–49' },
+    { id: '50-59', bm: '50–59 tahun', en: '50–59' },
+    { id: '60-69', bm: '60–69 tahun', en: '60–69' },
+    { id: '70+',   bm: '70 tahun ke atas', en: '70 or over' },
+    { id: 'na',    bm: 'Tidak mahu nyatakan', en: 'Prefer not to say' }
+  ],
+
+  /* PELAYAN (Firebase) — untuk pengumuman klinik, akaun pendaftar dan
+     statistik penggunaan tanpa nama. Konfigurasi web Firebase BUKAN rahsia;
+     keselamatan dikawal oleh firestore.rules. Biarkan projectId '' untuk
+     menjalankan aplikasi tanpa pelayan (luar talian sepenuhnya). */
+  firebase: {
+    apiKey: 'AIzaSyDWDGlSdyGUQn_whm2JVje0P5d1CluLRZ4',
+    authDomain: 'sihat-sambil-tunggu.firebaseapp.com',
+    projectId: 'sihat-sambil-tunggu',
+    appId: '1:826503602723:web:02aea77f3e438d90bbc796'
+  },
+  /* Superadmin: boleh menambah/membuang pendaftar. Emel yang sama juga
+     ditetapkan dalam firestore.rules (wajib dikemas kini serentak). */
+  superAdmins: ['syaifularis88@gmail.com'],
 
   /* Senarai klinik untuk dipilih pesakit. Sumber: laman web PKD Segamat,
      "Senarai Klinik Kesihatan" (jknjohor.moh.gov.my/pkdsegamat), dirujuk 2 Dis 2026.
@@ -63,8 +91,8 @@ SST.config = {
   },
 
   emergencyNumber: '999',
-  version: '1.3.0',
-  releaseDate: '2026-12-02',
+  version: '1.4.0',
+  releaseDate: '2026-12-06',
 
   /* Status keseluruhan kandungan. Tukar kepada 'disemak' hanya selepas
      semakan klinikal rasmi direkodkan dalam CONTENT_REVIEW.md. */

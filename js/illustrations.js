@@ -96,6 +96,10 @@
     flower: '<circle cx="12" cy="9" r="2.6"/><path d="M12 6.4c0-2.6 1.3-3.9 2.6-3.9s2.3 1.6 1.3 3.4M14.6 8.2c2.4-.9 4.1-.3 4.4 1s-.9 2.6-2.9 2.6M14.4 10.8c1.5 2 1.5 3.8.4 4.5s-2.6-.1-3.2-2M9.6 10.8c-1.5 2-1.5 3.8-.4 4.5s2.6-.1 3.2-2M9.4 8.2c-2.4-.9-4.1-.3-4.4 1s.9 2.6 2.9 2.6M12 6.4C12 3.8 10.7 2.5 9.4 2.5S7.1 4.1 8.1 5.9M12 13v9M12 18c-2.5-.2-4-1.5-4.5-3.5 2.3 0 3.8 1.2 4.5 3.5z"/>',
     sprout: '<path d="M12 21v-9"/><path d="M12 12C12 7.5 9 5 4.5 5c0 4.5 3 7 7.5 7zM12 14c0-4 2.6-6.5 7-6.5 0 4-2.6 6.5-7 6.5z"/><path d="M7 21h10"/>',
     medal: '<circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 2.5h4l2 5 2-5h4L15.5 10"/><path d="m12 12.3.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>',
+    chart: '<path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="15.5" y="9" width="3" height="9" rx="1"/>',
+    megaphone: '<path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M18.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M8 15l1.2 4.2a1 1 0 0 0 1 .8H11"/>',
+    logout: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/>',
+    key: '<circle cx="7.5" cy="15.5" r="4"/><path d="M10.4 12.6 20 3"/><path d="M16.5 6.5l3 3"/><path d="M13.8 9.2l2.4 2.4"/>',
     external: '<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     share: '<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5.5 11v8a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-8"/>',
     dots: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
@@ -126,8 +130,32 @@
   };
   S.TONES = TONES;
 
+  /* ---- Ikon 3D (Microsoft Fluent Emoji 3D, lesen MIT) ----
+     Fail di assets/3d/<kunci>.webp. Imej hiasan sahaja (alt kosong). */
+  var A3D = {
+    search: 'search', book: 'books', game: 'game', pulse: 'stethoscope', pill: 'pill', clinic: 'hospital', bulb: 'bulb',
+    award: 'trophy', sliders: 'gear', mobile: 'phone', heart: 'heart', virus: 'microbe', baby: 'baby', brain: 'brain',
+    elder: 'older', tooth: 'tooth', factory: 'factory', drop: 'blood', sun: 'sun', lungs: 'lungs', water: 'droplet',
+    utensils: 'plate', shield: 'shield', hand: 'hand', family: 'users', scale: 'scale', ruler: 'ruler', thermo: 'thermo',
+    users: 'users', syringe: 'syringe', run: 'run', clipboard: 'clipboard', check: 'check', mosquito: 'mosquito',
+    flower: 'hibiscus', plate: 'plate', puzzle: 'puzzle', wheel: 'wheel', timer: 'stopwatch', detective: 'detective',
+    apple: 'salad', siren: 'ambulance', megaphone: 'megaphone', bell: 'bell', lock: 'lockkey', chart: 'barchart',
+    calendar: 'calendar', star: 'star', medal: 'medal', sprout: 'seedling', key: 'key', user: 'bust'
+  };
+  S.A3D = A3D;
+  /* Ikon 3D mengikut kunci fail (cth. 'hospital') atau nama ikon aplikasi (cth. 'clinic') */
+  S.img3d = function (key, size, cls) {
+    var f = A3D[key] || key;
+    return '<img class="i3d' + (cls ? ' ' + cls : '') + '" src="assets/3d/' + f + '.webp" alt="" width="' + (size || 64) + '" height="' + (size || 64) + '" decoding="async" draggable="false">';
+  };
+  S.has3d = function (name) { return !!A3D[name]; };
+
   /* ---- Ilustrasi “spot” untuk kepala halaman ---- */
   S.spot = function (name, tone) {
+    if (A3D[name]) return '<span class="spot3d spot3d--' + (TONES[tone] ? tone : 'teal') + '" aria-hidden="true">' + S.img3d(name, 120) + '</span>';
+    return S.spotSvg(name, tone);
+  };
+  S.spotSvg = function (name, tone) {
     var c = TONES[tone] || TONES.teal;
     return '<svg viewBox="0 0 140 112" aria-hidden="true" focusable="false">' +
       '<path d="M18 34C26 10 66 2 94 10s46 28 40 58-34 40-64 38S6 92 8 66s2-22 10-32z" fill="' + c.bg + '"/>' +
@@ -169,7 +197,18 @@
   };
 
   /* ---- Ilustrasi utama: menunggu giliran di klinik ---- */
-  S.heroArt = function () {
+  /* ---- Ilustrasi utama 3D: klinik dikelilingi objek kesihatan ---- */
+  S.heroArt = function (label) {
+    var o = [['stethoscope', 'o1'], ['pill', 'o2'], ['apple', 'o3'], ['heart', 'o4'], ['syringe', 'o5'], ['sparkles', 'o6']];
+    return '<div class="scene3d" role="img" aria-label="' + (label || 'Ilustrasi 3D: Klinik Kesihatan dikelilingi stetoskop, ubat, epal dan jantung') + '">' +
+      '<span class="scene3d__glow"></span><span class="scene3d__disc"></span>' +
+      S.img3d('hospital', 220, 'scene3d__main') +
+      o.map(function (x) { return S.img3d(x[0], 96, 'scene3d__o scene3d__' + x[1]); }).join('') +
+      '</div>';
+  };
+
+  /* Ilustrasi 2D asal (simpanan) */
+  S.heroArtSvg = function () {
     return '<svg viewBox="0 0 400 236" role="img" aria-label="Ilustrasi: pakcik dan makcik belajar kesihatan melalui telefon sambil menunggu giliran di Klinik Kesihatan" focusable="false">' +
       '<path d="M30 70C48 18 150 6 206 30s124 4 160 40 26 128-34 146-232 18-282-14S12 120 30 70z" fill="#E3F3F0"/>' +
       '<circle cx="352" cy="36" r="14" fill="#FFD9A8"/>' +

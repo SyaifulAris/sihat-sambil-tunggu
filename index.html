@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://firestore.googleapis.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Sihat Sambil Tunggu</title>
   <meta name="description" content="Sihat Sambil Tunggu — Sambil Menunggu, Tambah Ilmu Kesihatan. Platform pendidikan kesihatan untuk pesakit yang menunggu giliran di Klinik Kesihatan. Reka bentuk oleh Dr Syaiful Aris (PKD Segamat).">
@@ -26,6 +26,7 @@
       <a class="brand" id="brand" href="#/">Sihat Sambil Tunggu</a>
       <button type="button" class="head-btn" id="btn-lang">EN</button>
       <a class="head-btn" id="btn-settings" href="#/tetapan">Tetapan</a>
+      <a class="head-btn head-btn--staff" id="btn-staff" href="admin.html">Pendaftar</a>
     </div>
   </header>
 
@@ -58,6 +59,8 @@
   <script src="js/i18n.js" defer></script>
   <script src="js/illustrations.js" defer></script>
   <script src="js/storage.js" defer></script>
+  <script src="js/fsrest.js" defer></script>
+  <script src="js/cloud.js" defer></script>
   <script src="js/accessibility.js" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/calculators.js" defer></script>

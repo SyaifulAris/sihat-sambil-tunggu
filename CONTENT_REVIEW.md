@@ -175,6 +175,9 @@ Bahagian umum (`medGeneral`): Rintangan Antimikrob · Penggunaan ubat selamat ·
 | Permainan Unit NCD PKD Segamat — 8 pautan luar (kandungan milik Unit NCD; tidak disalin) | `data/ncd-games.js` | 8 | Unit NCD PKD Segamat | ☐ Sahkan pautan & keterangan |
 | Pemburu Aedes (10 objek) | `js/games.js` → `SPOTS` | 10 | | ☐ Draf |
 | Penafian & mesej keselamatan | `js/i18n.js` → `SAFETY` | — | | ☐ Draf |
+| Notis privasi statistik tanpa nama (skrin mula, Tetapan, Tentang) | `js/app.js` | 3 | Pegawai perlindungan data / PKD | ☐ Sahkan kepatuhan PDPA 2010 & dasar data KKM |
+| Kumpulan umur skrin mula | `data/config.js` → `ageGroups` | 9 | | ☐ Draf |
+| Pengumuman klinik (dimasukkan oleh pendaftar melalui Portal Pendaftar) | Firestore `announcements` | — | Ketua klinik / PKD | ☐ Tetapkan siapa meluluskan pengumuman |
 
 ---
 

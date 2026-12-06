@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ms" data-font="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://*.firebaseapp.com https://apis.google.com https://accounts.google.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portal Pendaftar · Sihat Sambil Tunggu</title>
+  <meta name="theme-color" content="#0E6E68">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm-body">
+  <a class="skip-link" href="#admin">Langkau ke kandungan</a>
+  <header class="app-header">
+    <div class="app-header__inner adm-header">
+      <a class="brand" id="brand" href="./" aria-label="Kembali ke aplikasi Sihat Sambil Tunggu"></a>
+      <div class="adm-header__right" id="adm-head"></div>
+    </div>
+  </header>
+
+  <main id="admin" class="adm-main" tabindex="-1">
+    <noscript><div class="card"><h1>Portal Pendaftar</h1><p>Sila aktifkan JavaScript untuk log masuk.</p></div></noscript>
+  </main>
+
+  <div class="adm-toast" id="adm-toast" role="status" aria-live="polite"></div>
+
+  <script src="data/config.js" defer></script>
+  <script src="js/illustrations.js" defer></script>
+  <script src="js/fsrest.js" defer></script>
+  <script src="js/vendor/firebase-app-compat.js" defer></script>
+  <script src="js/vendor/firebase-auth-compat.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

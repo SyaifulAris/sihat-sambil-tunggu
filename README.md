@@ -2,13 +2,14 @@
 
 **Sambil Menunggu, Tambah Ilmu Kesihatan**
 
-Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Klinik Kesihatan. Pesakit mengimbas kod QR di ruang menunggu, memasukkan nama dan klinik yang dikunjungi, dan terus belajar melalui telefon — tanpa akaun, tanpa Play Store/App Store. Nama dan klinik hanya disimpan dalam telefon pesakit; tiada data dihantar ke mana-mana.
+Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Klinik Kesihatan. Pesakit mengimbas kod QR di ruang menunggu, memasukkan nama, klinik dan kumpulan umur, dan terus belajar melalui telefon — tanpa akaun, tanpa Play Store/App Store. Nama kekal dalam telefon pesakit; hanya statistik **tanpa nama** (klinik, kumpulan umur, bahasa) dihantar supaya klinik dapat melihat analisis penggunaan. Petugas klinik log masuk ke **Portal Pendaftar** untuk mengemas kini pengumuman dan melihat analisis.
 
 🌐 **Aplikasi:** <https://syaifularis.github.io/sihat-sambil-tunggu/>
 🖨️ **Poster QR:** <https://syaifularis.github.io/sihat-sambil-tunggu/poster.html>
+🔑 **Portal Pendaftar:** <https://syaifularis.github.io/sihat-sambil-tunggu/admin.html>
 
 > Reka bentuk oleh **Dr Syaiful Aris (PKD Segamat)**
-> Versi 1.3.0 · Disember 2026 · Status kandungan: **DRAF — menunggu semakan klinikal**
+> Versi 1.4.0 · Disember 2026 · Status kandungan: **DRAF — menunggu semakan klinikal**
 
 ⚠️ Aplikasi ini ialah platform **pendidikan** sahaja — bukan untuk diagnosis atau rawatan. Ia **bukan** aplikasi rasmi Kementerian Kesihatan Malaysia dan tidak menggunakan logo rasmi KKM.
 
@@ -24,10 +25,11 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 6. [Kemas kini kandungan kesihatan](#kemas-kini-kandungan-kesihatan)
 7. [Kemas kini aplikasi tanpa merosakkannya](#kemas-kini-aplikasi-tanpa-merosakkannya)
 8. [Pasang di iPhone & Android](#pasang-di-iphone--android)
-9. [Privasi & keselamatan](#privasi--keselamatan)
-10. [Laporan pengujian](#laporan-pengujian)
-11. [Senarai semak pelaksanaan](#senarai-semak-pelaksanaan)
-12. [Had yang diketahui](#had-yang-diketahui)
+9. [Portal Pendaftar, pengumuman & analisis](#portal-pendaftar-pengumuman--analisis)
+10. [Privasi & keselamatan](#privasi--keselamatan)
+11. [Laporan pengujian](#laporan-pengujian)
+12. [Senarai semak pelaksanaan](#senarai-semak-pelaksanaan)
+13. [Had yang diketahui](#had-yang-diketahui)
 
 ---
 
@@ -35,7 +37,9 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 
 | Modul | Apa yang ada |
 |---|---|
-| 👤 **Skrin mula** | Pesakit memasukkan nama (atau nama panggilan) dan memilih klinik yang dikunjungi (11 Klinik Kesihatan daerah Segamat + "Lain-lain"). Laman utama menyapa "Selamat datang, Mak Som!". Kod QR khusus klinik memilih klinik secara automatik. Halaman kecemasan tetap boleh dibuka tanpa mengisi nama. |
+| 👤 **Skrin mula** | Pesakit memasukkan nama (atau nama panggilan), memilih klinik yang dikunjungi (11 Klinik Kesihatan daerah Segamat + "Lain-lain") dan **kumpulan umur** (butang besar; ada pilihan "Tidak mahu nyatakan"). Laman utama menyapa "Selamat datang, Mak Som!". Kod QR khusus klinik memilih klinik secara automatik. Halaman kecemasan tetap boleh dibuka tanpa mengisi nama. |
+| 📣 **Pengumuman klinik** | Pengumuman daripada pendaftar dipaparkan di laman utama (klinik pesakit + "Semua klinik"; "Penting" dipaparkan dahulu) dan di `#/pengumuman`. Disimpan dalam telefon untuk bacaan luar talian. |
+| 🔑 **Portal Pendaftar** (`admin.html`) | Log masuk dengan Google atau emel/kata laluan. **Analisis**: jumlah lawatan, mengikut hari, klinik, kumpulan umur dan waktu; penapis tempoh & klinik; jadual & CSV. **Pengumuman**: cipta, sunting, jadualkan, nyahaktif, padam (dengan pratonton telefon). **Pendaftar** (superadmin): tambah/buang petugas, peranan & klinik. Butang **Pendaftar** 🔑 di kepala aplikasi. |
 | 📲 **Pasang di telefon** | Butang **Pasang sekarang** (Android/Chrome) dan panduan langkah demi langkah untuk **iPhone (Safari, termasuk iOS 26)** dan **Android**. Selepas dipasang, ikon muncul di skrin utama dan aplikasi dibuka seperti aplikasi biasa. |
 | 🔍 **Cari Penyakit** | Carian kabur BM/EN dengan istilah harian & salah ejaan (cth. "kencing manis", "semput", "angin ahmar", "kencng manis"). Hasil carian tidak membayangkan diagnosis. |
 | 📚 **Jom Belajar Kesihatan** | **56 topik** dalam 7 kategori. Setiap topik: 13 bahagian berstruktur (apakah, punca, gejala, risiko, cara merebak, pencegahan, komplikasi, rawatan umum, bila jumpa doktor, tanda bahaya, soalan untuk doktor, kuiz, rujukan & status semakan). |
@@ -53,7 +57,7 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 | 🖨️ **Poster QR** | `poster.html` menjana kod QR secara automatik untuk dicetak (A4) — umum atau **khusus bagi setiap klinik**. |
 | 🌐 **Dwibahasa** | Bahasa Melayu (lalai) dan English. Mesej keselamatan konsisten dalam kedua-dua bahasa. |
 
-Semua ilustrasi dilukis khas dalam SVG (ringan, tajam pada semua skrin, berfungsi luar talian) — tiada imej luar, tiada logo rasmi.
+**Reka bentuk v1.4:** ilustrasi utama dan ikon modul, kategori, permainan serta kepala halaman menggunakan **imej 3D** (Microsoft Fluent Emoji 3D, lesen MIT) yang dihoskan sendiri dalam `assets/3d/` (WebP, ±5 KB setiap satu, berfungsi luar talian). Fon **Atkinson Hyperlegible Next** (Braille Institute, SIL OFL) direka khas untuk pembaca berpenglihatan rendah — sesuai untuk warga emas. Ikon garis dan ilustrasi lain dilukis dalam SVG. Tiada logo rasmi.
 
 ---
 
@@ -63,6 +67,8 @@ Semua ilustrasi dilukis khas dalam SVG (ringan, tajam pada semua skrin, berfungs
 sihat-sambil-tunggu/
 ├── index.html              ← aplikasi utama
 ├── poster.html             ← poster kod QR untuk dicetak
+├── admin.html              ← Portal Pendaftar (log masuk petugas)
+├── firestore.rules         ← ★ peraturan keselamatan Firebase
 ├── manifest.json           ← tetapan PWA
 ├── sw.js                   ← service worker (luar talian)
 ├── .nojekyll               ← wajib untuk GitHub Pages
@@ -70,8 +76,12 @@ sihat-sambil-tunggu/
 ├── CONTENT_REVIEW.md       ← senarai semak semakan klinikal
 ├── LICENSE
 ├── css/styles.css          ← sistem reka bentuk
+├── css/admin.css           ← gaya Portal Pendaftar
 ├── js/
 │   ├── app.js              ← penghala & semua halaman
+│   ├── admin.js            ← Portal Pendaftar: log masuk, analisis, pengumuman, pendaftar
+│   ├── cloud.js            ← statistik tanpa nama & pengumuman (pesakit)
+│   ├── fsrest.js           ← pelanggan REST Firestore ringan
 │   ├── games.js            ← 9 permainan + kerangka permainan
 │   ├── game-aedes.js       ← Pemburu Aedes (4 peringkat, 3D)
 │   ├── game-taman.js       ← Taman Minda Hijau 3D
@@ -83,7 +93,7 @@ sihat-sambil-tunggu/
 │   ├── i18n.js             ← teks BM/EN & mesej keselamatan
 │   ├── illustrations.js    ← ikon & ilustrasi SVG
 │   ├── poster.js
-│   └── vendor/qrcode.js    ← penjana QR (MIT, Kazuhiko Arase)
+│   └── vendor/             ← qrcode.js (MIT) · firebase-app/auth-compat.js (Apache 2.0, portal sahaja)
 ├── data/                   ← KANDUNGAN (boleh disunting petugas kesihatan)
 │   ├── config.js           ← ★ profil klinik & senarai klinik
 │   ├── diseases.js         ← 56 topik + kategori
@@ -97,11 +107,13 @@ sihat-sambil-tunggu/
 │   ├── health-tips.js      ← 110 tip
 │   └── references.js       ← senarai rujukan pusat
 └── assets/
+    ├── 3d/                 ← ikon 3D WebP (Fluent Emoji 3D, MIT)
+    ├── fonts/              ← Atkinson Hyperlegible Next (OFL)
     ├── icons/              ← favicon & ikon PWA
-    └── images/             ← ilustrasi (hero, ambulans)
+    └── images/             ← ilustrasi SVG
 ```
 
-Tiada npm, tiada proses binaan, tiada pelayan, tiada API berbayar, tiada kunci API.
+Tiada npm, tiada proses binaan, tiada API berbayar. Ciri dalam talian (pengumuman, statistik, portal) menggunakan Firebase pelan percuma; konfigurasi web Firebase dalam `data/config.js` bukan rahsia.
 
 ---
 
@@ -253,23 +265,52 @@ Jika pautan dibuka dari WhatsApp/Facebook, buka dalam Chrome/Safari dahulu (apli
 
 ---
 
+## Portal Pendaftar, pengumuman & analisis
+
+Ciri dalam talian menggunakan **Firebase** (Google) — pelan percuma *Spark*, tiada bil. Aplikasi pesakit dan portal bercakap terus dengan Firestore melalui REST; **keselamatan dikuatkuasakan oleh `firestore.rules`**, bukan oleh antara muka.
+
+| Koleksi | Siapa boleh tulis | Siapa boleh baca |
+|---|---|---|
+| `visits` (statistik tanpa nama) | Sesiapa — format ketat sahaja: klinik, kumpulan umur, bahasa, dipasang?, versi, masa pelayan | Pendaftar sahaja. Tiada siapa boleh mengubah; superadmin boleh memadam |
+| `announcements` | Pendaftar klinik (klinik sendiri), Pentadbir daerah & superadmin (semua klinik) | Orang awam: yang **aktif** sahaja. Pendaftar: semua |
+| `staff` (emel pendaftar) | Superadmin sahaja | Superadmin; setiap pendaftar boleh membaca rekod sendiri |
+
+**Peranan:** *Superadmin* (`syaifularis88@gmail.com`, ditetapkan dalam `data/config.js` dan `firestore.rules`) · *Pentadbir daerah* · *Pendaftar klinik*. Semua boleh melihat analisis.
+
+**Satu lawatan** = satu telefon yang membuka aplikasi pada satu hari (dihantar sekali sehari selepas skrin mula).
+
+### Menyediakan Firebase (sekali sahaja)
+1. <https://console.firebase.google.com> → *Create a project* (Google Analytics: **matikan**). Akaun Google perlu Pengesahan 2 Langkah.
+2. *Build → Authentication → Get started* → hidupkan **Google** dan **Email/Password**. Di *Settings → Authorized domains* tambah `syaifularis.github.io`.
+3. *Build → Firestore Database → Create database* → lokasi `asia-southeast1 (Singapore)` → mod *production*.
+4. *Firestore → Rules* → tampal kandungan `firestore.rules` → **Publish**.
+5. *Project settings → Your apps → Web (</>)* → daftar aplikasi → salin `apiKey`, `authDomain`, `projectId`, `appId` ke `data/config.js` → `firebase: { … }`.
+6. Naikkan `CACHE_VERSION` dalam `sw.js`, terbitkan, kemudian log masuk di `admin.html` dengan akaun superadmin dan tambah pendaftar.
+
+Jika `projectId` dibiarkan kosong, aplikasi berjalan seperti v1.3 (luar talian sepenuhnya, tanpa pengumuman, statistik atau butang Pendaftar).
+
+---
+
 ## Privasi & keselamatan
 
-- Tiada log masuk, tiada akaun, tiada pelayan.
-- **Nama (atau nama panggilan) dan klinik** yang dimasukkan di skrin mula **hanya disimpan dalam telefon pesakit** (`localStorage`) untuk ucapan selamat datang. Ia tidak dihantar kepada sesiapa — termasuk klinik atau pembangun. Pihak klinik tidak dapat melihat siapa yang menggunakan aplikasi.
+- **Pesakit tidak perlu log masuk.** Log masuk hanya untuk petugas klinik (Portal Pendaftar).
+- **Nama (atau nama panggilan)** hanya disimpan dalam telefon pesakit (`localStorage`) untuk ucapan selamat datang — **tidak pernah dihantar**.
+- Sekali sehari aplikasi menghantar rekod **tanpa nama**: id klinik (atau `lain`), kumpulan umur, bahasa, sama ada aplikasi dipasang, versi aplikasi dan masa pelayan. Tiada nama, pengecam peranti, lokasi atau alamat IP dalam rekod. Nama klinik "lain-lain" yang ditaip tidak dihantar. Pesakit boleh mematikannya di **Tetapan → Statistik tanpa nama**; skrin mula dan halaman Tentang menerangkannya.
+- Data disimpan di Firestore `asia-southeast1` (Singapura). Pihak PKD perlu menilai keperluan PDPA 2010/dasar data KKM sebelum perintis.
 - Skrin mula menolak input yang kelihatan seperti nombor MyKad/telefon.
 - Tiada MyKad, nombor telefon, lokasi atau rekod perubatan diminta atau dikumpul.
 - **Permainan Unit NCD** dibuka di laman luar (Wordwall, Canva, Game Jolt) dalam tab baharu dengan `rel="noopener noreferrer"`; aplikasi tidak menghantar apa-apa data. Pautan Wordwall ialah pautan *tugasan* yang meminta nama pemain sebelum mula — nama itu disimpan dalam akaun Wordwall Unit NCD, bukan dalam aplikasi ini. Pengguna dinasihatkan memasukkan nama panggilan sahaja.
-- Tiada analitik, iklan, penjejak, fon luar atau CDN — semua fail dihoskan sendiri.
-- `localStorage` menyimpan nama, klinik, tetapan paparan dan kemajuan permainan. Pengguna boleh memadam semuanya: **Tetapan → Padam semua data saya** (juga untuk telefon/tablet yang dikongsi — skrin mula akan dipaparkan semula).
+- Tiada iklan, penjejak pihak ketiga, Google Analytics, fon luar atau CDN. Aplikasi pesakit hanya berhubung dengan `firestore.googleapis.com`; SDK Firebase Auth dihoskan sendiri dan dimuatkan di `admin.html` sahaja.
+- Pengumuman ditapis: teks dipaparkan sebagai teks biasa (`esc()`), pautan mesti `https://` (disemak juga oleh `firestore.rules`).
+- `localStorage` menyimpan nama, klinik, umur, tetapan, kemajuan permainan dan salinan pengumuman. Pengguna boleh memadam semuanya: **Tetapan → Padam semua data saya**.
 - Nilai yang dimasukkan dalam kalkulator BMI dan penerokaan bacaan **tidak disimpan**.
-- *Content Security Policy* menyekat skrip luar dan skrip sebaris; semua teks dimasukkan melalui fungsi `esc()` (penapisan HTML) atau `textContent`.
+- *Content Security Policy*: aplikasi pesakit `script-src 'self'`, `connect-src 'self' https://firestore.googleapis.com`; portal juga membenarkan perkhidmatan log masuk Google/Firebase sahaja.
 
 ---
 
 ## Laporan pengujian
 
-Pengujian dijalankan pada 2 Disember 2026 menggunakan Google Chrome (headless, Playwright) dan semakan kod.
+Pengujian dijalankan pada 2 dan 6 Disember 2026 menggunakan Google Chrome (headless, Playwright) dan semakan kod. Ujian v1.4 untuk pelayan menggunakan Firebase yang disimulasi; peraturan `firestore.rules` disemak semula pada projek Firebase sebenar selepas ia disediakan.
 
 ### ✅ Diuji secara automatik dalam pelayar
 | Perkara | Keputusan |
@@ -296,6 +337,11 @@ Pengujian dijalankan pada 2 Disember 2026 menggunakan Google Chrome (headless, P
 | Poster: pilihan klinik menukar URL kod QR dan nama klinik pada poster | Lulus |
 | Imbasan kebolehcapaian **axe-core (WCAG 2.1 A/AA)** pada 12 halaman utama | **0 pelanggaran** selepas pembetulan |
 | CSP menyekat skrip sebaris yang disuntik | Lulus |
+| **v1.4 — Skrin mula**: kumpulan umur wajib (atau "Tidak mahu nyatakan"); pengguna sedia ada diminta sekali sahaja | Lulus |
+| **v1.4 — Statistik tanpa nama** (Firestore disimulasi): satu rekod sehari, tiada nama/teks bebas dihantar, tiada rekod apabila dimatikan di Tetapan | Lulus |
+| **v1.4 — Pengumuman** (disimulasi): ikut klinik pesakit + "Semua klinik", "Penting" dahulu, halaman `#/pengumuman`, salinan luar talian | Lulus |
+| **v1.4 — Portal Pendaftar** (Firebase Auth & Firestore disimulasi): log masuk Google/emel, kata laluan salah, superadmin vs pendaftar klinik vs emel tidak berdaftar, analisis + penapis tempoh/klinik + petua alat + jadual + CSV, cipta/aktif/padam pengumuman, tambah pendaftar, pendaftar klinik hanya boleh mengurus klinik sendiri | Lulus |
+| **v1.4 — axe-core** pada laman utama, pengumuman, tetapan, permainan, kategori, skrin mula (320 px Sangat Besar, 412 px, kontras tinggi) dan portal (360 px, 1280 px) | **0 pelanggaran**, tiada limpahan mendatar |
 
 ### 🔎 Disemak melalui pemeriksaan kod sahaja (belum diuji pada peranti sebenar)
 - **Bacaan suara (🔊)**: pelayar ujian tiada suara; mesej sandaran dipaparkan dengan betul. Perlu diuji pada Android (Google TTS) dan iPhone (Siri voices). Suara Bahasa Melayu mungkin tiada pada sesetengah peranti — aplikasi akan menggunakan suara Indonesia/lain dengan notis.
@@ -333,7 +379,7 @@ Disediakan berdasarkan sumber KKM, CPG Malaysia dan WHO, dengan semakan silang a
 5. Bacaan suara bergantung kepada suara yang dipasang pada peranti pengguna.
 6. Kemajuan permainan disimpan setempat sahaja — hilang jika pengguna membersihkan data pelayar (ini disengajakan untuk privasi).
 7. Kod QR mesti dijana semula jika URL repositori ditukar.
-8. Nama & klinik tidak dihantar ke pelayan, jadi **tiada statistik penggunaan** bagi setiap klinik. Jika statistik diperlukan, ia memerlukan pelayan/borang berasingan, notis privasi PDPA dan persetujuan pengguna.
+8. Statistik tanpa nama boleh dihantar oleh sesiapa yang mengetahui format (peraturan mengehadkan format, bukan jumlah). Untuk perlindungan tambahan, hidupkan **Firebase App Check** kemudian. Pesakit yang mematikan statistik atau tiada internet tidak dikira; satu telefon dikongsi dikira sekali sehari.
 9. Nombor telefon klinik diambil daripada laman web PKD Segamat (Dis 2026); Klinik Kesihatan Pemanis dibiarkan tanpa nombor kerana laman itu hanya menyenaraikan nombor sementara.
 10. Permainan Unit NCD memerlukan internet dan bergantung kepada laman luar; jika pautan Wordwall/Canva ditukar atau tamat tempoh, kemas kini `data/ncd-games.js`. Untuk mengelakkan permintaan nama, Unit NCD boleh menjadikan aktiviti Wordwall *awam* dan berkongsi pautan sumber (*resource*).
 
@@ -345,3 +391,4 @@ Disediakan berdasarkan sumber KKM, CPG Malaysia dan WHO, dengan semakan silang a
 - Kod sumber: Lesen MIT — lihat `LICENSE`
 - Penjana QR: `qrcode-generator` oleh Kazuhiko Arase (MIT). "QR Code" ialah tanda dagangan berdaftar DENSO WAVE INCORPORATED.
 - Rujukan kesihatan: KKM, CPG Malaysia, WHO — lihat halaman **Rujukan** dalam aplikasi.
+- Ikon 3D: Microsoft Fluent Emoji 3D (MIT). Fon: Atkinson Hyperlegible Next (SIL OFL 1.1). Firebase JS SDK (Apache 2.0) untuk log masuk portal.
