@@ -74,11 +74,15 @@
       add('game', g.id, g.title, { bm: 'Permainan Unit NCD (pautan luar)', en: 'NCD Unit game (external link)' }, '#/permainan-ncd',
         [g.title.bm, g.title.en, 'unit ncd', 'ncd segamat'].concat(g.aliases || []), 'game', 'green');
     });
+    ((S.kalk && S.kalk.tools) || []).forEach(function (k) {
+      add('calc', k.id, k.title, { bm: 'Kalkulator Kesihatan', en: 'Health Calculators' }, '#/kalkulator/' + k.id,
+        [k.title.bm, k.title.en, 'kalkulator', 'calculator', 'kira'].concat(k.terms || []), k.icon, k.tone);
+    });
     INDEX = items;
   }
   S.rebuildSearch = function () { INDEX = null; };
 
-  var TYPE_W = { emergency: 6, topic: 5, reading: 3, med: 3, service: 2, game: 1 };
+  var TYPE_W = { emergency: 6, topic: 5, calc: 4, reading: 3, med: 3, service: 2, game: 1 };
 
   S.search = function (q) {
     if (!INDEX) build();

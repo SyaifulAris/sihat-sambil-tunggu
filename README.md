@@ -47,6 +47,7 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 | 📚 **Jom Belajar Kesihatan** | **56 topik** dalam 7 kategori. Setiap topik: 13 bahagian berstruktur (apakah, punca, gejala, risiko, cara merebak, pencegahan, komplikasi, rawatan umum, bila jumpa doktor, tanda bahaya, soalan untuk doktor, kuiz, rujukan & status semakan). |
 | 🎮 **11 Permainan** | Mitos atau Fakta · Jom Bina Pinggan Sihat (ketik atau seret) · **Pemburu Aedes — 4 peringkat** (Rumah, Taman Perumahan, Tapak Binaan dengan nyamuk terbang & jentik-jentik beranimasi, kemudian **Tepuk Aedes 3D**) · **Taman Minda Hijau 3D** (tanam pokok 3D yang boleh diputar hingga berbunga/berbuah melalui 5 aktiviti kesejahteraan minda; pingat gangsa, perak & emas) · Kenali Tanda Strok (F.A.S.T.) · Padankan Penyakit · Jom Cuci Tangan · Pilih Makanan Sihat · Roda Ilmu Kesihatan · Kuiz 60 Saat (3 tahap, mod bermasa/tanpa masa) · Detektif Kesihatan |
 | 🩺 **Bacaan Kesihatan** | 9 bacaan (tekanan darah, glukosa, HbA1c, kolesterol, BMI, lilitan pinggang, suhu, nadi, SpO₂) dengan jadual rujukan, penerokaan nilai hipotetikal (tidak disimpan) dan **kalkulator BMI dewasa** (titik potong Asia, CPG 2023). |
+| 🧮 **Kalkulator Kesihatan** (`#/kalkulator`) | 8 alat untuk orang awam: **BMI** (dengan julat berat sihat & lilitan pinggang), **minggu kehamilan** (daripada haid terakhir atau tarikh jangka bersalin, laras panjang kitaran), **bacaan tekanan darah**, **bacaan gula (GM)** dalam mmol/L atau mg/dL (puasa / 2 jam selepas makan / rawak; sasaran bagi pesakit diabetes), **eGFR** (CKD-EPI 2021, kreatinin µmol/L atau mg/dL, kategori KDIGO), **saringan DASS-21** (versi BM, satu kenyataan sekali, talian sokongan jika skor tinggi), **lemak badan** (kaedah pita ukur US Navy) dan **cara guna inhaler MDI** (demo animasi luar talian, dengan/tanpa spacer, serta video rasmi). Semua pengiraan dalam peranti; nilai tidak disimpan. |
 | 💊 **Kenali Ubat Anda** | 8 kumpulan ubat + rintangan antimikrob (AMR), penggunaan & penyimpanan ubat yang selamat. Tiada dos peribadi. |
 | 🏥 **Permainan Unit NCD PKD Segamat** | 8 permainan oleh Unit Kawalan Penyakit Tidak Berjangkit PKD Segamat (6 Wordwall, Escape Room di Canva, *Lari Bob!* untuk komputer di Game Jolt) — dipaparkan sebagai **pautan luar** di halaman Main → *Permainan Unit NCD* (`#/permainan-ncd`) dan boleh dicari. Senarai dalam `data/ncd-games.js`. |
 | ✅ **Mitos atau Fakta?** | 42 kenyataan dengan penerangan. |
@@ -60,6 +61,8 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 | 🌐 **Dwibahasa** | Bahasa Melayu (lalai) dan English. Mesej keselamatan konsisten dalam kedua-dua bahasa. |
 
 **Reka bentuk v1.5:** laman utama bergaya profesional — gambar doktor wanita berhijab dan jururawat (dijana AI, bukan kakitangan sebenar — sejak v1.5.2), ikon garis dalam petak berwarna lembut, dan mesej keselamatan “Rasa tidak sihat? Maklumkan petugas di kaunter”. Foto boleh ditukar dengan foto petugas sebenar (dengan kebenaran) dengan menggantikan fail dalam `assets/photos/`.
+
+**v1.6:** modul **Kalkulator Kesihatan** — kad utama di laman utama, hab `#/kalkulator`, 8 kalkulator, boleh dicari (cth. “bmi”, “egfr”, “dass”, “inhaler”). Video inhaler (Pharmaceutical Society of Singapore melalui HealthHub) hanya dimuatkan dari `youtube-nocookie.com` selepas pengguna menekan butang; demo animasi berfungsi tanpa internet.
 
 **v1.5.1–1.5.2:** di telefon, butang kepala aplikasi menjadi ikon sahaja supaya nama “Saya Sihat” dipaparkan penuh. Pengguna lama yang belum memilih umur hanya nampak satu skrin “Berapakah umur anda?” — tekan satu butang dan terus ke laman utama (nama dan klinik tidak perlu diisi semula). Gambar laman utama ditukar kepada doktor wanita Melayu berhijab bersama jururawat.
 
@@ -310,8 +313,9 @@ Jika `projectId` dibiarkan kosong, aplikasi berjalan seperti v1.3 (luar talian s
 - Tiada iklan, penjejak pihak ketiga, Google Analytics, fon luar atau CDN. Aplikasi pesakit hanya berhubung dengan `firestore.googleapis.com`; SDK Firebase Auth dihoskan sendiri dan dimuatkan di `admin.html` sahaja.
 - Pengumuman ditapis: teks dipaparkan sebagai teks biasa (`esc()`), pautan mesti `https://` (disemak juga oleh `firestore.rules`).
 - `localStorage` menyimpan nama, klinik, umur, tetapan, kemajuan permainan dan salinan pengumuman. Pengguna boleh memadam semuanya: **Tetapan → Padam semua data saya**.
-- Nilai yang dimasukkan dalam kalkulator BMI dan penerokaan bacaan **tidak disimpan**.
-- *Content Security Policy*: aplikasi pesakit `script-src 'self'`, `connect-src 'self' https://firestore.googleapis.com`; portal juga membenarkan perkhidmatan log masuk Google/Firebase sahaja.
+- Nilai yang dimasukkan dalam **Kalkulator Kesihatan** (termasuk jawapan DASS-21) dan penerokaan bacaan **tidak disimpan dan tidak dihantar** — ia hilang apabila pengguna keluar dari halaman.
+- Video inhaler dimuatkan dari YouTube (`youtube-nocookie.com`) **hanya selepas pengguna menekan butang main**; sebelum itu tiada sambungan ke YouTube.
+- *Content Security Policy*: aplikasi pesakit `script-src 'self'`, `connect-src 'self' https://firestore.googleapis.com`, `frame-src https://www.youtube-nocookie.com` (video inhaler sahaja); portal juga membenarkan perkhidmatan log masuk Google/Firebase sahaja.
 
 ---
 
@@ -331,6 +335,8 @@ Pengujian dijalankan pada 2 dan 6 Disember 2026 menggunakan Google Chrome (headl
 | Carian: "darah tinggi", "semput", "kencng manis" (salah ejaan), "sakit sendi", "batuk kering", "angin ahmar", "buah pinggang rosak" | Lulus — topik yang betul di kedudukan teratas |
 | Kalkulator BMI (80 kg/165 cm → 29.4 Obes) dan pengesahan umur/kehamilan | Lulus |
 | Penerokaan tekanan darah (5 senario termasuk ≥180/110 → mesej segera) | Lulus |
+| **Kalkulator v1.6 — ujian unit (43)**: BMI 70/175 → 22.86; eGFR CKD-EPI 2021 (L 50 th, kreatinin 88.4 µmol/L → 91.7; P 60 th, 70.7 → 84.3); sempadan kategori G1–G5; US Navy (L 180/38/85 → 16.1%; P 165/33/75/100 → 29.4%); kehamilan HPHT 1 Jun 2026 pada 6 Dis 2026 → 26 minggu 6 hari, EDD 8 Mac 2027 (juga kitaran 35 hari & mod EDD); setiap sempadan gula mmol/L dan mg/dL (125/126, 139/140 dll.); titik potong DASS-21 bagi ketiga-tiga subskala | Lulus |
+| **Kalkulator v1.6 — antara muka**: 8 halaman, ralat input di luar julat, tukar unit (mmol/L↔mg/dL, µmol/L↔mg/dL), DASS-21 penuh 21 soalan (butang Kembali kekal jawapan, kad sokongan), demo inhaler (main/jeda/langkah, mod spacer), video dimuat selepas ditekan tanpa pelanggaran CSP, carian “bmi”/“inhaler” | Lulus — axe-core tiada pelanggaran; tiada limpahan pada 320 px (Sangat Besar), 360 px (EN) dan 1280 px |
 | Tukar saiz tulisan, bahasa BM↔EN, kontras tinggi, kurangkan pergerakan | Lulus |
 | Padam semua data (dengan pengesahan) | Lulus |
 | Pautan dalam (`#/kecemasan?buka=sawan`), pautan `tel:999` | Lulus |
@@ -400,3 +406,6 @@ Disediakan berdasarkan sumber KKM, CPG Malaysia dan WHO, dengan semakan silang a
 - Rujukan kesihatan: KKM, CPG Malaysia, WHO — lihat halaman **Rujukan** dalam aplikasi.
 - Ikon 3D: Microsoft Fluent Emoji 3D (MIT). Fon: Atkinson Hyperlegible Next (SIL OFL 1.1). Firebase JS SDK (Apache 2.0) untuk log masuk portal.
 - Gambar laman utama: dijana AI (Google Gemini), dipotong dan diubah saiz; watak rekaan, bukan kakitangan klinik sebenar.
+- DASS-21: Lovibond & Lovibond (1995), domain awam (www.psy.unsw.edu.au/dass); versi Bahasa Malaysia oleh Musa, Fadzil & Zain (2007). Item tidak diubah.
+- Video inhaler: Pharmaceutical Society of Singapore, disiarkan melalui HealthHub (Kementerian Kesihatan Singapura); dipautkan/dibenamkan dari YouTube, tidak disalin.
+- Formula: CKD-EPI 2021 (Inker et al., NEJM 2021), US Navy (Hodgdon & Beckett, 1984), Peraturan Naegele.

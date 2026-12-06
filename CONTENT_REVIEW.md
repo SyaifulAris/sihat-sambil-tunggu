@@ -155,6 +155,21 @@ Bahagian umum (`medGeneral`): Rintangan Antimikrob · Penggunaan ubat selamat ·
 
 ---
 
+## 5b. Kalkulator Kesihatan (8) — `js/kalkulator.js`
+
+| ID | Kalkulator | Asas / ambang | Perlu disemak khususnya | Disemak oleh | Status |
+|---|---|---|---|---|---|
+| `bmi` | BMI dewasa | CPG Obesiti 2023: <18.5 / 18.5–22.9 / 23.0–27.4 / ≥27.5; pinggang ≥90 cm (L), ≥80 cm (P) | Teks nasihat setiap kategori |  | ☐ Draf |
+| `hamil` | Minggu kehamilan | Peraturan Naegele (HPHT + 280 hari, laras kitaran); trimester 0–13+6 / 14–27+6 / ≥28 minggu; daftar <12 minggu (MyGOV) | Senarai tanda bahaya; nasihat ≥41 minggu |  | ☐ Draf |
+| `tekanan-darah` | Bacaan tekanan darah | CPG Hipertensi 2018 (jadual yang sama dengan Bacaan Kesihatan); bacaan rumah ≥135/85 | Ambang “rendah” (<90/60) |  | ☐ Draf |
+| `gula` | Bacaan glukometer | CPG T2DM 2020: puasa <6.1 / 6.1–6.9 / ≥7.0; 2 jam <7.8 / 7.8–11.0 / ≥11.1; rawak ≥11.1; sasaran DM 4.4–7.0 (puasa) & 4.4–8.5 (selepas makan) | **DRAF:** langkah rawatan gula rendah (3 sudu teh gula / ½ gelas air manis, semak semula 15 minit); ambang “sangat tinggi” ≥16.7 mmol/L |  | ☐ Draf |
+| `egfr` | eGFR | CKD-EPI 2021 tanpa kaum (NKF); kreatinin µmol/L ÷ 88.4; kategori GFR KDIGO G1–G5 | Teks nasihat setiap kategori |  | ☐ Draf |
+| `dass` | Saringan DASS-21 | Item BM Musa et al. 2007 (verbatim); skor ×2; titik potong Lovibond 1995 | Ambang paparan kad sokongan (D ≥ teruk, A/S sangat teruk, atau item 21 ≥2); laluan rujukan klinik |  | ☐ Draf |
+| `lemak` | Lemak badan | Formula US Navy (cm) | **DRAF:** kategori ACE bukan panduan Malaysia |  | ☐ Draf |
+| `inhaler` | Cara guna MDI | HealthHub / CGH Singapura: goncang 3–5 s, sembur 2 kali jika baru/lama tidak digunakan, tahan nafas ~10 s, tunggu ~1 minit antara sedutan | Langkah spacer; video sumber Singapura — pertimbangkan video KKM jika ada |  | ☐ Draf |
+
+---
+
 ## 6. Kandungan lain
 
 | Kandungan | Fail | Jumlah | Disemak oleh | Status |
