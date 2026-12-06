@@ -48,5 +48,5 @@ js/vendor/firebase-app-compat.js, js/vendor/firebase-auth-compat.js — Firebase
 Copyright Google LLC. Licensed under the Apache License, Version 2.0.
 https://github.com/firebase/firebase-js-sdk
 
-assets/photos/hcw-*.webp — photo by Tran Nhu Tuan (https://www.pexels.com/@kooldark/), cropped and resized.
-Used under the Pexels License (https://www.pexels.com/license/). Photo models, not clinic staff.
+assets/photos/doktor-*.webp — AI-generated image (Google Gemini via Composio), cropped and resized.
+Depicts fictional people, not real clinic staff. Replace with a real staff photo (with consent) if preferred.

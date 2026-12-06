@@ -140,12 +140,12 @@
   var R = {};
 
   /* ---------- Laman utama ---------- */
-  /* Foto pasukan kesihatan (Pexels, lesen percuma) — laman utama & skrin mula */
+  /* Gambar doktor berhijab & jururawat (janaan AI, Google Gemini) — laman utama & skrin mula */
   function heroPhoto(note) {
     return '<figure class="hero-photo">' +
-      '<picture><source media="(min-width: 860px)" srcset="assets/photos/hcw-tall-720.webp">' +
-      '<img src="assets/photos/hcw-wide-720.webp" srcset="assets/photos/hcw-wide-720.webp 720w, assets/photos/hcw-wide-1200.webp 1200w" sizes="(min-width: 860px) 420px, 100vw" width="1200" height="800" alt="' +
-      esc(L({ bm: 'Doktor dan petugas kesihatan berkot putih', en: 'A doctor and a health worker in white coats' })) + '" decoding="async" fetchpriority="high"></picture>' +
+      '<picture><source media="(min-width: 860px)" srcset="assets/photos/doktor-tall-720.webp">' +
+      '<img src="assets/photos/doktor-wide-720.webp" srcset="assets/photos/doktor-wide-720.webp 720w, assets/photos/doktor-wide-1024.webp 1024w" sizes="(min-width: 860px) 420px, 100vw" width="1024" height="683" alt="' +
+      esc(L({ bm: 'Gambar janaan AI: doktor wanita berhijab dan jururawat di klinik kesihatan', en: 'AI-generated picture: a woman doctor in hijab and a nurse at a health clinic' })) + '" decoding="async" fetchpriority="high"></picture>' +
       (note ? '<figcaption class="hero-photo__note"><span class="hero-photo__dot" aria-hidden="true"></span>' + esc(note) + '</figcaption>' : '') +
       '</figure>';
   }
@@ -519,8 +519,8 @@
     var cr = S.config.credit;
     var html = '<div class="page start">' +
       '<section class="hero-pro hero-pro--start" aria-labelledby="start-h">' + heroPhoto('') + '<div class="hero-pro__body">' +
-      '<h1 id="start-h">' + esc(pr && !pr.age ? L({ bm: 'Satu lagi soalan ringkas', en: 'One more quick question' }) : pr ? L({ bm: 'Tukar nama, klinik atau umur', en: 'Change name, clinic or age' }) : L({ bm: 'Selamat datang ke Saya Sihat!', en: 'Welcome to Saya Sihat!' })) + '</h1>' +
-      '<p>' + esc(pr && !pr.age ? L({ bm: 'Satu soalan baharu: pilih kumpulan umur anda supaya klinik tahu siapa yang menggunakan aplikasi ini.', en: 'One new question: choose your age group so the clinic knows who uses this app.' }) : L({ bm: 'Sebelum mula, beritahu kami nama anda, klinik yang anda kunjungi hari ini dan umur anda.', en: 'Before you start, tell us your name, the clinic you are visiting today and your age.' })) + '</p></div></section>' +
+      '<h1 id="start-h">' + esc(pr ? L({ bm: 'Tukar nama, klinik atau umur', en: 'Change name, clinic or age' }) : L({ bm: 'Selamat datang ke Saya Sihat!', en: 'Welcome to Saya Sihat!' })) + '</h1>' +
+      '<p>' + esc(L({ bm: 'Sebelum mula, beritahu kami nama anda, klinik yang anda kunjungi hari ini dan umur anda.', en: 'Before you start, tell us your name, the clinic you are visiting today and your age.' })) + '</p></div></section>' +
       '<form class="card start-form" data-form="start" novalidate>' +
       '<div class="field"><label for="st-name"><span class="field__num">1</span>' + esc(L({ bm: 'Nama anda', en: 'Your name' })) + '</label>' +
       '<p class="field__hint" id="st-name-hint">' + esc(L({ bm: 'Nama panggilan pun boleh, contohnya Mak Som atau Pak Ali.', en: 'A nickname is fine, for example Aunty Som or Uncle Ali.' })) + '</p>' +
@@ -771,7 +771,7 @@
       '<p>' + esc(L({ bm: 'Aplikasi ini bukan aplikasi rasmi Kementerian Kesihatan Malaysia dan tidak menggunakan logo rasmi KKM.', en: 'This is not an official Ministry of Health Malaysia application and does not use official MOH logos.' })) + '</p></section></div>' +
       '<section class="card card--teal"><div class="credit" style="justify-content:flex-start"><span class="credit__mark" style="width:48px;height:48px">' + S.logo() + '</span><div style="text-align:left"><span class="small">' + esc(t('designedBy')) + '</span><br><strong style="font-size:1.1rem">' + esc(cr.designer) + '</strong><br><span>' + esc(cr.org) + '</span></div></div>' +
       '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Versi ', en: 'Version ' }) + S.config.version + ' · ' + S.config.releaseDate) + '</p>' +
-      '<p class="small muted" style="margin:.4rem 0 0">' + esc(L({ bm: 'Foto laman utama: Tran Nhu Tuan (Pexels, lesen percuma) — model foto, bukan kakitangan klinik. Ikon 3D: Microsoft Fluent Emoji (MIT). Fon: Atkinson Hyperlegible Next (OFL).', en: 'Home photo: Tran Nhu Tuan (Pexels, free licence) — photo models, not clinic staff. 3D icons: Microsoft Fluent Emoji (MIT). Font: Atkinson Hyperlegible Next (OFL).' })) + '</p></section>' +
+      '<p class="small muted" style="margin:.4rem 0 0">' + esc(L({ bm: 'Gambar laman utama: dijana AI (Google Gemini) — bukan kakitangan klinik sebenar. Ikon 3D: Microsoft Fluent Emoji (MIT). Fon: Atkinson Hyperlegible Next (OFL).', en: 'Home picture: AI-generated (Google Gemini) — not real clinic staff. 3D icons: Microsoft Fluent Emoji (MIT). Font: Atkinson Hyperlegible Next (OFL).' })) + '</p></section>' +
       '<div class="btn-row"><a class="btn btn--ghost" href="poster.html" target="_blank" rel="noopener">' + icon('printer') + esc(L({ bm: 'Cetak poster kod QR', en: 'Print QR code poster' })) + '</a><a class="btn btn--ghost" href="#/rujukan">' + icon('book') + esc(t('references')) + '</a></div></div>';
     return { html: html, title: t('about') };
   };

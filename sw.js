@@ -3,7 +3,7 @@
    Tukar CACHE_VERSION setiap kali anda mengemas kini kandungan
    supaya telefon pengguna memuat turun versi terbaharu.
    ========================================================= */
-var CACHE_VERSION = 'sst-v1.5.1-2026-12-06';
+var CACHE_VERSION = 'sst-v1.5.2-2026-12-06';
 var ASSETS = [
   './',
   './index.html',
@@ -43,9 +43,9 @@ var ASSETS = [
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-512.png',
   './assets/icons/apple-touch-icon.png',
-  './assets/photos/hcw-wide-720.webp',
-  './assets/photos/hcw-wide-1200.webp',
-  './assets/photos/hcw-tall-720.webp',
+  './assets/photos/doktor-wide-720.webp',
+  './assets/photos/doktor-wide-1024.webp',
+  './assets/photos/doktor-tall-720.webp',
   './assets/fonts/atkinson-next-400.woff2',
   './assets/fonts/atkinson-next-600.woff2',
   './assets/fonts/atkinson-next-700.woff2',

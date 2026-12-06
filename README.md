@@ -59,7 +59,9 @@ Platform pendidikan kesihatan digital untuk pesakit yang menunggu giliran di Kli
 | 🖨️ **Poster QR** | `poster.html` menjana kod QR secara automatik untuk dicetak (A4) — umum atau **khusus bagi setiap klinik**. |
 | 🌐 **Dwibahasa** | Bahasa Melayu (lalai) dan English. Mesej keselamatan konsisten dalam kedua-dua bahasa. |
 
-**Reka bentuk v1.5:** laman utama bergaya profesional — foto pasukan kesihatan (Tran Nhu Tuan, Pexels; lesen percuma, model foto dan bukan kakitangan klinik), ikon garis dalam petak berwarna lembut, dan mesej keselamatan “Rasa tidak sihat? Maklumkan petugas di kaunter”. Foto boleh ditukar dengan foto petugas sebenar (dengan kebenaran) dengan menggantikan fail dalam `assets/photos/`.
+**Reka bentuk v1.5:** laman utama bergaya profesional — gambar doktor wanita berhijab dan jururawat (dijana AI, bukan kakitangan sebenar — sejak v1.5.2), ikon garis dalam petak berwarna lembut, dan mesej keselamatan “Rasa tidak sihat? Maklumkan petugas di kaunter”. Foto boleh ditukar dengan foto petugas sebenar (dengan kebenaran) dengan menggantikan fail dalam `assets/photos/`.
+
+**v1.5.1–1.5.2:** di telefon, butang kepala aplikasi menjadi ikon sahaja supaya nama “Saya Sihat” dipaparkan penuh. Pengguna lama yang belum memilih umur hanya nampak satu skrin “Berapakah umur anda?” — tekan satu butang dan terus ke laman utama (nama dan klinik tidak perlu diisi semula). Gambar laman utama ditukar kepada doktor wanita Melayu berhijab bersama jururawat.
 
 **Reka bentuk v1.4:** ilustrasi utama dan ikon modul, kategori, permainan serta kepala halaman menggunakan **imej 3D** (Microsoft Fluent Emoji 3D, lesen MIT) yang dihoskan sendiri dalam `assets/3d/` (WebP, ±5 KB setiap satu, berfungsi luar talian). Fon **Atkinson Hyperlegible Next** (Braille Institute, SIL OFL) direka khas untuk pembaca berpenglihatan rendah — sesuai untuk warga emas. Ikon garis dan ilustrasi lain dilukis dalam SVG. Tiada logo rasmi.
 
@@ -111,7 +113,7 @@ sihat-sambil-tunggu/
 │   ├── health-tips.js      ← 110 tip
 │   └── references.js       ← senarai rujukan pusat
 └── assets/
-    ├── photos/             ← foto laman utama (Pexels) — boleh diganti
+    ├── photos/             ← gambar laman utama (janaan AI) — boleh diganti
     ├── 3d/                 ← ikon 3D WebP (Fluent Emoji 3D, MIT)
     ├── fonts/              ← Atkinson Hyperlegible Next (OFL)
     ├── icons/              ← favicon & ikon PWA
@@ -397,4 +399,4 @@ Disediakan berdasarkan sumber KKM, CPG Malaysia dan WHO, dengan semakan silang a
 - Penjana QR: `qrcode-generator` oleh Kazuhiko Arase (MIT). "QR Code" ialah tanda dagangan berdaftar DENSO WAVE INCORPORATED.
 - Rujukan kesihatan: KKM, CPG Malaysia, WHO — lihat halaman **Rujukan** dalam aplikasi.
 - Ikon 3D: Microsoft Fluent Emoji 3D (MIT). Fon: Atkinson Hyperlegible Next (SIL OFL 1.1). Firebase JS SDK (Apache 2.0) untuk log masuk portal.
-- Foto laman utama: Tran Nhu Tuan, Pexels (lesen Pexels — percuma, tanpa atribusi wajib).
+- Gambar laman utama: dijana AI (Google Gemini), dipotong dan diubah saiz; watak rekaan, bukan kakitangan klinik sebenar.
