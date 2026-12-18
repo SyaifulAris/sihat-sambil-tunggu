@@ -57,6 +57,8 @@ Dokumen ini ialah senarai semak untuk pegawai perubatan / Pakar Perubatan Kesiha
 | 19 | Serangga bukan sasaran: Culex (perang, aktif malam), lebah, rama-rama, pepatung (memakan nyamuk) | `js/game-aedes.js` → `BUGS` | Pengetahuan entomologi umum — sahkan dengan Unit Entomologi. |
 | 20 | Aktiviti kesejahteraan & 12 kenyataan kuiz minda; mesej sokongan (Talian HEAL 15555) di akhir permainan | `data/garden.js`, `js/game-taman.js` | **Wajib** disemak oleh Pegawai Psikologi / Pakar Psikiatri. Aktiviti ialah amalan umum, bukan terapi; arahan keselamatan (berhenti jika pening/sakit) disertakan. |
 
+| 21 | **Dos ubat pediatrik, resusitasi, TB dan besi IV** (Kalkulator Klinikal) | `js/klinikal.js` → `dos-pediatrik`, `tb-dos`, `besi` | **Wajib** semakan Pakar Pediatrik/FMS dan Pegawai Farmasi sebelum diguna di klinik — lihat §5c. Skrin pengesahan bukan kawalan akses. |
+| 22 | Terjemahan BM PHQ-9 dan GAD-7 serta kad sokongan item 9 | `js/kalkulator2.js` → `minda` | Terjemahan aplikasi sendiri; bandingkan dengan versi BM yang disahkan. |
 ---
 
 ## 3. Topik kesihatan (56)
@@ -170,6 +172,42 @@ Bahagian umum (`medGeneral`): Rintangan Antimikrob · Penggunaan ubat selamat ·
 
 ---
 
+## 5c. Kalkulator v1.7 (18) — `js/kalkulator2.js` & `js/klinikal.js`
+
+Susunan alat berdasarkan kkbulohkasap.com (KK Buloh Kasap, Segamat); setiap formula disemak silang dengan sumber asal. Alat bertanda *klinikal sahaja* berada di `#/klinikal` di belakang skrin pengesahan petugas kesihatan (bukan kawalan akses sebenar).
+
+| ID | Kalkulator | Asas / ambang | Perlu disemak khususnya | Disemak oleh | Status |
+|---|---|---|---|---|---|
+| `jantung` | Risiko CVD 10 tahun & umur jantung (awam + klinikal) | Framingham am 2008 (pekali lelaki/wanita, TC & HDL mmol/L × 38.67); kategori CPG CVD 2017: <10% / 10–20% / >20%; umur jantung = profil rujukan TC 180, HDL 45, SBP 125 tanpa rawatan | Kalibrasi untuk rakyat Malaysia; teks bagi pesakit diabetes |  | ☐ Draf |
+| `asma` | Kawalan asma GINA + zon PEFR (awam + klinikal) | 4 soalan GINA (0 / 1–2 / 3–4); zon terbaik peribadi ≥80% / 50–79% / <50% | Teks pelan tindakan; jadual PEFR jangkaan KKBK (CPG 2004) **tidak** digunakan |  | ☐ Draf |
+| `apnea` | STOP-Bang (awam + klinikal) | Chung 2008/2016: 0–2 / 3–4 / 5–8; risiko tinggi juga jika ≥2 STOP + lelaki / BMI >35 / leher >40 cm | Terjemahan BM soalan |  | ☐ Draf |
+| `prostat` | IPSS + kualiti hidup (awam + klinikal) | 0–7 / 8–19 / 20–35; QoL 0–6 | Terjemahan BM soalan (bukan versi BM yang disahkan) |  | ☐ Draf |
+| `minda` | PHQ-9 & GAD-7 (awam + klinikal) | PHQ-9 0–4/5–9/10–14/15–19/20–27; GAD-7 0–4/5–9/10–14/15–21; item 9 > 0 → kad sokongan + talian | **Terjemahan BM aplikasi ini sendiri** — bandingkan dengan versi BM disahkan (Sherina 2012; Sidik 2012) atau terjemahan rasmi phqscreeners; laluan rujukan klinik |  | ☐ Draf |
+| `tibi` | Saringan simptom TB (awam) | Batuk ≥2 minggu / batuk darah → saringan; ≥2 simptom atau 1 simptom + faktor risiko → doktor | **DRAF:** logik penggabungan simptom & faktor risiko |  | ☐ Draf |
+| `denggi` | Hari demam & tanda amaran (awam) | Fasa demam 1–2 / kritikal 3–7 / pemulihan; tanda amaran CPG | **DRAF:** senarai tanda amaran versi orang awam; nasihat NSAID |  | ☐ Draf |
+| `kuning-bayi` | Kuning bayi untuk ibu bapa (awam) | CPG NNJ 2014: kuning <24 jam, berpanjangan >14 hari (cukup bulan) / >21 hari (pramatang), najis pucat, tanda bahaya, faktor risiko G6PD/kumpulan darah/adik-beradik | **DRAF:** ambang tindakan; bukan pengganti ujian bilirubin |  | ☐ Draf |
+| `hb` | Hemoglobin / anemia (awam + klinikal) | WHO 2024 (g/dL) termasuk 6–23 bulan <10.5 dan trimester kedua <10.5 | Ambang selepas laras merokok/altitud tidak dimasukkan |  | ☐ Draf |
+| `dos-pediatrik` | Dos ubat pediatrik & resusitasi (klinikal sahaja) | KKBK PaedsCalculator, disemak silang APLS/BNFc/GINA; anggaran berat APLS (0.5×bulan+4; 2×umur+8; 3×umur+7) atau MPP 2×(umur+4) | **DRAF — wajib semakan pegawai farmasi:** semua kepekatan sirap, had maksimum (eritromisin 800 mg, Augmentin 1 g/dos, hydrocortisone 100 mg vs 200 mg KKBK, prednisolone had GINA vs 60 mg KKBK), D10 2 vs 5 ml/kg, bolus 10–20 ml/kg, tenaga defibrilasi, supositori paracetamol |  | ☐ Draf |
+| `tb-dos` | Dos ubat TB (klinikal sahaja) | WHO/CPG TB 2021: dewasa H5 R10 Z25 E15 mg/kg; kanak-kanak H10 R15 Z35 E20; FDC dewasa 2/3/4/5 tablet; FDC kanak-kanak RHZ 75/50/150 1–4 tablet | **DRAF:** julat berat FDC tempatan; pembundaran tablet (KKBK bundar ke 100/150/500/200 mg) |  | ☐ Draf |
+| `besi` | Besi IV Ganzoni (klinikal sahaja) | Berat × (Hb sasaran − Hb) × 2.4 + 500 mg (≤35 kg: 15 mg/kg); dibundar ke 100 mg | **DRAF:** Hb sasaran, had Venofer 7 mg/kg/sesi, protokol dos ujian |  | ☐ Draf |
+| `denggi-klinikal` | Denggi dewasa: cecair & syok (klinikal sahaja) | CPG Denggi Dewasa 2015: berat ideal + 0.4 × lebihan jika BMI ≥27.5; tekanan nadi ≤20 sempit; indeks syok ≥1.0 | **DRAF:** ambang syok terkompensasi (PP 20–30 atau nadi >100) |  | ☐ Draf |
+| `hati` | FIB-4, APRI, R-factor (klinikal sahaja) | FIB-4 MASLD 1.30 (2.0 jika ≥65)/2.67; viral 1.45/3.25; APRI sirosis 1.0/2.0, F2 0.5/1.5; R ≥5 / 2–5 / ≤2 | Teks rujukan tempatan (elastografi) |  | ☐ Draf |
+| `af` | CHA₂DS₂-VASc & HAS-BLED (klinikal sahaja) | ESC 2020 (L 0/1/≥2, P 1/2/≥3); nota CHA₂DS₂-VA ESC 2024; HAS-BLED ≥3 tinggi | Pilih ESC 2020 atau 2024 sebagai paparan utama |  | ☐ Draf |
+| `apendisitis` | Alvarado & RIPASA (klinikal sahaja) | Alvarado 0–4/5–6/7–8/9–10; RIPASA <5 / 5–7 / 7.5–11.5 / ≥12 | Tindakan bagi setiap jalur di klinik kesihatan |  | ☐ Draf |
+| `tiroid` | Ribut tiroid BWPS (klinikal sahaja) | Burch-Wartofsky 1993 (jalur nadi asal 90–109/110–119/120–129/130–139/≥140); <25 / 25–44 / ≥45 | — |  | ☐ Draf |
+| `copd` | COPD GOLD (klinikal sahaja) | Gred FEV1 ≥80/50–79/30–49/<30; kumpulan E = ≥1 eksaserbasi sederhana/teruk (GOLD 2026); rawatan awal A = LAMA (GOLD 2027) | Sahkan dengan laporan GOLD 2027 penuh dan CPG COPD tempatan |  | ☐ Draf |
+
+**Perbezaan yang ditemui pada kalkulator KK Buloh Kasap** (untuk dimaklumkan kepada pemilik laman):
+
+- Oseltamivir 9–11 bulan dihadkan kepada 8 mg — sepatutnya 3.5 mg/kg (cth. 9 kg → 31.5 mg). Aplikasi ini tidak menggunakan had tersebut.
+- BWPS: jalur nadi 120–129 dan 130–139 digabungkan; aplikasi ini mengikut jalur asal Burch-Wartofsky.
+- IV hydrocortisone maks 200 mg (BNFc: 100 mg/dos) dan prednisolone maks 60 mg (GINA: 20/30/40 mg ikut umur) — kedua-dua nilai dipaparkan.
+- PEFR dewasa menggunakan formula yang sumbernya tidak jelas — tidak digunakan; aplikasi memakai zon berdasarkan bacaan terbaik peribadi.
+
+**Tidak disalin (dipautkan sahaja atau ditinggalkan):** NNJ 2025/2019/pramatang (logik bergantung data luar), Thalassemia Decoder, Denver II / M-CHAT, NCD QR — sebagai pautan luar. ACT, CAT, ESS, MMSE, ujian Ishihara, skala Wong-Baker (hak cipta) dan SAD PERSONS (bukti lemah) tidak dimasukkan. Saringan PPC (mengumpul No. KP) tidak dipautkan.
+
+---
+
 ## 6. Kandungan lain
 
 | Kandungan | Fail | Jumlah | Disemak oleh | Status |
@@ -194,29 +232,75 @@ Bahagian umum (`medGeneral`): Rintangan Antimikrob · Penggunaan ubat selamat ·
 | Kumpulan umur skrin mula | `data/config.js` → `ageGroups` | 9 | | ☐ Draf |
 | Pengumuman klinik (dimasukkan oleh pendaftar melalui Portal Pendaftar) | Firestore `announcements` | — | Ketua klinik / PKD | ☐ Tetapkan siapa meluluskan pengumuman |
 
----
+## 7. Rujukan (100)
 
-## 7. Rujukan (52)
-
-Lajur "Pengesahan URL" hanya bermaksud alamat web dilihat wujud semasa pembangunan — **bukan** semakan isi kandungan. 19 disahkan, 33 perlu disahkan.
+Lajur "Pengesahan URL" hanya bermaksud alamat web dilihat wujud semasa pembangunan — **bukan** semakan isi kandungan. 40 disahkan, 60 perlu disahkan.
 
 | ID | Tajuk | Pengesahan URL | URL |
 |---|---|---|---|
 | `kkm` | Portal Rasmi Kementerian Kesihatan Malaysia | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my |
 | `infosihat` | InfoSihat — Bahagian Pendidikan Kesihatan KKM | ✅ Dilihat wujud (Dis 2026) | https://infosihat.moh.gov.my |
-| `cdc-aedes` | Kitaran Hidup Nyamuk Aedes (CDC) | ✅ Dilihat wujud (Dis 2026) | https://www.cdc.gov/mosquitoes/about/life-cycles/aedes.html |
-| `rtm-10minit` | Luang 10 minit seminggu periksa kawasan rumah cegah denggi (kenyataan KKM, Berita RTM) | ✅ Dilihat wujud (Dis 2026) | https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/luang-10-minit-seminggu-periksa-kawasan-rumah-cegah-denggi/ |
-| `myhealth` | Portal MyHEALTH KKM | ⚠️ Perlu disahkan | https://www.myhealth.gov.my |
+| `cdc-aedes` | Kitaran Hidup Nyamuk Aedes | ✅ Dilihat wujud (Dis 2026) | https://www.cdc.gov/mosquitoes/about/life-cycles/aedes.html |
+| `rtm-10minit` | Luang 10 minit seminggu periksa kawasan rumah cegah denggi (kenyataan KKM) | ✅ Dilihat wujud (Dis 2026) | https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/luang-10-minit-seminggu-periksa-kawasan-rumah-cegah-denggi/ |
+| `myhealth` | Portal MyHEALTH KKM | ⚠️ Perlu disahkan | https://www.myhealth.gov.my — Laman tidak dapat dicapai semasa semakan automatik. |
 | `kkm-cpg` | Senarai Panduan Amalan Klinikal (CPG) KKM | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my/penerbitan-dan-laporan/dasar-akta-polisi-garis-panduan/penerbitan-klinikal/senarai-penerbitan-klinikal/panduan-amalan-klinikal-cpg |
 | `mygov-fasiliti` | Fasiliti dan Kemudahan Kesihatan — MyGOV | ✅ Dilihat wujud (Dis 2026) | https://www.malaysia.gov.my/categories/kesihatan/fasiliti-dan-kemudahan-kesihatan |
 | `mygov-ibu` | Kesihatan Ibu dan Wanita — MyGOV | ✅ Dilihat wujud (Dis 2026) | https://www.malaysia.gov.my/categories/kesihatan/kesihatan-ibu-dan-wanita |
 | `mygov-kanak` | Kesihatan Bayi dan Kanak-kanak — MyGOV | ✅ Dilihat wujud (Dis 2026) | https://www.malaysia.gov.my/categories/kesihatan/kesihatan-bayi-dan-kanak-kanak |
 | `mygov-gigi` | Kesihatan Gigi — MyGOV | ✅ Dilihat wujud (Dis 2026) | https://www.malaysia.gov.my/my/categories/kesihatan/kesihatan-gigi |
 | `cpg-htn-2018` | CPG Management of Hypertension, Edisi ke-5 (2018) | ✅ Dilihat wujud (Dis 2026) | https://mymahtas2.moh.gov.my/files/CPG%20Maagement%20of%20Hypertension%20CPG%202018%20V3.8%20FA.pdf |
-| `cpg-t2dm-2020` | CPG Management of Type 2 Diabetes Mellitus, Edisi ke-6 (Disember 2020) | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my/penerbitan-dan-laporan/dasar-akta-polisi-garis-panduan/penerbitan-klinikal/senarai-penerbitan-klinikal/panduan-amalan-klinikal-cpg |
-| `cpg-obesity-2023` | CPG Management of Obesity, Edisi ke-2 (2023) | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my/penerbitan-dan-laporan/dasar-akta-polisi-garis-panduan/penerbitan-klinikal/senarai-penerbitan-klinikal/panduan-amalan-klinikal-cpg |
+| `cpg-t2dm-2020` | CPG Management of Type 2 Diabetes Mellitus, Edisi ke-6 (Disember 2020) | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my/penerbitan-dan-laporan/dasar-akta-polisi-garis-panduan/penerbitan-klinikal/senarai-penerbitan-klinikal/panduan-amalan-klinikal-cpg — Pautan ke senarai CPG KKM. |
+| `cpg-obesity-2023` | CPG Management of Obesity, Edisi ke-2 (2023) | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my/penerbitan-dan-laporan/dasar-akta-polisi-garis-panduan/penerbitan-klinikal/senarai-penerbitan-klinikal/panduan-amalan-klinikal-cpg — Pautan ke senarai CPG KKM. |
 | `cpg-lipid-2017` | CPG Management of Dyslipidaemia, Edisi ke-5 (2017) | ✅ Dilihat wujud (Dis 2026) | https://mymahtas2.moh.gov.my/files/CPG%20Management%20of%20Dyslipidaemia%202017%20(5th%20Edition).pdf |
-| `pinggan-sihat` | Pinggan Sihat Malaysia (#SukuSukuSeparuh) | ⚠️ Perlu disahkan | https://hq.moh.gov.my/nutrition/ |
+| `mygov-ibu-hamil` | Kesihatan Ibu Hamil — daftar kehamilan sebelum 12 minggu | ✅ Dilihat wujud (Dis 2026) | https://www.malaysia.gov.my/my/personas/ibu-hamil/fasa-kehamilan/kesihatan-ibu-hamil |
+| `nkf-ckdepi-2021` | Persamaan Kreatinin CKD-EPI (2021) | ✅ Dilihat wujud (Dis 2026) | https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021 |
+| `kdigo-ckd` | Klasifikasi CKD — kategori GFR (KDIGO) | ✅ Dilihat wujud (Dis 2026) | https://www.kidney.org/how-to-classify-ckd |
+| `dass-unsw` | Depression Anxiety Stress Scales (DASS) — domain awam | ✅ Dilihat wujud (Dis 2026) | https://www2.psy.unsw.edu.au/dass/ |
+| `dass-bm` | DASS-21 versi Bahasa Malaysia (terjemahan & pengesahan) | ✅ Dilihat wujud (Dis 2026) | https://www2.psy.unsw.edu.au/dass/Malaysian/Malaysian.htm |
+| `navy-bf` | Formula lemak badan ukur lilit US Navy (Hodgdon & Beckett, 1984) | ⚠️ Perlu disahkan | — — Rujukan asal laporan teknikal; tiada pautan rasmi disahkan. |
+| `ace-bf` | Kategori peratus lemak badan (American Council on Exercise) | ⚠️ Perlu disahkan | — — Kategori umum; bukan panduan Malaysia — perlu semakan klinikal. |
+| `healthhub-mdi` | Video Cara Menggunakan Inhaler Dos Bermeter | ✅ Dilihat wujud (Dis 2026) | https://www.healthhub.sg/medication-devices-and-treatment/medications/metered-dose-inhaler-administration-videos |
+| `healthhub-mdi-steps` | Inhaler Dos Bermeter — langkah penggunaan | ✅ Dilihat wujud (Dis 2026) | https://healthhub.sg/a-z/medications/metered-dose-inhalers |
+| `cgh-mdi` | Risalah Pesakit: Inhaler Dos Bermeter (4 bahasa) | ✅ Dilihat wujud (Dis 2026) | https://www.cgh.com.sg/patient-care/specialties-services/Documents/Respiratory%20and%20Critical%20Care%20Medicine/MDI.pdf |
+| `framingham-2008` | Skor risiko CVD am Framingham (D’Agostino dan rakan, 2008) | ⚠️ Perlu disahkan | https://doi.org/10.1161/CIRCULATIONAHA.107.699579 |
+| `cpg-cvd-2017` | CPG Primary & Secondary Prevention of Cardiovascular Disease (2017) | ✅ Dilihat wujud (Dis 2026) | https://mymahtas2.moh.gov.my/files/CPG%20on%20Primary%20&%20Secondary%20Prevention%20of%20CVD%202017%20(1).pdf |
+| `gina` | Global Strategy for Asthma Management and Prevention (laporan GINA terkini) | ⚠️ Perlu disahkan | https://ginasthma.org/reports/ |
+| `cpg-asthma-2024` | CPG Management of Asthma in Adults, Edisi ke-2 (2024) | ✅ Dilihat wujud (Dis 2026) | https://mymahtas.moh.gov.my/index.php/docman-list/publications/cpg-list |
+| `stopbang-2008` | Soal selidik STOP-Bang (Chung dan rakan, 2008) | ⚠️ Perlu disahkan | http://www.stopbang.ca/ — Laman rasmi STOP-Bang; pautan belum disemak dari peranti. |
+| `stopbang-2016` | STOP-Bang: pendekatan praktikal saringan apnea tidur obstruktif | ⚠️ Perlu disahkan | https://doi.org/10.1378/chest.15-0903 |
+| `ipss-aua` | Indeks Simptom AUA / IPSS (Barry dan rakan, 1992) | ⚠️ Perlu disahkan | https://doi.org/10.1016/s0022-5347(17)36966-5 |
+| `phq-pfizer` | PHQ-9 dan GAD-7 — soal selidik dan terjemahan rasmi | ✅ Dilihat wujud (Dis 2026) | https://www.phqscreeners.com/ |
+| `phq9-malay` | Kesahan PHQ-9 versi Melayu di klinik penjagaan primer Malaysia | ⚠️ Perlu disahkan | https://pubmed.ncbi.nlm.nih.gov/23082424/ |
+| `gad7-malay` | Pengesahan GAD-7 versi Melayu dalam kalangan wanita di klinik penjagaan primer Malaysia | ⚠️ Perlu disahkan | https://pubmed.ncbi.nlm.nih.gov/22377544/ |
+| `cpg-tb-2021` | CPG Management of Tuberculosis, Edisi ke-4 (2021) | ✅ Dilihat wujud (Dis 2026) | https://mymahtas2.moh.gov.my/files/CPG-_Management_of_Tuberculosis_(4th_Edition)%20(1).pdf |
+| `who-tb-screen` | WHO consolidated guidelines on tuberculosis: Module 2 — screening | ⚠️ Perlu disahkan | https://www.who.int/publications/i/item/9789240022676 |
+| `who-tb-dosing` | WHO operational handbook on tuberculosis: Module 4 — treatment (jadual dos ikut berat) | ⚠️ Perlu disahkan | — — Jadual dos dewasa dan kanak-kanak; perlu disahkan dengan CPG TB edisi ke-4. |
+| `cpg-dengue-2015` | CPG Management of Dengue Infection in Adults, Edisi ke-3 (2015) | ✅ Dilihat wujud (Dis 2026) | https://jknjohor.moh.gov.my/jknj/wp-content/uploads/2023/02/CPG-Dengue-Adult.pdf |
+| `cpg-dengue-child-2020` | CPG Management of Dengue in Children, Edisi ke-2 (2020) | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my/index.php/pages/view/136 |
+| `cpg-nnj-2014` | CPG Management of Neonatal Jaundice, Edisi ke-2 (2014) | ✅ Dilihat wujud (Dis 2026) | https://www2.moh.gov.my/moh/resources/penerbitan/CPG/CPG%20Management%20of%20Neonatal%20Jaundice%20(Second%20Edition).pdf |
+| `who-hb-2024` | Garis panduan had hemoglobin untuk mentakrif anemia (WHO, 2024) | ✅ Dilihat wujud (Dis 2026) | https://www.who.int/publications/i/item/9789240088542 |
+| `kkbk-paeds` | Paeds Calculator — KK Buloh Kasap | ✅ Dilihat wujud (Dis 2026) | https://kkbulohkasap.com/PaedsCalculator.php — Sumber susunan dos; disemak silang dengan APLS, BNFc dan GINA. Perbezaan dinyatakan dalam alat. |
+| `kkbk-tb` | TB Calculator — KK Buloh Kasap | ✅ Dilihat wujud (Dis 2026) | https://kkbulohkasap.com/TbCalculator.php |
+| `kkbk-anemia` | Anemia Calculator (Cosmofer/Venofer) — KK Buloh Kasap | ✅ Dilihat wujud (Dis 2026) | https://kkbulohkasap.com/AnemiaCalculator.php |
+| `kkbk-dengue` | Dengue Calculator — KK Buloh Kasap | ✅ Dilihat wujud (Dis 2026) | https://kkbulohkasap.com/DengueCalculator.php |
+| `apls` | Advanced Paediatric Life Support (APLS) | ⚠️ Perlu disahkan | https://www.alsg.org/ — Formula berat, cecair dan dos resusitasi; manual berbayar. |
+| `bnfc` | BNF for Children | ⚠️ Perlu disahkan | https://bnfc.nice.org.uk/ |
+| `cdc-oseltamivir` | Ubat antiviral influenza: ringkasan untuk klinisian (dos oseltamivir kanak-kanak) | ⚠️ Perlu disahkan | https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html |
+| `ganzoni-1970` | Formula defisit besi Ganzoni (1970) | ⚠️ Perlu disahkan | https://pubmed.ncbi.nlm.nih.gov/5413918/ |
+| `fib4-sterling` | Indeks FIB-4 (Sterling dan rakan, 2006) | ⚠️ Perlu disahkan | https://doi.org/10.1002/hep.21178 |
+| `aasld-masld-2023` | Panduan amalan AASLD: penilaian dan pengurusan NAFLD/MASLD (2023) | ⚠️ Perlu disahkan | https://doi.org/10.1097/HEP.0000000000000323 |
+| `who-hcv-2014` | Had APRI untuk fibrosis dan sirosis — garis panduan WHO hepatitis B/C | ⚠️ Perlu disahkan | — — Had APRI 0.5/1.5 (≥F2) dan 1.0/2.0 (sirosis). |
+| `dili-acg` | Garis panduan klinikal ACG: kecederaan hati akibat ubat (R-factor) | ⚠️ Perlu disahkan | https://doi.org/10.14309/ajg.0000000000001259 |
+| `esc-af-2020` | Garis panduan ESC 2020 — fibrilasi atrium (CHA₂DS₂-VASc) | ⚠️ Perlu disahkan | https://doi.org/10.1093/eurheartj/ehaa612 |
+| `esc-af-2024` | Garis panduan ESC 2024 — fibrilasi atrium (CHA₂DS₂-VA) | ⚠️ Perlu disahkan | https://doi.org/10.1093/eurheartj/ehae176 |
+| `hasbled-2010` | Skor HAS-BLED (Pisters dan rakan, 2010) | ⚠️ Perlu disahkan | https://doi.org/10.1378/chest.10-0134 |
+| `alvarado-1986` | Skor Alvarado untuk apendisitis akut (1986) | ⚠️ Perlu disahkan | https://doi.org/10.1016/S0196-0644(86)80993-3 |
+| `ripasa-2010` | Skor RIPASA (Chong dan rakan, 2010) | ⚠️ Perlu disahkan | https://pubmed.ncbi.nlm.nih.gov/20428744/ |
+| `bwps-1993` | Skala Burch-Wartofsky untuk ribut tiroid (1993) | ⚠️ Perlu disahkan | https://pubmed.ncbi.nlm.nih.gov/8325286/ |
+| `gold-2027` | Laporan GOLD 2027 — strategi COPD | ⚠️ Perlu disahkan | https://goldcopd.org/ — Dibentangkan November 2026: rawatan awal kumpulan A ditukar kepada LAMA. |
+| `gold-2026-changes` | Ringkasan perubahan Laporan GOLD 2026 (ambang 1 eksaserbasi) | ✅ Dilihat wujud (Dis 2026) | https://goldcopd.org/wp-content/uploads/2025/11/KEY-CHANGES-GOLD-2026-10Nov2025.pdf |
+| `mmrc` | Skala sesak nafas mMRC (Bestall dan rakan, 1999) | ⚠️ Perlu disahkan | https://doi.org/10.1136/thx.54.7.581 |
+| `pinggan-sihat` | Pinggan Sihat Malaysia (#SukuSukuSeparuh) | ⚠️ Perlu disahkan | https://hq.moh.gov.my/nutrition/ — Domain bahagian pemakanan dilihat wujud; halaman utama perlu disahkan. |
 | `talian-heal` | Talian HEAL 15555 — Talian Bantuan Krisis Kesihatan Mental KKM | ✅ Dilihat wujud (Dis 2026) | https://www.moh.gov.my/images/kenyataan-media/2025/September%202025%201/11092025%20SM%20SAMBUTAN%20HARI%20PENCEGAHAN%20BUNUH%20DIRI%20YBTMK.pdf |
 | `befrienders` | Befrienders Kuala Lumpur — sokongan emosi 24 jam | ✅ Dilihat wujud (Dis 2026) | https://www.befrienders.org.my |
 | `who-htn` | Hypertension — Fact sheet | ✅ Dilihat wujud (Dis 2026) | https://www.who.int/news-room/fact-sheets/detail/hypertension |

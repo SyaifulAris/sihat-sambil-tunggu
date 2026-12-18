@@ -75,8 +75,10 @@
         [g.title.bm, g.title.en, 'unit ncd', 'ncd segamat'].concat(g.aliases || []), 'game', 'green');
     });
     ((S.kalk && S.kalk.tools) || []).forEach(function (k) {
-      add('calc', k.id, k.title, { bm: 'Kalkulator Kesihatan', en: 'Health Calculators' }, '#/kalkulator/' + k.id,
-        [k.title.bm, k.title.en, 'kalkulator', 'calculator', 'kira'].concat(k.terms || []), k.icon, k.tone);
+      var pub = !S.kalk.inAud || S.kalk.inAud(k, 'public');
+      add('calc', k.id, k.title, pub ? { bm: 'Kalkulator Kesihatan', en: 'Health Calculators' } : { bm: 'Kalkulator Klinikal (petugas kesihatan)', en: 'Clinical Calculators (health workers)' },
+        (pub ? '#/kalkulator/' : '#/klinikal/') + k.id,
+        [k.title.bm, k.title.en, 'kalkulator', 'calculator', 'kira'].concat(pub ? [] : ['klinikal', 'clinical', 'dos', 'dose']).concat(k.terms || []), k.icon, k.tone);
     });
     INDEX = items;
   }

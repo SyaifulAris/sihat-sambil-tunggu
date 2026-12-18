@@ -32,7 +32,7 @@
     return clinicById(qrClinic);
   }
   S.currentClinic = currentClinic;
-  var OPEN_PATHS = /^\/(mula|kecemasan|tentang|rujukan|tetapan|pasang)(\/|$)/;
+  var OPEN_PATHS = /^\/(mula|kecemasan|tentang|rujukan|tetapan|pasang|klinikal)(\/|$)/;
   function needsAge() { var p = profile(); return !!(p && (S.config.ageGroups || []).length && !p.age); }
   function needsStart(path) { return S.config.askVisitorName !== false && (!profile() || needsAge()) && !OPEN_PATHS.test(path); }
   function ageLabel(id) { var g = byId(S.config.ageGroups || [], id); return g ? L(g) : ''; }
@@ -186,7 +186,8 @@
       annHome() +
       searchForm('') +
       '<div class="section-title section-title--pro"><h2>' + esc(t('whatToDo')) + '</h2></div>' +
-      '<a class="calc-feature" href="#/kalkulator"><span class="mi mi--teal" aria-hidden="true">' + icon('calc') + '</span><span class="calc-feature__text"><span class="calc-feature__title">' + esc(L({ bm: 'Kalkulator Kesihatan', en: 'Health Calculators' })) + '</span><span class="calc-feature__desc">' + esc(L({ bm: 'BMI, minggu kehamilan, tekanan darah, gula, eGFR, DASS-21, lemak badan dan cara guna inhaler', en: 'BMI, pregnancy weeks, blood pressure, sugar, eGFR, DASS-21, body fat and inhaler technique' })) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' +
+      '<a class="calc-feature" href="#/kalkulator"><span class="mi mi--teal" aria-hidden="true">' + icon('calc') + '</span><span class="calc-feature__text"><span class="calc-feature__title">' + esc(L({ bm: 'Kalkulator Kesihatan', en: 'Health Calculators' })) + '</span><span class="calc-feature__desc">' + esc(L({ bm: 'BMI, kehamilan, tekanan darah, gula, risiko jantung, asma, kemurungan, denggi, kuning bayi dan banyak lagi', en: 'BMI, pregnancy, blood pressure, sugar, heart risk, asthma, depression, dengue, newborn jaundice and more' })) + '</span></span>' + icon('chev', 'class="chev"') + '</a>' +
+      '<p class="k-hcwlink k-hcwlink--home"><a href="#/klinikal">' + icon('medkit') + esc(L({ bm: 'Untuk petugas kesihatan: Kalkulator Klinikal', en: 'For health workers: Clinical Calculators' })) + icon('chev', 'class="chev"') + '</a></p>' +
       '<nav aria-label="' + esc(t('whatToDo')) + '"><div class="module-grid module-grid--pro">' + mods.map(function (m) {
         return '<a class="module-card module-card--pro" href="' + m[0] + '"><span class="mi mi--' + m[2] + '" aria-hidden="true">' + icon(m[1]) + '</span>' +
           '<span class="module-card__title">' + esc(t(m[3])) + '</span><span class="module-card__desc">' + esc(t(m[3] === 'myProgress' ? 'badges' : m[3] + '_d')) + '</span>' + icon('chev', 'class="module-card__chev"') + '</a>';
@@ -775,7 +776,7 @@
       '<p>' + esc(L({ bm: 'Aplikasi ini bukan aplikasi rasmi Kementerian Kesihatan Malaysia dan tidak menggunakan logo rasmi KKM.', en: 'This is not an official Ministry of Health Malaysia application and does not use official MOH logos.' })) + '</p></section></div>' +
       '<section class="card card--teal"><div class="credit" style="justify-content:flex-start"><span class="credit__mark" style="width:48px;height:48px">' + S.logo() + '</span><div style="text-align:left"><span class="small">' + esc(t('designedBy')) + '</span><br><strong style="font-size:1.1rem">' + esc(cr.designer) + '</strong><br><span>' + esc(cr.org) + '</span></div></div>' +
       '<p class="small muted" style="margin:.6rem 0 0">' + esc(L({ bm: 'Versi ', en: 'Version ' }) + S.config.version + ' · ' + S.config.releaseDate) + '</p>' +
-      '<p class="small muted" style="margin:.4rem 0 0">' + esc(L({ bm: 'Gambar laman utama: dijana AI (Google Gemini) — bukan kakitangan klinik sebenar. Ikon 3D: Microsoft Fluent Emoji (MIT). Fon: Atkinson Hyperlegible Next (OFL). DASS-21: Lovibond & Lovibond (1995), domain awam; versi BM oleh Musa, Fadzil & Zain (2007). Video inhaler: Pharmaceutical Society of Singapore (HealthHub).', en: 'Home picture: AI-generated (Google Gemini) — not real clinic staff. 3D icons: Microsoft Fluent Emoji (MIT). Font: Atkinson Hyperlegible Next (OFL). DASS-21: Lovibond & Lovibond (1995), public domain; Malay version by Musa, Fadzil & Zain (2007). Inhaler videos: Pharmaceutical Society of Singapore (HealthHub).' })) + '</p></section>' +
+      '<p class="small muted" style="margin:.4rem 0 0">' + esc(L({ bm: 'Gambar laman utama: dijana AI (Google Gemini) — bukan kakitangan klinik sebenar. Ikon 3D: Microsoft Fluent Emoji (MIT). Fon: Atkinson Hyperlegible Next (OFL). DASS-21: Lovibond & Lovibond (1995), domain awam; versi BM oleh Musa, Fadzil & Zain (2007). Video inhaler: Pharmaceutical Society of Singapore (HealthHub). PHQ-9/GAD-7: Spitzer, Williams, Kroenke dan rakan (Pfizer), bebas diguna. Senarai Kalkulator Klinikal disusun berdasarkan alat Klinik Kesihatan Buloh Kasap (kkbulohkasap.com) dan disemak silang dengan sumber asal.', en: 'Home picture: AI-generated (Google Gemini) — not real clinic staff. 3D icons: Microsoft Fluent Emoji (MIT). Font: Atkinson Hyperlegible Next (OFL). DASS-21: Lovibond & Lovibond (1995), public domain; Malay version by Musa, Fadzil & Zain (2007). Inhaler videos: Pharmaceutical Society of Singapore (HealthHub). PHQ-9/GAD-7: Spitzer, Williams, Kroenke and colleagues (Pfizer), free to use. The Clinical Calculators list follows the tools of Klinik Kesihatan Buloh Kasap (kkbulohkasap.com), cross-checked against original sources.' })) + '</p></section>' +
       '<div class="btn-row"><a class="btn btn--ghost" href="poster.html" target="_blank" rel="noopener">' + icon('printer') + esc(L({ bm: 'Cetak poster kod QR', en: 'Print QR code poster' })) + '</a><a class="btn btn--ghost" href="#/rujukan">' + icon('book') + esc(t('references')) + '</a></div></div>';
     return { html: html, title: t('about') };
   };
@@ -807,8 +808,10 @@
     [/^\/main$/, function () { return R.games(); }],
     [/^\/main\/([\w-]+)$/, function (m) { return R.game(m[1]); }],
     [/^\/mitos$/, function () { return R.game('mitos'); }],
-    [/^\/kalkulator$/, function () { return S.kalk ? S.kalk.hub(UI) : null; }],
-    [/^\/kalkulator\/([\w-]+)$/, function (m) { return S.kalk ? S.kalk.tool(m[1], UI) : null; }],
+    [/^\/kalkulator$/, function () { return S.kalk ? S.kalk.hub(UI, 'public') : null; }],
+    [/^\/kalkulator\/([\w-]+)$/, function (m) { return S.kalk ? S.kalk.tool(m[1], UI, 'public') : null; }],
+    [/^\/klinikal$/, function () { return S.kalk ? S.kalk.hub(UI, 'hcw') : null; }],
+    [/^\/klinikal\/([\w-]+)$/, function (m) { return S.kalk ? S.kalk.tool(m[1], UI, 'hcw') : null; }],
     [/^\/bacaan$/, function () { return R.readings(); }],
     [/^\/bacaan\/([\w-]+)$/, function (m) { return R.reading(m[1]); }],
     [/^\/ubat$/, function () { return R.meds(); }],

@@ -276,45 +276,96 @@
       refs: ['healthhub-mdi', 'healthhub-mdi-steps', 'cgh-mdi'] }
   ];
 
-  S.kalk = { tools: TOOLS };
+  /* aud: 'public' = Kalkulator Kesihatan (orang awam), 'hcw' = Kalkulator Klinikal (petugas kesihatan) */
+  TOOLS.forEach(function (t) { t.aud = t.aud || (/^(bmi|egfr|dass)$/.test(t.id) ? ['public', 'hcw'] : ['public']); });
+  var BUILD = {};
+  var EXT = [];   // pautan luar untuk hab klinikal
+  S.kalk = {
+    tools: TOOLS,
+    add: function (tool, build) { TOOLS.push(tool); BUILD[tool.id] = build; },
+    addLink: function (link) { EXT.push(link); },
+    inAud: function (t, a) { return (t.aud || ['public']).indexOf(a) >= 0; },
+    hcwOk: function () { try { if (sessionStorage.getItem('sst:hcw') === '1') return true; } catch (e) { } return !!S.kalk._hcw; },
+    setHcwOk: function () { S.kalk._hcw = true; try { sessionStorage.setItem('sst:hcw', '1'); } catch (e) { } }
+  };
+  var HUB = {
+    public: { path: '#/kalkulator', title: { bm: 'Kalkulator Kesihatan', en: 'Health Calculators' },
+      sub: { bm: 'Kira dan fahami nombor kesihatan anda sendiri sambil menunggu giliran.', en: 'Work out and understand your own health numbers while you wait.' }, spot: 'calc', tone: 'teal' },
+    hcw: { path: '#/klinikal', title: { bm: 'Kalkulator Klinikal', en: 'Clinical Calculators' },
+      sub: { bm: 'Rujukan pantas untuk doktor, jururawat dan pegawai farmasi di Klinik Kesihatan.', en: 'Quick reference for doctors, nurses and pharmacists in health clinics.' }, spot: 'medkit', tone: 'blue' }
+  };
 
   function statusChip(st) {
     if (st === 'source') return '<span class="chip chip--blue">' + icon('book') + esc(L({ bm: 'Dirujuk silang dengan sumber', en: 'Cross-checked with source' })) + '</span>';
     if (st === 'partial') return '<span class="chip chip--draft">' + icon('info') + esc(L({ bm: 'Sebahagian kandungan DRAF – perlu semakan klinikal', en: 'Some content DRAFT – needs clinical review' })) + '</span>';
-    return '<span class="chip chip--draft">' + icon('info') + esc(L({ bm: 'Kategori DRAF – perlu semakan klinikal', en: 'Categories DRAFT – need clinical review' })) + '</span>';
+    return '<span class="chip chip--draft">' + icon('info') + esc(L({ bm: 'DRAF – perlu semakan klinikal', en: 'DRAFT – needs clinical review' })) + '</span>';
   }
-  function frame(tool, ui, inner) {
-    return '<div class="page kalk kalk--' + tool.id + '">' + ui.backLink('#/kalkulator') +
+  function frame(tool, ui, inner, ctx) {
+    var hcwOnly = !S.kalk.inAud(tool, 'public');
+    return '<div class="page kalk kalk--' + tool.id + (hcwOnly ? ' kalk--hcw' : '') + '">' + ui.backLink(HUB[ctx].path) +
       ui.pageHead(L(tool.title), L(tool.sub), S.spot(tool.spot, tool.tone)) +
-      '<div class="row k-chips">' + statusChip(tool.status) + '<span class="chip">' + icon('lock') + esc(L(PRIV)) + '</span></div>' +
+      '<div class="row k-chips">' + (hcwOnly ? '<span class="chip chip--hcw">' + icon('medkit') + esc(L({ bm: 'Untuk petugas kesihatan', en: 'For health workers' })) + '</span>' : '') +
+      statusChip(tool.status) + '<span class="chip">' + icon('lock') + esc(L(PRIV)) + '</span></div>' +
+      (hcwOnly ? '<p class="k-hcwnote small">' + esc(L({ bm: 'Rujukan klinikal sahaja. Sahkan setiap dos dan keputusan dengan penilaian klinikal, protokol terkini dan pegawai farmasi.', en: 'Clinical reference only. Verify every dose and decision with clinical judgement, current protocols and a pharmacist.' })) + '</p>' : '') +
       inner +
-      '<details class="sect"><summary><span class="num">' + icon('book', 'width="18" height="18"') + '</span>' + esc(S.t('sections.refs')) + icon('plus', 'class="plus"') + '</summary><div class="sect__body">' + ui.refBlock(tool.refs) + '</div></details>' +
+      '<details class="sect"><summary><span class="num">' + icon('book', 'width="18" height="18"') + '</span>' + esc(S.t('sections.refs')) + icon('plus', 'class="plus"') + '</summary><div class="sect__body">' + ui.refBlock(tool.refs || []) + '</div></details>' +
       '</div>';
+  }
+  function gate(ui, next) {
+    var html = '<div class="page kalk-gate">' + ui.backLink('#/') +
+      ui.pageHead(L(HUB.hcw.title), L(HUB.hcw.sub), S.spotSvg(HUB.hcw.spot, HUB.hcw.tone)) +
+      '<section class="card card--red k-gate"><h2>' + icon('medkit') + esc(L({ bm: 'Untuk petugas kesihatan sahaja', en: 'For health workers only' })) + '</h2>' +
+      '<p>' + esc(L({ bm: 'Bahagian ini mengandungi dos ubat, cecair dan skor klinikal untuk kegunaan doktor, jururawat dan pegawai farmasi. Ia bukan untuk pesakit atau penjaga.', en: 'This section contains medicine doses, fluids and clinical scores for doctors, nurses and pharmacists. It is not for patients or carers.' })) + '</p>' +
+      '<p><strong>' + esc(L({ bm: 'Pesakit atau ibu bapa: jangan beri ubat berdasarkan halaman ini. Tanya doktor atau ahli farmasi.', en: 'Patients or parents: do not give medicine based on these pages. Ask a doctor or pharmacist.' })) + '</strong></p>' +
+      '<div class="btn-row"><button type="button" class="btn btn--lg" data-kact="hcw-ok" data-next="' + esc(next) + '">' + icon('check') + esc(L({ bm: 'Saya petugas kesihatan — teruskan', en: 'I am a health worker — continue' })) + '</button>' +
+      '<a class="btn btn--ghost btn--lg" href="#/kalkulator">' + icon('calc') + esc(L({ bm: 'Saya pesakit / penjaga', en: 'I am a patient / carer' })) + '</a></div></section></div>';
+    return { html: html, title: L(HUB.hcw.title), after: function () {
+      var b = document.querySelector('[data-kact="hcw-ok"]');
+      if (b) b.addEventListener('click', function () { S.kalk.setHcwOk(); var n = b.getAttribute('data-next') || '#/klinikal'; if (location.hash === n) S.route(); else location.hash = n; });
+    } };
   }
 
-  /* ---------- Hab kalkulator ---------- */
-  S.kalk.hub = function (ui) {
-    var html = '<div class="page kalk-hub">' + ui.backLink('#/') +
-      ui.pageHead(L({ bm: 'Kalkulator Kesihatan', en: 'Health Calculators' }), L({ bm: 'Kira dan fahami nombor kesihatan anda sendiri sambil menunggu giliran.', en: 'Work out and understand your own health numbers while you wait.' }), S.spotSvg('calc', 'teal')) +
-      notice('teal', 'lock', '<p>' + esc(L({ bm: 'Semua pengiraan dibuat dalam telefon anda. Nombor yang anda masukkan tidak disimpan dan tidak dihantar ke klinik. Keputusan ialah panduan pendidikan, bukan diagnosis.', en: 'All calculations happen on your phone. The numbers you enter are not stored or sent to the clinic. Results are educational guidance, not a diagnosis.' })) + '</p>') +
-      '<nav aria-label="' + esc(L({ bm: 'Senarai kalkulator', en: 'Calculator list' })) + '"><div class="module-grid module-grid--pro kalk-grid">' + TOOLS.map(function (tl) {
-        return '<a class="module-card module-card--pro" href="#/kalkulator/' + tl.id + '"><span class="mi mi--' + tl.tone + '" aria-hidden="true">' + icon(tl.icon) + '</span>' +
-          '<span class="module-card__title">' + esc(L(tl.title)) + '</span><span class="module-card__desc">' + esc(L(tl.desc)) + '</span></a>';
-      }).join('') + '</div></nav>' +
-      '<p class="small muted">' + esc(L({ bm: 'Jika anda rasa tidak sihat sekarang, jangan tunggu keputusan kalkulator — maklumkan petugas di kaunter.', en: 'If you feel unwell now, do not wait for a calculator result — tell the staff at the counter.' })) + '</p>' +
+  /* ---------- Hab kalkulator (awam / klinikal) ---------- */
+  S.kalk.hub = function (ui, aud) {
+    aud = aud === 'hcw' ? 'hcw' : 'public';
+    if (aud === 'hcw' && !S.kalk.hcwOk()) return gate(ui, '#/klinikal');
+    var hb = HUB[aud], base = aud === 'hcw' ? '#/klinikal/' : '#/kalkulator/';
+    var list = TOOLS.filter(function (t) { return S.kalk.inAud(t, aud); });
+    if (aud === 'hcw') list.sort(function (a, b) { return (S.kalk.inAud(a, 'public') ? 1 : 0) - (S.kalk.inAud(b, 'public') ? 1 : 0); });
+    function tile(tl) {
+      return '<a class="module-card module-card--pro" href="' + base + tl.id + '"><span class="mi mi--' + tl.tone + '" aria-hidden="true">' + icon(tl.icon) + '</span>' +
+        '<span class="module-card__title">' + esc(L(tl.title)) + '</span><span class="module-card__desc">' + esc(L(tl.desc)) + '</span></a>';
+    }
+    var html = '<div class="page kalk-hub kalk-hub--' + aud + '">' + ui.backLink('#/') +
+      ui.pageHead(L(hb.title), L(hb.sub), S.spotSvg(hb.spot, hb.tone)) +
+      (aud === 'public'
+        ? notice('teal', 'lock', '<p>' + esc(L({ bm: 'Semua pengiraan dibuat dalam telefon anda. Nombor yang anda masukkan tidak disimpan dan tidak dihantar ke klinik. Keputusan ialah panduan pendidikan, bukan diagnosis.', en: 'All calculations happen on your phone. The numbers you enter are not stored or sent to the clinic. Results are educational guidance, not a diagnosis.' })) + '</p>')
+        : notice('yellow', 'medkit', '<p>' + esc(L({ bm: 'Untuk petugas kesihatan. Rujukan klinikal sahaja — sahkan dengan penilaian klinikal, CPG dan protokol terkini. Tiada data pesakit disimpan.', en: 'For health workers. Clinical reference only — verify with clinical judgement, CPGs and current protocols. No patient data is stored.' })) + '</p>')) +
+      '<nav aria-label="' + esc(L({ bm: 'Senarai kalkulator', en: 'Calculator list' })) + '"><div class="module-grid module-grid--pro kalk-grid">' + list.map(tile).join('') + '</div></nav>' +
+      (aud === 'hcw' && EXT.length ? '<section class="card k-ext"><h2>' + icon('external') + esc(L({ bm: 'Alat lain di KK Buloh Kasap', en: 'More tools at KK Buloh Kasap' })) + '</h2>' +
+        '<p class="small muted">' + esc(L({ bm: 'Dibuka di laman luar (kkbulohkasap.com) dalam tab baharu.', en: 'Opens on an external site (kkbulohkasap.com) in a new tab.' })) + '</p><ul class="k-extlist">' +
+        EXT.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + esc(L(x.title)) + '</strong><span>' + esc(L(x.desc)) + '</span>' + icon('external', 'width="16" height="16"') + '</a></li>'; }).join('') + '</ul></section>' : '') +
+      (aud === 'public'
+        ? '<p class="small muted">' + esc(L({ bm: 'Jika anda rasa tidak sihat sekarang, jangan tunggu keputusan kalkulator — maklumkan petugas di kaunter.', en: 'If you feel unwell now, do not wait for a calculator result — tell the staff at the counter.' })) + '</p>' +
+          '<p class="k-hcwlink"><a href="#/klinikal">' + icon('medkit') + esc(L({ bm: 'Petugas kesihatan? Buka Kalkulator Klinikal', en: 'Health worker? Open Clinical Calculators' })) + icon('chev', 'class="chev"') + '</a></p>'
+        : '<p class="k-hcwlink"><a href="#/kalkulator">' + icon('calc') + esc(L({ bm: 'Kalkulator untuk pesakit (orang awam)', en: 'Calculators for patients (public)' })) + icon('chev', 'class="chev"') + '</a></p>') +
       '</div>';
-    return { html: html, title: L({ bm: 'Kalkulator Kesihatan', en: 'Health Calculators' }) };
+    return { html: html, title: L(hb.title) };
   };
 
-  S.kalk.tool = function (id, ui) {
+  S.kalk.tool = function (id, ui, ctx) {
+    ctx = ctx === 'hcw' ? 'hcw' : 'public';
     var tool = null;
     TOOLS.forEach(function (x) { if (x.id === id) tool = x; });
     if (!tool || !BUILD[id]) return null;
-    var b = BUILD[id](tool, ui);
-    return { html: frame(tool, ui, b.html), title: L(tool.title), after: function () { b.after(document.querySelector('.kalk--' + id)); } };
+    if (!S.kalk.inAud(tool, ctx)) {
+      if (ctx === 'public') { ctx = 'hcw'; }
+      else { ctx = 'public'; }
+    }
+    if (ctx === 'hcw' && !S.kalk.inAud(tool, 'public') && !S.kalk.hcwOk()) return gate(ui, '#/klinikal/' + id);
+    var b = BUILD[id](tool, ui, ctx);
+    return { html: frame(tool, ui, b.html, ctx), title: L(tool.title), after: function () { b.after(document.querySelector('.kalk--' + id), ctx); } };
   };
-
-  var BUILD = {};
 
   /* =========================================================
      4. BMI
@@ -885,4 +936,9 @@
       }
     };
   };
+
+  /* Pembantu untuk modul kalkulator tambahan (kalkulator2.js, klinikal.js) */
+  S.kalk.h = { stepper: stepper, seg: seg, setStepper: setStepper, read: read, bind: bind, result: result, bandList: bandList,
+    notice: notice, p: p, ul: ul, card: card, urgentBox: urgentBox, helplines: helplines, fmt: fmt, each: each, isEn: isEn,
+    idxIn: idxIn, fmtDate: fmtDate, reading: reading, SEX: SEX, LV_ICON: LV_ICON };
 })();

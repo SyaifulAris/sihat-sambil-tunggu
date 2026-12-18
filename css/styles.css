@@ -1301,3 +1301,62 @@ html[data-contrast="high"] .mdi-cap, html[data-contrast="high"] .k-dl div, html[
 html[data-contrast="high"] .calc-feature__title, html[data-contrast="high"] .calc-feature__desc, html[data-contrast="high"] .mdi-cap__h,
 html[data-contrast="high"] .k-dl dd, html[data-contrast="high"] .k-dl dt, html[data-contrast="high"] .mdi-cap__n { color: #fff; }
 html[data-contrast="high"] .k-opt[aria-pressed="true"], html[data-contrast="high"] .mdi-steps .is-on button { background: #ffe14d; color: #000; }
+
+/* ===================== v1.7 Kalkulator Klinikal + soal selidik ===================== */
+.chip--hcw { background: var(--blue-800); color: #fff; border-color: var(--blue-800); }
+.k-hcwnote { margin: -.3rem 0 .9rem; padding: .55rem .75rem; border-left: 4px solid var(--blue-800); background: var(--blue-50); border-radius: 0 10px 10px 0; color: var(--blue-800); font-weight: 600; }
+.kalk-hub--hcw .module-card--pro { border-color: #bcd6f2; }
+.k-gate .btn-row { flex-wrap: wrap; }
+.k-gate .btn { white-space: normal; height: auto; min-height: 56px; line-height: 1.3; text-align: left; }
+.k-hcwlink { margin: 1rem 0 0; }
+.k-hcwlink a { display: flex; align-items: center; gap: .6rem; min-height: 52px; padding: .6rem .9rem; border-radius: 16px; border: 1.5px solid #bcd6f2; background: var(--blue-50); color: var(--blue-800); font-weight: 800; text-decoration: none; }
+.k-hcwlink a:hover { border-color: var(--blue-800); }
+.k-hcwlink svg { width: 22px; height: 22px; flex: none; }
+.k-hcwlink .chev { margin-left: auto; }
+.k-hcwlink--home { margin: -.3rem 0 1rem; }
+.k-hcwlink--home a { min-height: 48px; font-size: .95rem; }
+.k-extlist { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .5rem; }
+.k-extlist a { display: grid; grid-template-columns: 1fr auto; column-gap: .6rem; align-items: center; padding: .7rem .85rem; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; text-decoration: none; color: var(--ink); min-height: 52px; }
+.k-extlist a:hover { border-color: var(--blue-800); }
+.k-extlist strong { color: var(--blue-800); }
+.k-extlist span { grid-column: 1; font-size: .88rem; color: var(--ink-2); line-height: 1.35; }
+.k-extlist svg { grid-column: 2; grid-row: 1 / span 2; color: var(--blue-800); }
+
+/* soal selidik / skor */
+.k-q { border: 0; padding: 0; margin: 0 0 1.1rem; min-width: 0; }
+.k-q legend { display: flex; gap: .55rem; align-items: flex-start; font-weight: 800; color: var(--teal-900); font-size: 1.04rem; line-height: 1.38; margin-bottom: .45rem; padding: 0; }
+.k-q__n { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--teal-100); color: var(--teal-800); font-size: .85rem; font-weight: 900; margin-top: .05rem; }
+.k-q .field__hint { margin: -.2rem 0 .45rem 2.3rem; }
+.k-qopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .45rem; padding-left: 2.3rem; }
+.k-qopts--stack { grid-template-columns: 1fr; }
+.k-qopt { display: flex; align-items: center; gap: .55rem; width: 100%; text-align: left; font: inherit; font-size: .98rem; font-weight: 700; color: var(--teal-900);
+  background: #fff; border: 2px solid var(--line-strong); border-radius: 14px; padding: .6rem .8rem; min-height: 52px; cursor: pointer; }
+.k-qopt:hover { border-color: var(--teal-600); background: var(--teal-50); }
+.k-qopt[aria-pressed="true"] { border-color: var(--teal-700); background: var(--teal-700); color: #fff; }
+.k-qopt__pts { flex: none; min-width: 2.2rem; text-align: center; font-size: .8rem; font-weight: 900; padding: .15rem .3rem; border-radius: 8px; background: var(--teal-100); color: var(--teal-800); }
+.k-qopt[aria-pressed="true"] .k-qopt__pts { background: var(--teal-900); color: #fff; }
+@media (max-width: 420px) { .k-qopts { padding-left: 0; } .k-q .field__hint { margin-left: 0; } }
+.k-prog-txt { margin: .2rem 0 0; font-weight: 700; }
+.k-check { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+.k-check legend { padding: 0; }
+
+/* dos */
+.k-dosecard h2 { display: flex; align-items: center; gap: .5rem; }
+.k-doses { list-style: none; padding: 0; margin: .3rem 0 0; display: grid; gap: .55rem; }
+.k-dose { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .8rem; row-gap: .15rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.k-dose__name { grid-column: 1; line-height: 1.3; }
+.k-dose__name small { color: var(--ink-2); font-weight: 600; }
+.k-dose__rule { grid-column: 1; font-size: .86rem; color: var(--ink-2); line-height: 1.38; }
+.k-dose__val { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; font-size: .95rem; color: var(--blue-800); max-width: 14rem; }
+.k-dose__val b { font-size: 1.15rem; font-weight: 900; }
+.k-dose__val small { display: block; color: var(--ink-2); }
+@media (max-width: 520px) {
+  .k-dose { grid-template-columns: 1fr; }
+  .k-dose__val { grid-column: 1; grid-row: auto; text-align: left; max-width: none; margin-top: .25rem; padding-top: .35rem; border-top: 1px dashed var(--line); }
+}
+html[data-contrast="high"] .k-qopt, html[data-contrast="high"] .k-dose, html[data-contrast="high"] .k-extlist a, html[data-contrast="high"] .k-hcwlink a { background: #000; color: #fff; border: 2px solid #fff; }
+html[data-contrast="high"] .k-qopt[aria-pressed="true"] { background: #ffe14d; color: #000; }
+html[data-contrast="high"] .k-dose__val, html[data-contrast="high"] .k-dose__rule, html[data-contrast="high"] .k-extlist strong, html[data-contrast="high"] .k-extlist span, html[data-contrast="high"] .k-hcwnote { color: #fff; }
+html[data-contrast="high"] .k-hcwnote { background: #000; }
+html[data-contrast="high"] .k-qopt__pts, html[data-contrast="high"] .k-qopt[aria-pressed="true"] .k-qopt__pts { background: transparent; color: inherit; border: 1px solid currentColor; }
+html[data-contrast="high"] .k-q__n { background: #000; color: #fff; border: 1px solid #fff; }
